@@ -25,14 +25,8 @@ function etabPhoto(activityPhoto, photo, type) {
   return '/images/fallbacks/sport.webp'
 }
 
-function buildEtabUrl(lang, etab, displayPlace) {
-  const p = new URLSearchParams()
-  p.set('nom', etab.nom)
-  p.set('place', etab.ville ?? displayPlace)
-  if (etab.labels?.length) p.set('labels', etab.labels.join('|'))
-  const site = etab.site_web?.trim()
-  if (site) p.set('site', site.startsWith('http') ? site : `https://${site}`)
-  return `/${lang}/etab?${p.toString()}`
+function buildEtabUrl(lang, etab) {
+  return etab.slug ? `/${lang}/etab/${etab.slug}` : null
 }
 
 export default function EtabCard({ etab, lang, t, lieu, badge }) {
@@ -47,14 +41,14 @@ export default function EtabCard({ etab, lang, t, lieu, badge }) {
     .slice(0, 4)
     .map(translateLabel)
 
-  const etabUrl = buildEtabUrl(lang, etab, place)
+  const etabUrl = buildEtabUrl(lang, etab)
   const pageUrl = etab.page ? `/${lang}/lieu/${etab.page}` : null
   const detailLabel = lang === 'fr' ? 'Information détaillée ↗' : 'Detailed info ↗'
 
   return (
     <div className="group relative bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex flex-col cursor-pointer">
       {/* Lien étiré couvrant toute la carte */}
-      <Link href={etabUrl} className="absolute inset-0 z-10" aria-label={etab.nom} />
+      {etabUrl && <Link href={etabUrl} className="absolute inset-0 z-10" aria-label={etab.nom} />}
 
       {/* Photo */}
       <div className="relative h-40 overflow-hidden">

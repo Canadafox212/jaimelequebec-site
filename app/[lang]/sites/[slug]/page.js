@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getAllAttractions, getAttractionBySlug, getNearbyAttractions, getActivitesForPage, getAttractionImageSrc, getActivityPhotoSrc } from '@/lib/attractions'
 import { getRegions } from '@/lib/activites'
+import { etabSlug } from '@/lib/etabSlugs'
 import AttractionCard from '@/components/AttractionCard'
 import MapModal from '@/components/MapModal'
 import ShareLieuButton from '@/components/ShareLieuButton'
@@ -574,12 +575,9 @@ function deduplicateActs(arr) {
   })
 }
 
-function buildActivityEtabUrl(lang, activity, ville, acts) {
-  const p = new URLSearchParams()
-  p.set('nom', activity.nom)
-  p.set('place', ville ?? 'Québec')
-  if (acts.length) p.set('labels', acts.join('|'))
-  return `/${lang}/etab?${p.toString()}`
+function buildActivityEtabUrl(lang, activity) {
+  const slug = etabSlug(activity.nom)
+  return slug ? `/${lang}/etab/${slug}` : null
 }
 
 function ActivityCard({ activity, season, lang, ville, t, siteWeb }) {
@@ -600,7 +598,7 @@ function ActivityCard({ activity, season, lang, ville, t, siteWeb }) {
   const tr = (s) => (lang !== 'fr' && lang !== 'en' ? labelI18n[s]?.[lang] : null) ?? s
   const typeLabel = tr(activity.type ?? (season === 'ete' ? t.detail.activity_summer : t.detail.activity_winter))
   const lieu = ville ?? 'Québec'
-  const etabUrl = buildActivityEtabUrl(lang, activity, lieu, acts)
+  const etabUrl = buildActivityEtabUrl(lang, activity)
 
   return (
     <div className="group relative bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
@@ -660,7 +658,7 @@ function ActivityCard({ activity, season, lang, ville, t, siteWeb }) {
       </div>
 
       {/* Lien couvrant toute la carte (z-0, sous les boutons) */}
-      <Link href={etabUrl} className="absolute inset-0 z-0" aria-label={activity.nom} />
+      {etabUrl && <Link href={etabUrl} className="absolute inset-0 z-0" aria-label={activity.nom} />}
     </div>
   )
 }

@@ -3,29 +3,45 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getDictionary } from '@/lib/i18n'
 import { getActivityPhotoSrc } from '@/lib/attractions'
+import { findEtablissement } from '@/lib/activites'
+import { allEtabSlugs, etabNomFromSlug } from '@/lib/etabSlugs'
+import { getAlternates } from '@/lib/i18n'
 import servicesData from '@/data/services.json'
 
-export async function generateMetadata({ params, searchParams }) {
-  const { lang } = await params
-  const sp = await searchParams
-  const nom = sp.nom ?? ''
-  return { title: nom ? `${nom} — J'aime le Québec` : "Informations — J'aime le Québec" }
+// Pré-génération : fr + en seulement. Les 7 autres langues sont générées à la
+// première visite puis gardées en cache jusqu'au prochain déploiement.
+export const dynamicParams = true
+export const revalidate = false
+
+export async function generateStaticParams() {
+  return ['fr', 'en'].flatMap((lang) => allEtabSlugs().map((slug) => ({ lang, slug })))
+}
+
+export async function generateMetadata({ params }) {
+  const { lang, slug } = await params
+  const nom = etabNomFromSlug(slug)
+  if (!nom) return {}
+  return {
+    title: nom.trim(),
+    alternates: getAlternates(`/etab/${slug}`, lang),
+  }
 }
 
 function mapsUrl(nom, place) {
   return `https://www.google.com/maps?q=${encodeURIComponent(`"${nom}" ${place} Québec`)}&t=h`
 }
 
-export default async function EtabPage({ params, searchParams }) {
-  const { lang } = await params
-  const sp = await searchParams
+export default async function EtabPage({ params }) {
+  const { lang, slug } = await params
   const t = getDictionary(lang)
   if (!t) notFound()
 
-  const nom = sp.nom ?? ''
-  const place = sp.place ?? 'Québec'
-  const labels = sp.labels ? sp.labels.split('|').filter(Boolean) : []
-  const site = sp.site ?? ''
+  const nom = etabNomFromSlug(slug)
+  if (!nom) notFound()
+  const info = findEtablissement(nom)
+  const place = info?.ville ?? info?.region ?? 'Québec'
+  const labels = [...new Set([info?.type, ...(info?.labels ?? [])].filter(Boolean))]
+  const site = ''
 
   // Infos de contact depuis services.json (lookup par nom exact)
   const svc = servicesData[nom] ?? null
@@ -57,7 +73,7 @@ export default async function EtabPage({ params, searchParams }) {
             {t.etab.back}
           </Link>
 
-          <h1 className="font-display text-3xl md:text-4xl font-bold leading-tight">{nom}</h1>
+          <h1 className="font-display text-3xl md:text-4xl font-bold leading-tight">{nom.trim()}</h1>
 
           {/* Infos de contact directement visibles */}
           <div className="mt-3 flex flex-col gap-1.5 text-sm">

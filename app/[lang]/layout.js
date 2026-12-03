@@ -8,9 +8,8 @@ import { LANGS, getDictionary } from '@/lib/i18n'
 // Manifest par langue — FR par défaut pour les autres langues
 const MANIFESTS = { fr: '/manifest.json', en: '/manifest-en.json' }
 
-// Toute langue absente de generateStaticParams() renvoie un 404 (toutes les pages [lang]).
-export const dynamicParams = false
-
+// Langue inconnue → 404 via notFound() ci-dessous (dynamicParams = false retiré : il se propageait
+// aux routes enfants et empêchait l'ISR à la demande des langues non pré-générées).
 export async function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }))
 }

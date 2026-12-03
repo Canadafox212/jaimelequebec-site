@@ -2,6 +2,7 @@ import { getAllAttractions } from '@/lib/attractions'
 import { getRegionsWithCounts } from '@/lib/activites'
 import { getAllArticles } from '@/lib/articles'
 import { LANGS } from '@/lib/i18n'
+import { allEtabSlugs } from '@/lib/etabSlugs'
 
 const BASE = 'https://jaimelequebec.org'
 
@@ -47,6 +48,14 @@ export default function sitemap() {
     const path = `/activites/${r.num}`
     for (const lang of LANGS) {
       entries.push({ url: `${BASE}/${lang}${path}`, lastModified: now, changeFrequency: 'weekly', priority: 0.6, alternates: alts(path) })
+    }
+  }
+
+  // Établissements (URL propres /etab/[slug])
+  for (const slug of allEtabSlugs()) {
+    const path = `/etab/${slug}`
+    for (const lang of LANGS) {
+      entries.push({ url: `${BASE}/${lang}${path}`, lastModified: now, changeFrequency: 'monthly', priority: 0.4, alternates: alts(path) })
     }
   }
 
