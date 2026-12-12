@@ -1,5 +1,51 @@
 import { bookingSearchUrl, discovercarsNearestUrl, viatorUrl, withSid } from '@/lib/affiliates'
 
+// Illustrations SVG (couleurs du site : bleu #003087, marine #001a4d, rouge #D42B2B)
+const SVG_PROPS = { viewBox: '0 0 64 64', width: 56, height: 56, 'aria-hidden': 'true', focusable: 'false', className: 'shrink-0' }
+
+function IllustrationPaysage() {
+  return (
+    <svg {...SVG_PROPS}>
+      <rect width="64" height="64" rx="12" fill="#E8EEF8" />
+      <circle cx="47" cy="18" r="6" fill="#D42B2B" opacity="0.9" />
+      <path d="M4 46 L22 20 L34 36 L42 26 L60 46 Z" fill="#003087" />
+      <path d="M22 20 L27 27 L22 25 L18 27 Z" fill="#fff" opacity="0.9" />
+      <path d="M0 46 H64 V52 a12 12 0 0 1 -12 12 H12 A12 12 0 0 1 0 52 Z" fill="#5B7DBF" />
+      <path d="M10 53 q5 -3 10 0 t10 0 t10 0 t10 0" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" opacity="0.8" />
+    </svg>
+  )
+}
+
+function IllustrationHotel() {
+  return (
+    <svg {...SVG_PROPS}>
+      <rect width="64" height="64" rx="12" fill="#E8EEF8" />
+      <rect x="16" y="12" width="32" height="42" rx="2" fill="#003087" />
+      <rect x="13" y="10" width="38" height="5" rx="1.5" fill="#001a4d" />
+      {[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => (
+        <rect key={r + '-' + c} x={21 + c * 10} y={19 + r * 8} width="5" height="5" rx="1" fill="#fff" opacity={(r + c) % 3 === 1 ? 0.45 : 0.9} />
+      )))}
+      <rect x="28" y="44" width="8" height="10" rx="1" fill="#D42B2B" />
+      <rect x="8" y="54" width="48" height="2.5" rx="1.2" fill="#001a4d" opacity="0.35" />
+    </svg>
+  )
+}
+
+function IllustrationAuto() {
+  return (
+    <svg {...SVG_PROPS}>
+      <rect width="64" height="64" rx="12" fill="#E8EEF8" />
+      <path d="M9 40 L13 31 Q15 27 20 27 H40 Q44 27 46.5 30.5 L52 37 Q56 38 56 42 V45 H9 Z" fill="#003087" />
+      <path d="M17 31 H27 V37 H14.5 Z M30 31 H39.5 Q41.5 31 43 33 L46 37 H30 Z" fill="#E8EEF8" />
+      <rect x="9" y="40" width="5" height="3" rx="1.5" fill="#D42B2B" />
+      <circle cx="22" cy="46" r="6" fill="#001a4d" />
+      <circle cx="22" cy="46" r="2.3" fill="#fff" />
+      <circle cx="44" cy="46" r="6" fill="#001a4d" />
+      <circle cx="44" cy="46" r="2.3" fill="#fff" />
+    </svg>
+  )
+}
+
 // Encadré « Préparer votre visite » : 3 boutons affiliés en haut de fiche.
 // Chaque bouton porte data-emplacement (lu par AffiliateTracker).
 export default function PreparerVisite({ slug, ville, lat, lng, region, lang }) {
@@ -9,17 +55,20 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang }) 
 
   const boutons = [
     {
-      emplacement: `visite-hotel-${slug}`,
-      label: isFr ? 'Hôtels' : 'Hotels',
-      href: withSid(bookingSearchUrl(ville, lang), `visite-hotel-${slug}`),
-    },
-    {
       emplacement: `visite-activites-${slug}`,
+      Icon: IllustrationPaysage,
       label: isFr ? 'Activités' : 'Activities',
       href: viatorUrl(lang, `visite-${slug}`, texteViator),
     },
     {
+      emplacement: `visite-hotel-${slug}`,
+      Icon: IllustrationHotel,
+      label: isFr ? 'Hôtels' : 'Hotels',
+      href: withSid(bookingSearchUrl(ville, lang), `visite-hotel-${slug}`),
+    },
+    {
       emplacement: `visite-auto-${slug}`,
+      Icon: IllustrationAuto,
       label: isFr ? "Location d'auto" : 'Car rental',
       href: discovercarsNearestUrl(lat, lng, lang, region),
     },
@@ -41,10 +90,11 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang }) 
             target="_blank"
             rel="noopener sponsored nofollow"
             data-emplacement={b.emplacement}
-            className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-quebec-blue transition-colors hover:border-quebec-blue hover:bg-blue-50"
+            className="group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 text-base font-semibold text-quebec-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-quebec-blue hover:shadow-md"
           >
-            <span>{b.label}</span>
-            <span aria-hidden="true" className="text-slate-400">↗</span>
+            <b.Icon />
+            <span className="flex-1">{b.label}</span>
+            <span aria-hidden="true" className="pr-1 text-slate-300 transition-colors group-hover:text-quebec-blue">↗</span>
           </a>
         ))}
       </div>
