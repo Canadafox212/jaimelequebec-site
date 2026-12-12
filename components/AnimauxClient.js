@@ -121,7 +121,9 @@ function bookingUrl(site) {
   const d = BOOKING_DEST[ville]
   const { id, type = 'city', filtre = true } = typeof d === 'object' ? d : { id: d }
   const dest = id ? `&dest_id=${id}&dest_type=${type}` : ''
-  const nflt = filtre ? '&nflt=hotelfacility%3D4' : ''
+  // travelling_with_pets=1 traverse le lien CJ ; nflt=hotelfacility%3D4 y est supprimé
+  // ou vide les résultats.
+  const nflt = filtre ? '&travelling_with_pets=1' : ''
   return cjBookingUrl(`https://www.booking.com/searchresults.fr.html?ss=${q}${dest}${nflt}`)
 }
 
