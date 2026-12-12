@@ -3,10 +3,11 @@
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import AnimauxMap from './AnimauxMap'
+import { cjBookingUrl } from '@/lib/affiliates'
 
 function bookingUrl(region) {
   const q = encodeURIComponent('Québec ' + region)
-  return `https://www.booking.com/searchresults.fr.html?ss=${q}&nflt=hotelfacility%3D4`
+  return cjBookingUrl(`https://www.booking.com/searchresults.fr.html?ss=${q}&nflt=hotelfacility%3D4`)
 }
 
 const BADGE_COLORS = {
