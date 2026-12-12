@@ -55,17 +55,72 @@ const BOOKING_DEST = {
   "Îles-de-la-Madeleine": { id: "4659", type: "region", filtre: false },
 }
 
+// Coordonnées des villes Booking, pour trouver la plus proche de chaque fiche.
+const BOOKING_COORDS = {
+  "Montréal": [45.5017, -73.5673],
+  "Québec": [46.8139, -71.2080],
+  "Saint-Jean-sur-Richelieu": [45.3070, -73.2626],
+  "Gaspé": [48.8312, -64.4819],
+  "Matane": [48.8466, -67.5336],
+  "Sherbrooke": [45.4042, -71.8929],
+  "Mont-Tremblant": [46.1185, -74.5962],
+  "Gatineau": [45.4765, -75.7013],
+  "Rouyn-Noranda": [48.2366, -79.0231],
+  "Rimouski": [48.4488, -68.5230],
+  "Lévis": [46.8032, -71.1779],
+  "Saguenay": [48.4280, -71.0686],
+  "Baie-Comeau": [49.2217, -68.1500],
+  "Baie-Saint-Paul": [47.4407, -70.5029],
+  "Trois-Rivières": [46.3432, -72.5476],
+  "Drummondville": [45.8838, -72.4843],
+  "Dolbeau-Mistassini": [48.8760, -72.2370],
+  "Laval": [45.6066, -73.7124],
+  "Joliette": [46.0167, -73.4333],
+}
+
+function distKm(lat1, lng1, lat2, lng2) {
+  const r = Math.PI / 180
+  const a = Math.sin((lat2 - lat1) * r / 2) ** 2
+    + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lng2 - lng1) * r / 2) ** 2
+  return 12742 * Math.asin(Math.sqrt(a))
+}
+
+// Fiches où la ville la plus proche est de l'autre côté du fleuve ou du golfe :
+// on garde la ville de la région.
+const VILLE_REGION_FORCEE = new Set([
+  'QC-ANIM-0002', // Anticosti
+  'QC-ANIM-0046', // Tadoussac
+  'QC-ANIM-0099', // Mingan
+  'QC-ANIM-0104', // Canal-de-Saint-Ours
+  'QC-ANIM-0088', // Bataille-de-la-Ristigouche (baie des Chaleurs)
+  'QC-ANIM-0111', // Miguasha (baie des Chaleurs)
+])
+const GAIN_MIN_KM = 30
+
+// Ville de la région, sauf si une autre ville Booking est nettement plus proche
+// de la fiche (au moins GAIN_MIN_KM de moins). Les Îles-de-la-Madeleine restent à part.
+function villeLaPlusProche(site) {
+  const villeRegion = BOOKING_VILLE[site.region]
+  if (villeRegion === 'Îles-de-la-Madeleine') return villeRegion
+  if (!Number.isFinite(site.lat) || !Number.isFinite(site.lng)) return null
+  if (VILLE_REGION_FORCEE.has(site.id)) return villeRegion || null
+  let best = null, bestD = Infinity
+  for (const [v, [la, ln]] of Object.entries(BOOKING_COORDS)) {
+    const d = distKm(site.lat, site.lng, la, ln)
+    if (d < bestD) { bestD = d; best = v }
+  }
+  const regionCoords = BOOKING_COORDS[villeRegion]
+  if (!regionCoords) return best
+  const dRegion = distKm(site.lat, site.lng, regionCoords[0], regionCoords[1])
+  return dRegion - bestD >= GAIN_MIN_KM ? best : villeRegion
+}
+
 function bookingUrl(site) {
-  const ville = site.booking_ville || BOOKING_VILLE[site.region] || site.region
+  const ville = site.booking_ville || villeLaPlusProche(site) || BOOKING_VILLE[site.region] || site.region
   const q = encodeURIComponent(ville)
   const d = BOOKING_DEST[ville]
   const { id, type = 'city', filtre = true } = typeof d === 'object' ? d : { id: d }
-  // Coordonnées de la fiche : recherche dans un rayon de 25 km autour du lieu.
-  // La ville de la région sert d'étiquette. Sans coordonnées : dest_id de la ville.
-  const hasGps = Number.isFinite(site.lat) && Number.isFinite(site.lng)
-  const dest = hasGps
-    ? `&latitude=${site.lat}&longitude=${site.lng}&radius=25`
-    : id ? `&dest_id=${id}&dest_type=${type}` : ''
+  const dest = id ? `&dest_id=${id}&dest_type=${type}` : ''
   const nflt = filtre ? '&nflt=hotelfacility%3D4' : ''
   return cjBookingUrl(`https://www.booking.com/searchresults.fr.html?ss=${q}${dest}${nflt}`)
 }
