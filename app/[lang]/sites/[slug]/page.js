@@ -8,6 +8,7 @@ import AttractionCard from '@/components/AttractionCard'
 import MapModal from '@/components/MapModal'
 import ShareLieuButton from '@/components/ShareLieuButton'
 import AddToRoadTripButton from '@/components/AddToRoadTripButton'
+import PreparerVisite from '@/components/PreparerVisite'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { bookingSearchUrl, getHotelAffiliation, withSid } from '@/lib/affiliates'
 import labelI18n from '@/data/activity-labels-i18n.json'
@@ -241,6 +242,8 @@ export default async function AttractionPage({ params }) {
         <p className="text-xl text-gray-600 leading-relaxed mb-6 border-l-4 border-quebec-red pl-5 italic font-light">
           {summary}
         </p>
+
+        <PreparerVisite slug={slug} ville={ville} lat={loc.latitude} lng={loc.longitude} region={loc.region_touristique} lang={lang} />
 
         {/* Boutons d'action : partage + road trip */}
         <div className="mb-8 flex flex-wrap gap-3 items-center">
