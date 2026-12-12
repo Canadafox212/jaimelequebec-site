@@ -5,9 +5,64 @@ import Link from 'next/link'
 import AnimauxMap from './AnimauxMap'
 import { cjBookingUrl } from '@/lib/affiliates'
 
-function bookingUrl(region) {
-  const q = encodeURIComponent('Québec ' + region)
-  return cjBookingUrl(`https://www.booking.com/searchresults.fr.html?ss=${q}&nflt=hotelfacility%3D4`)
+const BOOKING_VILLE = {
+  "Montréal": "Montréal",
+  "Capitale-Nationale": "Québec",
+  "Montérégie": "Saint-Jean-sur-Richelieu",
+  "Gaspésie": "Gaspé",
+  "Gaspésie / Bas-Saint-Laurent": "Matane",
+  "Cantons-de-l'Est": "Sherbrooke",
+  "Cantons-de-l'Est (Estrie)": "Sherbrooke",
+  "Laurentides": "Mont-Tremblant",
+  "Outaouais": "Gatineau",
+  "Abitibi-Témiscamingue": "Rouyn-Noranda",
+  "Bas-Saint-Laurent": "Rimouski",
+  "Chaudière-Appalaches": "Lévis",
+  "Saguenay–Lac-Saint-Jean": "Saguenay",
+  "Côte-Nord": "Baie-Comeau",
+  "Charlevoix": "Baie-Saint-Paul",
+  "Mauricie": "Trois-Rivières",
+  "Îles-de-la-Madeleine": "Îles-de-la-Madeleine",
+  "Centre-du-Québec": "Drummondville",
+  "Nord-du-Québec (Eeyou Istchee Baie-James et Nunavik)": "Dolbeau-Mistassini",
+  "Laval": "Laval",
+  "Lanaudière": "Joliette",
+}
+
+// Identifiants de destination Booking (dest_id). Sans eux, Booking peut
+// résoudre le nom vers une autre ville (ex. Baie-Saint-Paul → Copenhague).
+const BOOKING_DEST = {
+  "Montréal": "-569541",
+  "Québec": "-571851",
+  "Saint-Jean-sur-Richelieu": "900040733",
+  "Gaspé": "-565124",
+  "Matane": "-568834",
+  "Sherbrooke": "-573541",
+  "Mont-Tremblant": "-569558",
+  "Gatineau": "-565140",
+  "Rouyn-Noranda": "-572546",
+  "Rimouski": "-572272",
+  "Lévis": "-567916",
+  "Saguenay": "900049261",
+  "Baie-Comeau": "-560529",
+  "Baie-Saint-Paul": "-560537",
+  "Trois-Rivières": "-574988",
+  "Drummondville": "-563797",
+  "Dolbeau-Mistassini": "-563690",
+  "Laval": "-567785",
+  "Joliette": "-566869",
+  // Région (pas ville), et Booking n'y propose pas le filtre « animaux admis »
+  "Îles-de-la-Madeleine": { id: "4659", type: "region", filtre: false },
+}
+
+function bookingUrl(site) {
+  const ville = site.booking_ville || BOOKING_VILLE[site.region] || site.region
+  const q = encodeURIComponent(ville)
+  const d = BOOKING_DEST[ville]
+  const { id, type = 'city', filtre = true } = typeof d === 'object' ? d : { id: d }
+  const dest = id ? `&dest_id=${id}&dest_type=${type}` : ''
+  const nflt = filtre ? '&nflt=hotelfacility%3D4' : ''
+  return cjBookingUrl(`https://www.booking.com/searchresults.fr.html?ss=${q}${dest}${nflt}`)
 }
 
 const BADGE_COLORS = {
@@ -99,7 +154,7 @@ function SiteCard({ site, t, lang }) {
           </a>
         )}
         <a
-          href={bookingUrl(site.region)}
+          href={bookingUrl(site)}
           target="_blank"
           rel="noopener noreferrer sponsored"
           className="inline-block text-xs bg-blue-600 text-white px-3 py-1.5 rounded-lg font-medium hover:bg-blue-700 transition-colors"
