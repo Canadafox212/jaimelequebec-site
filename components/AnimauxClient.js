@@ -60,7 +60,12 @@ function bookingUrl(site) {
   const q = encodeURIComponent(ville)
   const d = BOOKING_DEST[ville]
   const { id, type = 'city', filtre = true } = typeof d === 'object' ? d : { id: d }
-  const dest = id ? `&dest_id=${id}&dest_type=${type}` : ''
+  // Coordonnées de la fiche : recherche dans un rayon de 25 km autour du lieu.
+  // La ville de la région sert d'étiquette. Sans coordonnées : dest_id de la ville.
+  const hasGps = Number.isFinite(site.lat) && Number.isFinite(site.lng)
+  const dest = hasGps
+    ? `&latitude=${site.lat}&longitude=${site.lng}&radius=25`
+    : id ? `&dest_id=${id}&dest_type=${type}` : ''
   const nflt = filtre ? '&nflt=hotelfacility%3D4' : ''
   return cjBookingUrl(`https://www.booking.com/searchresults.fr.html?ss=${q}${dest}${nflt}`)
 }
