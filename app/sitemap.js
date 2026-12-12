@@ -4,7 +4,8 @@ import { getAllArticles } from '@/lib/articles'
 import { LANGS } from '@/lib/i18n'
 import { allEtabSlugs } from '@/lib/etabSlugs'
 
-const BASE = 'https://jaimelequebec.org'
+import { SITE_URL } from '@/lib/site'
+const BASE = SITE_URL
 
 function alts(path) {
   const langs = Object.fromEntries(LANGS.map(l => [l, `${BASE}/${l}${path}`]))

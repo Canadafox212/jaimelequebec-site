@@ -100,7 +100,7 @@ export default async function ActivitesIndex({ params }) {
               ? 'Des centaines d\'activités et excursions à réserver en ligne — nature, culture, aventure.'
               : 'Hundreds of activities and excursions to book online — nature, culture, adventure.'}
           </p>
-          <a href={gygUrl('province-de-quebec-l561', lang)} target="_blank" rel="noopener noreferrer sponsored"
+          <a href={gygUrl('province-de-quebec-l561', lang)} target="_blank" rel="noopener sponsored"
             className="inline-block bg-white text-orange-600 font-bold px-8 py-3 rounded-full hover:bg-orange-50 transition-colors shadow-lg text-sm">
             {lang === 'fr' ? 'Découvrir toutes les activités →' : 'Browse all activities →'}
           </a>

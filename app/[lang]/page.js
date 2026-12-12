@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import Image from 'next/image'
 import CoupsDeCoeurCarousel from '@/components/CoupsDeCoeurCarousel'
@@ -35,12 +36,12 @@ export default async function HomePage({ params }) {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: "J'aime le Québec",
-    url: `https://jaimelequebec.org/${lang}`,
+    url: `${SITE_URL}/${lang}`,
     description: t.home.hero_subtitle,
     inLanguage: lang,
     potentialAction: {
       '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: `https://jaimelequebec.org/${lang}/recherche?q={search_term_string}` },
+      target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/${lang}/recherche?q={search_term_string}` },
       'query-input': 'required name=search_term_string',
     },
   }
@@ -322,28 +323,28 @@ export default async function HomePage({ params }) {
               <span className="w-8 h-8 rounded-full bg-slate-100 border border-gray-200 flex items-center justify-center text-slate-400 text-xl font-bold shadow-sm group-open:rotate-45 transition-transform duration-200 shrink-0">+</span>
             </summary>
             <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <a href={bookingRegionUrl(lang)} target="_blank" rel="noopener noreferrer sponsored"
+              <a href={bookingRegionUrl(lang)} target="_blank" rel="noopener sponsored"
                 className="flex flex-col items-center gap-2 bg-[#003580] text-white rounded-xl p-4 hover:bg-[#00245c] transition-colors text-center">
                 <span className="font-bold text-sm">Booking.com</span>
                 <span className="text-xs text-blue-200 leading-snug">
                   {lang === 'fr' ? 'Hôtels & hébergements' : 'Hotels & accommodations'}
                 </span>
               </a>
-              <a href={discovercarsUrl(null, lang)} target="_blank" rel="noopener noreferrer sponsored"
+              <a href={discovercarsUrl(null, lang)} target="_blank" rel="noopener sponsored"
                 className="flex flex-col items-center gap-2 bg-slate-800 text-white rounded-xl p-4 hover:bg-slate-900 transition-colors text-center">
                 <span className="font-bold text-sm">DiscoverCars</span>
                 <span className="text-xs text-slate-300 leading-snug">
                   {lang === 'fr' ? 'Location de voiture' : 'Car rental'}
                 </span>
               </a>
-              <a href={gygUrl('province-de-quebec-l561', lang)} target="_blank" rel="noopener noreferrer sponsored"
+              <a href={gygUrl('province-de-quebec-l561', lang)} target="_blank" rel="noopener sponsored"
                 className="flex flex-col items-center gap-2 bg-[#FF5533] text-white rounded-xl p-4 hover:bg-red-700 transition-colors text-center">
                 <span className="font-bold text-sm">GetYourGuide</span>
                 <span className="text-xs text-red-100 leading-snug">
                   {lang === 'fr' ? 'Visites & activités' : 'Tours & activities'}
                 </span>
               </a>
-              <a href={viatorUrl(lang)} target="_blank" rel="noopener noreferrer sponsored"
+              <a href={viatorUrl(lang, 'accueil')} target="_blank" rel="noopener sponsored"
                 className="flex flex-col items-center gap-2 bg-[#1a1a2e] text-white rounded-xl p-4 hover:bg-[#0f0f1a] transition-colors text-center">
                 <span className="font-bold text-sm">Viator</span>
                 <span className="text-xs text-slate-300 leading-snug">

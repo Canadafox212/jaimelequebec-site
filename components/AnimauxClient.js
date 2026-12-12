@@ -218,7 +218,7 @@ function SiteCard({ site, t, lang }) {
         <a
           href={bookingUrl(site)}
           target="_blank"
-          rel="noopener noreferrer sponsored"
+          rel="noopener sponsored"
           className="inline-block text-xs bg-blue-600 text-white px-3 py-1.5 rounded-lg font-medium hover:bg-blue-700 transition-colors"
         >
           {t.booking_cta}

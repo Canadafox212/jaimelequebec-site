@@ -110,22 +110,22 @@ export default function Footer({ t, lang }) {
             </p>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href={bookingRegionUrl(lang)} target="_blank" rel="noopener noreferrer sponsored" className="text-slate-400 hover:text-white transition-colors">
+                <a href={bookingRegionUrl(lang)} target="_blank" rel="noopener sponsored" className="text-slate-400 hover:text-white transition-colors">
                   Booking.com
                 </a>
               </li>
               <li>
-                <a href={discovercarsUrl(null, lang)} target="_blank" rel="noopener noreferrer sponsored" className="text-slate-400 hover:text-white transition-colors">
+                <a href={discovercarsUrl(null, lang)} target="_blank" rel="noopener sponsored" className="text-slate-400 hover:text-white transition-colors">
                   Discovercars
                 </a>
               </li>
               <li>
-                <a href={gygUrl(undefined, lang)} target="_blank" rel="noopener noreferrer sponsored" className="text-slate-400 hover:text-white transition-colors">
+                <a href={gygUrl(undefined, lang)} target="_blank" rel="noopener sponsored" className="text-slate-400 hover:text-white transition-colors">
                   GetYourGuide
                 </a>
               </li>
               <li>
-                <a href={viatorUrl?.(lang) ?? 'https://www.viator.com'} target="_blank" rel="noopener noreferrer sponsored" className="text-slate-400 hover:text-white transition-colors">
+                <a href={viatorUrl?.(lang, 'pied-page') ?? 'https://www.viator.com'} target="_blank" rel="noopener sponsored" className="text-slate-400 hover:text-white transition-colors">
                   Viator
                 </a>
               </li>

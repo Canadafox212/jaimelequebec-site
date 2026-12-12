@@ -1,12 +1,12 @@
 const ACK = {
-  fr: { subject: "Merci de nous avoir contactés — J'aime le Québec", greeting: 'Bonjour', body: "Nous avons bien reçu votre message et vous répondrons dans les meilleurs délais.\n\nL'équipe J'aime le Québec\njaimelequebec.org" },
-  en: { subject: "Thank you for contacting us — J'aime le Québec", greeting: 'Hello', body: "We have received your message and will get back to you as soon as possible.\n\nThe J'aime le Québec team\njaimelequebec.org" },
-  es: { subject: "Gracias por contactarnos — J'aime le Québec", greeting: 'Hola', body: "Hemos recibido su mensaje y le responderemos a la brevedad.\n\nEl equipo de J'aime le Québec\njaimelequebec.org" },
-  de: { subject: "Vielen Dank für Ihre Nachricht — J'aime le Québec", greeting: 'Hallo', body: "Wir haben Ihre Nachricht erhalten und werden uns so schnell wie möglich bei Ihnen melden.\n\nDas Team von J'aime le Québec\njaimelequebec.org" },
-  pt: { subject: "Obrigado pelo seu contacto — J'aime le Québec", greeting: 'Olá', body: "Recebemos a sua mensagem e responderemos o mais brevemente possível.\n\nA equipa de J'aime le Québec\njaimelequebec.org" },
-  ru: { subject: "Спасибо за обращение — J'aime le Québec", greeting: 'Здравствуйте', body: "Мы получили ваше сообщение и ответим вам как можно скорее.\n\nКоманда J'aime le Québec\njaimelequebec.org" },
-  zh: { subject: "感谢您联系我们 — J'aime le Québec", greeting: '您好', body: "我们已收到您的留言，将尽快回复您。\n\nJ'aime le Québec 团队\njaimelequebec.org" },
-  hi: { subject: "हमसे संपर्क करने के लिए धन्यवाद — J'aime le Québec", greeting: 'नमस्ते', body: "हमें आपका संदेश मिल गया है और हम जल्द से जल्द आपसे संपर्क करेंगे।\n\nJ'aime le Québec टीम\njaimelequebec.org" },
+  fr: { subject: "Merci de nous avoir contactés — J'aime le Québec", greeting: 'Bonjour', body: "Nous avons bien reçu votre message et vous répondrons dans les meilleurs délais.\n\nL'équipe J'aime le Québec\njaimelequebec.com" },
+  en: { subject: "Thank you for contacting us — J'aime le Québec", greeting: 'Hello', body: "We have received your message and will get back to you as soon as possible.\n\nThe J'aime le Québec team\njaimelequebec.com" },
+  es: { subject: "Gracias por contactarnos — J'aime le Québec", greeting: 'Hola', body: "Hemos recibido su mensaje y le responderemos a la brevedad.\n\nEl equipo de J'aime le Québec\njaimelequebec.com" },
+  de: { subject: "Vielen Dank für Ihre Nachricht — J'aime le Québec", greeting: 'Hallo', body: "Wir haben Ihre Nachricht erhalten und werden uns so schnell wie möglich bei Ihnen melden.\n\nDas Team von J'aime le Québec\njaimelequebec.com" },
+  pt: { subject: "Obrigado pelo seu contacto — J'aime le Québec", greeting: 'Olá', body: "Recebemos a sua mensagem e responderemos o mais brevemente possível.\n\nA equipa de J'aime le Québec\njaimelequebec.com" },
+  ru: { subject: "Спасибо за обращение — J'aime le Québec", greeting: 'Здравствуйте', body: "Мы получили ваше сообщение и ответим вам как можно скорее.\n\nКоманда J'aime le Québec\njaimelequebec.com" },
+  zh: { subject: "感谢您联系我们 — J'aime le Québec", greeting: '您好', body: "我们已收到您的留言，将尽快回复您。\n\nJ'aime le Québec 团队\njaimelequebec.com" },
+  hi: { subject: "हमसे संपर्क करने के लिए धन्यवाद — J'aime le Québec", greeting: 'नमस्ते', body: "हमें आपका संदेश मिल गया है और हम जल्द से जल्द आपसे संपर्क करेंगे।\n\nJ'aime le Québec टीम\njaimelequebec.com" },
 }
 
 export async function POST(request) {

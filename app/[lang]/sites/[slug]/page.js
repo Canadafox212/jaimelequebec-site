@@ -9,7 +9,7 @@ import MapModal from '@/components/MapModal'
 import ShareLieuButton from '@/components/ShareLieuButton'
 import AddToRoadTripButton from '@/components/AddToRoadTripButton'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
-import { bookingSearchUrl, getHotelAffiliation } from '@/lib/affiliates'
+import { bookingSearchUrl, getHotelAffiliation, withSid } from '@/lib/affiliates'
 import labelI18n from '@/data/activity-labels-i18n.json'
 import servicesData from '@/data/services.json'
 import animauxData from '@/data/animaux.json'
@@ -34,7 +34,8 @@ function resolveContent(attraction, lang) {
   }
 }
 
-const BASE = 'https://jaimelequebec.org'
+import { SITE_URL } from '@/lib/site'
+const BASE = SITE_URL
 
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params
@@ -377,7 +378,7 @@ export default async function AttractionPage({ params }) {
                           )}
                         </div>
                         {affiliation && (
-                          <a href={affiliation.affiliate_url} target="_blank" rel="sponsored nofollow noopener"
+                          <a href={withSid(affiliation.affiliate_url, `hotel-${slug}`)} target="_blank" rel="sponsored nofollow noopener"
                             className="ml-4 mt-1.5 inline-flex items-center justify-center gap-1.5 self-start bg-[#003580] hover:bg-[#002a66] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors shadow-sm">
                             {affiliation.button_label || (isFr ? 'Voir les disponibilités' : 'Check availability')}
                           </a>
@@ -406,9 +407,9 @@ export default async function AttractionPage({ params }) {
             </p>
           </div>
           <a
-            href={bookingSearchUrl(ville, lang)}
+            href={withSid(bookingSearchUrl(ville, lang), `fiche-${slug}`)}
             target="_blank"
-            rel="noopener noreferrer sponsored"
+            rel="noopener sponsored"
             className="shrink-0 inline-block bg-white text-[#003580] font-bold px-6 py-3 rounded-full hover:bg-blue-50 transition-colors shadow-md text-sm whitespace-nowrap"
           >
             {isFr ? 'Voir les hébergements →' : 'Search accommodation →'}

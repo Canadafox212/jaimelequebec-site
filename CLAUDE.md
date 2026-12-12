@@ -44,7 +44,8 @@ principalement aux visiteurs européens francophones, avec un volet
 monétisation par affiliation touristique (Booking.com, GetYourGuide, Viator)
 et un volet B2B (abonnements marchands Bronze/Silver/Gold).
 
-Domaine prévu : jaimelequebec.org (enregistré chez Hostinger — le domaine
+Adresse principale : https://jaimelequebec.com — jaimelequebec.org redirige vers elle.
+Domaine .org (enregistré chez Hostinger — le domaine
 reste là-bas, seul l'hébergement du site change).
 Aucun site n'est actuellement en ligne — pas de contrainte de migration
 en direct, le nouveau site se construit sans pression de timing.

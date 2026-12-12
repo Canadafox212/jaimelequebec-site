@@ -2,6 +2,9 @@ import './globals.css'
 import 'flag-icons/css/flag-icons.min.css'
 import { Inter, Playfair_Display } from 'next/font/google'
 import PWARegister from '@/components/PWARegister'
+import { SITE_URL } from '@/lib/site'
+import AffiliateTracker from '@/components/AffiliateTracker'
+import { Analytics } from '@vercel/analytics/next'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -18,7 +21,7 @@ const playfair = Playfair_Display({
 export const metadata = {
   title: { default: "J'aime le Québec", template: "%s — J'aime le Québec" },
   description: "Votre guide touristique du Québec — 200 sites incontournables, parcs nationaux, villes historiques et nature sauvage.",
-  metadataBase: new URL('https://jaimelequebec.org'),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     siteName: "J'aime le Québec",
     type: 'website',
@@ -53,6 +56,8 @@ export default function RootLayout({ children }) {
       <body className="bg-slate-50 min-h-screen flex flex-col font-sans">
         {children}
         <PWARegister />
+        <AffiliateTracker />
+        <Analytics />
       </body>
     </html>
   )

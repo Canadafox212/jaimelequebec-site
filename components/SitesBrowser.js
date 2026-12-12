@@ -208,7 +208,7 @@ function Browser({ sp, lang, t, regions, themes, themesDisponibles, attractions,
               ? 'Visites guidées, excursions et expériences inoubliables — réservez facilement via Viator.'
               : 'Guided tours, excursions and unforgettable experiences — book easily via Viator.'}
           </p>
-          <a href={viatorHref} target="_blank" rel="noopener noreferrer sponsored"
+          <a href={viatorHref} target="_blank" rel="noopener sponsored"
             className="inline-block bg-white text-emerald-700 font-bold px-8 py-3 rounded-full hover:bg-emerald-50 transition-colors shadow-lg text-sm">
             {lang === 'fr' ? 'Voir les visites guidées →' : 'Browse guided tours →'}
           </a>

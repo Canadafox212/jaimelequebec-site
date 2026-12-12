@@ -1,3 +1,5 @@
+import { SITE_URL } from '@/lib/site'
+
 export default function robots() {
   return {
     rules: [
@@ -13,6 +15,6 @@ export default function robots() {
         disallow: ['/admin/', '/api/'],
       },
     ],
-    sitemap: 'https://jaimelequebec.org/sitemap.xml',
+    sitemap: `${SITE_URL}/sitemap.xml`,
   }
 }

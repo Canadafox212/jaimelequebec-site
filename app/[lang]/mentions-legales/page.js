@@ -38,7 +38,7 @@ function FrVersion() {
 
       <Section title="Éditeur du site">
         <p><strong>Nom :</strong> Philippe Goupil</p>
-        <p><strong>Site web :</strong> jaimelequebec.com · jaimelequebec.org</p>
+        <p><strong>Site web :</strong> jaimelequebec.com</p>
         <p><strong>Courriel :</strong> <a href="mailto:philippegoupil@jaimelequebec.com" className="text-quebec-blue hover:underline">philippegoupil@jaimelequebec.com</a></p>
         <p><strong>Siège social :</strong> Québec, Canada</p>
         <p className="text-gray-500 text-xs mt-2">
@@ -129,7 +129,7 @@ function EnVersion() {
 
       <Section title="Publisher">
         <p><strong>Name:</strong> Philippe Goupil</p>
-        <p><strong>Website:</strong> jaimelequebec.com · jaimelequebec.org</p>
+        <p><strong>Website:</strong> jaimelequebec.com</p>
         <p><strong>Email:</strong> <a href="mailto:philippegoupil@jaimelequebec.com" className="text-quebec-blue hover:underline">philippegoupil@jaimelequebec.com</a></p>
         <p><strong>Location:</strong> Québec, Canada</p>
         <p className="text-gray-500 text-xs mt-2">

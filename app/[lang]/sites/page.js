@@ -132,7 +132,7 @@ export default async function AttractionsPage({ params }) {
         regionsDesc={descByRegion}
         petMap={petMap}
         pmrMap={pmrData}
-        viatorHref={viatorUrl(lang)}
+        viatorHref={viatorUrl(lang, 'sites')}
       />
     </>
   )

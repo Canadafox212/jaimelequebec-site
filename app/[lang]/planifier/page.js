@@ -59,7 +59,7 @@ export default async function PlanifierPage({ params }) {
           <a
             href={discovercarsUrl(null, lang)}
             target="_blank"
-            rel="noopener noreferrer sponsored"
+            rel="noopener sponsored"
             className="inline-block bg-amber-500 text-white font-bold px-8 py-3.5 rounded-full hover:bg-amber-600 transition-colors shadow-lg text-sm"
           >
             {th.voiture_cta}

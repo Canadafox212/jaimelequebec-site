@@ -567,7 +567,7 @@ function OvernightPanel({ stop, attractions }) {
     <div className="ml-6 -mt-0.5 mb-1 bg-purple-50 border border-purple-200 rounded-xl px-3 py-2.5">
       <div className="flex items-center justify-between mb-2">
         <p className="text-xs font-bold text-purple-800">🏨 Hébergements à proximité</p>
-        <a href={bookingUrl} target="_blank" rel="noopener noreferrer"
+        <a href={bookingUrl} target="_blank" rel="noopener sponsored"
           className="text-xs bg-blue-600 text-white px-2.5 py-0.5 rounded-full hover:bg-blue-700 transition-colors shrink-0">
           Voir les disponibilités →
         </a>

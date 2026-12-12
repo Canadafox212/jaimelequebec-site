@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import { getExpressionBySlug, getAllSlugs } from '@/lib/expressions'
 import { getDictionary, LANGS, getAlternates } from '@/lib/i18n'
@@ -75,7 +76,7 @@ export default async function ExpressionPage({ params }) {
     inDefinedTermSet: {
       '@type': 'DefinedTermSet',
       name: "Dictionnaire du québécois — J'aime le Québec",
-      url: `https://jaimelequebec.org/${lang}/expressions`,
+      url: `${SITE_URL}/${lang}/expressions`,
     },
   }
 
