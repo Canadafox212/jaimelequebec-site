@@ -4,6 +4,9 @@ import { getRegion, getRegionThemeList, getRegionsWithCounts } from '@/lib/activ
 import ThemeCard from '@/components/ThemeCard'
 import QuebecRegionMap from '@/components/QuebecRegionMap'
 import RegionImageBanner from '@/components/RegionImageBanner'
+import PreparerVisite from '@/components/PreparerVisite'
+import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
+import { discovercarsNearestUrl, discovercarsUrl } from '@/lib/affiliates'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { readFileSync } from 'fs'
 import { join } from 'path'
@@ -56,6 +59,7 @@ export default async function RegionThemes({ params }) {
   const themes = getRegionThemeList(region)
   const regionImg = REGION_IMAGES[r.num] ?? null
   const nomFr = r.nom_fr
+  const affil = REGIONS_AFFILIATION[r.num] ?? null
   const animauxData = JSON.parse(readFileSync(join(process.cwd(), 'data', 'animaux.json'), 'utf8'))
   const sitesChien = animauxData.filter(a =>
     a.chiens === 'OUI' && (a.region.includes(nomFr) || nomFr.includes(a.region))
@@ -94,6 +98,18 @@ export default async function RegionThemes({ params }) {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 py-10">
+        {affil && (
+          <PreparerVisite
+            lang={lang}
+            titre={lang === 'fr' ? 'Préparer votre séjour' : 'Plan your trip'}
+            sousTitre={nom}
+            code={affil.code}
+            hotelHref={affil.booking(lang)}
+            viatorTexte={affil.viator}
+            autoHref={r.num === 7 ? discovercarsUrl('chicoutimi', lang) : discovercarsNearestUrl(r.lat, r.lng, lang)}
+          />
+        )}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {themes.map(({ theme, count, sous }) => (
             <ThemeCard key={theme.id} lang={lang} region={region} theme={theme} count={count} saison={theme.saison} sous={sous} />
