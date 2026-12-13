@@ -16,6 +16,20 @@ function IllustrationPaysage() {
   )
 }
 
+function IllustrationLibre() {
+  return (
+    <svg {...SVG_PROPS}>
+      <rect width="64" height="64" rx="12" fill="#E8EEF8" />
+      <circle cx="49" cy="15" r="5" fill="#D42B2B" opacity="0.9" />
+      <path d="M0 50 Q16 38 30 44 T64 38 V52 a12 12 0 0 1 -12 12 H12 A12 12 0 0 1 0 52 Z" fill="#5B7DBF" />
+      <path d="M30 56 Q26 48 32 44 Q38 40 34 34" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeDasharray="1 4" opacity="0.9" />
+      <rect x="30" y="12" width="3.2" height="32" rx="1.2" fill="#001a4d" />
+      <path d="M33 14 H49 L53 18.5 L49 23 H33 Z" fill="#003087" />
+      <path d="M30 26 H17 L13 30.5 L17 35 H30 Z" fill="#003087" />
+    </svg>
+  )
+}
+
 function IllustrationHotel() {
   return (
     <svg {...SVG_PROPS}>
@@ -48,53 +62,65 @@ function IllustrationAuto() {
 
 // Encadré « Préparer votre visite » : 3 boutons affiliés en haut de fiche.
 // Chaque bouton porte data-emplacement (lu par AffiliateTracker).
-export default function PreparerVisite({ slug, ville, lat, lng, region, lang }) {
+// Props optionnelles (pages région) : titre, sousTitre, code, hotelHref, viatorTexte, autoHref.
+// Sans elles, rendu et liens des fiches inchangés.
+export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, viatorTexte, autoHref }) {
   const isFr = lang === 'fr'
   const norm = (s) => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
-  const texteViator = norm(ville) === 'quebec' ? 'Québec' : `${ville}, Québec`
+  const estRegion = code != null
+  const texteViator = estRegion ? viatorTexte : (norm(ville) === 'quebec' ? 'Québec' : `${ville}, Québec`)
+  const id = estRegion ? `region-${code}` : `visite-${slug}`
+  const emp = (type) => (estRegion ? `region-${code}-${type}` : `visite-${type}-${slug}`)
 
   const boutons = [
+    ...(estRegion ? [{
+      emplacement: emp('activites-libres'),
+      Icon: IllustrationLibre,
+      label: isFr ? 'Activités libres' : 'Free activities',
+      href: '#activites-region',
+      interne: true,
+    }] : []),
     {
-      emplacement: `visite-activites-${slug}`,
+      emplacement: emp('activites'),
       Icon: IllustrationPaysage,
-      label: isFr ? 'Activités' : 'Activities',
-      href: viatorUrl(lang, `visite-${slug}`, texteViator),
+      label: estRegion ? (isFr ? 'Activités guidées' : 'Guided tours') : (isFr ? 'Activités' : 'Activities'),
+      href: viatorUrl(lang, id, texteViator),
     },
     {
-      emplacement: `visite-hotel-${slug}`,
+      emplacement: emp('hotel'),
       Icon: IllustrationHotel,
       label: isFr ? 'Hôtels' : 'Hotels',
-      href: withSid(bookingSearchUrl(ville, lang), `visite-hotel-${slug}`),
+      href: withSid(estRegion ? hotelHref : bookingSearchUrl(ville, lang), emp('hotel')),
     },
     {
-      emplacement: `visite-auto-${slug}`,
+      emplacement: emp('auto'),
       Icon: IllustrationAuto,
       label: isFr ? "Location d'auto" : 'Car rental',
-      href: discovercarsNearestUrl(lat, lng, lang, region),
+      href: estRegion ? autoHref : discovercarsNearestUrl(lat, lng, lang, region),
     },
   ]
 
   return (
     <section className="mb-8 rounded-2xl border border-slate-200 bg-white px-5 py-5 shadow-sm">
       <p className="text-xs font-bold uppercase tracking-widest text-quebec-blue">
-        {isFr ? 'Préparer votre visite' : 'Plan your visit'}
+        {titre ?? (isFr ? 'Préparer votre visite' : 'Plan your visit')}
       </p>
       <p className="mt-0.5 mb-4 text-sm text-slate-500">
-        {isFr ? `à ${ville}` : `in ${ville}`}
+        {sousTitre ?? (isFr ? `à ${ville}` : `in ${ville}`)}
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className={estRegion ? 'grid grid-cols-2 sm:grid-cols-4 gap-3' : 'grid grid-cols-1 sm:grid-cols-3 gap-3'}>
         {boutons.map((b) => (
           <a
             key={b.emplacement}
             href={b.href}
-            target="_blank"
-            rel="noopener sponsored nofollow"
-            data-emplacement={b.emplacement}
-            className="group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 text-base font-semibold text-quebec-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-quebec-blue hover:shadow-md"
+            {...(b.interne
+              ? { 'data-ancre-interne': b.emplacement }
+              : { target: '_blank', rel: 'noopener sponsored nofollow', 'data-emplacement': b.emplacement })}
+            className={`group flex ${estRegion ? 'flex-col sm:flex-row text-center sm:text-left' : ''} items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 text-base font-semibold text-quebec-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-quebec-blue hover:shadow-md`}
           >
             <b.Icon />
             <span className="flex-1">{b.label}</span>
-            <span aria-hidden="true" className="pr-1 text-slate-300 transition-colors group-hover:text-quebec-blue">↗</span>
+            <span aria-hidden="true" className="hidden sm:inline pr-1 text-slate-300 transition-colors group-hover:text-quebec-blue">↗</span>
           </a>
         ))}
       </div>

@@ -7,6 +7,14 @@ import { track } from '@vercel/analytics'
 export default function AffiliateTracker() {
   useEffect(() => {
     function onClick(e) {
+      // Lien interne (non affilié) : mesure + défilement doux vers l'ancre
+      const interne = e.target.closest?.('a[data-ancre-interne]')
+      if (interne) {
+        try { track('clic_interne', { label: interne.dataset.ancreInterne }) } catch {}
+        const cible = document.querySelector(interne.getAttribute('href'))
+        if (cible) { e.preventDefault(); cible.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+        return
+      }
       const a = e.target.closest?.('a[rel~="sponsored"]')
       if (!a) return
       try {
