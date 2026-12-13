@@ -6,7 +6,7 @@ import QuebecRegionMap from '@/components/QuebecRegionMap'
 import RegionImageBanner from '@/components/RegionImageBanner'
 import PreparerVisite from '@/components/PreparerVisite'
 import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
-import { discovercarsNearestUrl, discovercarsUrl } from '@/lib/affiliates'
+import { discovercarsNearestUrl, discovercarsUrl, viatorUrl } from '@/lib/affiliates'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { readFileSync } from 'fs'
 import { join } from 'path'
@@ -110,11 +110,25 @@ export default async function RegionThemes({ params }) {
           />
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div id="activites-region" className="scroll-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {themes.map(({ theme, count, sous }) => (
             <ThemeCard key={theme.id} lang={lang} region={region} theme={theme} count={count} saison={theme.saison} sous={sous} />
           ))}
         </div>
+
+        {affil && (
+          <p className="mt-6 text-sm text-slate-600">
+            <a
+              href={viatorUrl(lang, `region-${affil.code}`, affil.viator)}
+              target="_blank"
+              rel="noopener sponsored nofollow"
+              data-emplacement={`region-${affil.code}-viator-bas`}
+              className="font-semibold text-quebec-blue underline-offset-2 hover:underline"
+            >
+              {lang === 'fr' ? 'Voir aussi les visites guidées' : 'See guided tours too'} ↗
+            </a>
+          </p>
+        )}
 
         {/* ── JAMAIS SANS VOTRE CHIEN ? ─────────────────────────────── */}
         {sitesChien.length > 0 && (
