@@ -7,6 +7,9 @@ import { track } from '@vercel/analytics'
 export default function AffiliateTracker() {
   useEffect(() => {
     function onClick(e) {
+      // Lien interne simple (ex. cadre « À découvrir ») : mesure seulement
+      const simple = e.target.closest?.('a[data-clic-interne]')
+      if (simple) { try { track('clic_interne', { label: simple.dataset.clicInterne }) } catch {} return }
       // Lien interne (non affilié) : mesure + défilement doux vers l'ancre
       const interne = e.target.closest?.('a[data-ancre-interne]')
       if (interne) {
