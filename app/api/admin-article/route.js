@@ -30,7 +30,11 @@ export async function POST(req) {
   const slug = body.slug || slugify(body.fr?.titre || Date.now().toString())
   const idx = articles.findIndex((a) => a.slug === slug)
   const EXTRA_LANGS = ['en', 'es', 'de', 'pt', 'ru', 'zh', 'hi']
+  // Champs gérés hors de l'admin (« langues », « publie ») : on les garde tels quels.
+  const ancien = idx >= 0 ? articles[idx] : {}
   const article = {
+    ...(ancien.langues ? { langues: ancien.langues } : {}),
+    ...(ancien.publie === false ? { publie: false } : {}),
     slug,
     date: body.date || new Date().toISOString().slice(0, 10),
     photo: body.photo || null,

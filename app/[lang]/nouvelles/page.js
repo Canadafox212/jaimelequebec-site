@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { getDictionary, getAlternates } from '@/lib/i18n'
-import articles from '@/data/articles.json'
+import { getAllArticles } from '@/lib/articles'
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
@@ -20,7 +20,7 @@ export default async function NouvellesPage({ params }) {
   const { lang } = await params
   const isFr = lang === 'fr'
 
-  const sorted = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date))
+  const sorted = getAllArticles(lang)
 
   function formatDate(iso) {
     return new Date(iso).toLocaleDateString(isFr ? 'fr-CA' : 'en-CA', {
