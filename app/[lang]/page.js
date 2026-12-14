@@ -2,6 +2,7 @@ import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import Image from 'next/image'
 import CoupsDeCoeurCarousel from '@/components/CoupsDeCoeurCarousel'
+import EncartAssuranceVoyage from '@/components/EncartAssuranceVoyage'
 import { getAllAttractions, getAttractionImageSrc } from '@/lib/attractions'
 import { getCoupsDeCoeur } from '@/lib/activites'
 import { getDictionary, LANGS, getAlternates } from '@/lib/i18n'
@@ -311,6 +312,9 @@ export default async function HomePage({ params }) {
           </div>
         </div>
       </section>
+
+      {/* ── ASSURANCE VOYAGE (soNomad, fr/en) ───────────────────── */}
+      <EncartAssuranceVoyage lang={lang} emplacement="encart-sonomad-accueil" />
 
       {/* ── PARTENAIRES VOYAGE ───────────────────────────────────── */}
       <section className="bg-white border-t border-gray-100 py-8 px-4">

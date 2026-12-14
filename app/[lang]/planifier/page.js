@@ -2,6 +2,7 @@ import { getAllAttractions, getAttractionImageSrc } from '@/lib/attractions'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { discovercarsUrl } from '@/lib/affiliates'
 import RoadTripBuilder from '@/components/RoadTripBuilder'
+import EncartAssuranceVoyage from '@/components/EncartAssuranceVoyage'
 
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }))
@@ -43,6 +44,9 @@ export default async function PlanifierPage({ params }) {
   return (
     <main>
       <RoadTripBuilder lang={lang} t={t.planifier} attractions={attractions} />
+
+      {/* ── ASSURANCE VOYAGE (soNomad, fr/en) ───────────────────── */}
+      <EncartAssuranceVoyage lang={lang} emplacement="encart-sonomad-planifier" />
 
       {/* ── LOCATION DE VOITURES ─────────────────────────────────────── */}
       <section className="bg-amber-50 border-t border-amber-100 py-14 px-4">
