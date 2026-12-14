@@ -132,7 +132,7 @@ export default async function RegionThemes({ params }) {
           </p>
         )}
 
-        <div className="mt-10 max-w-xl"><CadreDynamique lang={lang} elements={getElementsCadre(lang)} /></div>
+        <div className="mt-10 max-w-xl"><CadreDynamique page="regions" lang={lang} elements={getElementsCadre(lang)} /></div>
 
         {/* ── JAMAIS SANS VOTRE CHIEN ? ─────────────────────────────── */}
         {sitesChien.length > 0 && (

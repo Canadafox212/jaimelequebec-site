@@ -506,7 +506,7 @@ export default async function AttractionPage({ params }) {
         )}
 
       </div>
-      <div className="mt-10 lg:mt-0"><div className="lg:sticky lg:top-24"><CadreDynamique lang={lang} elements={getElementsCadre(lang)} /></div></div>
+      <div className="mt-10 lg:mt-0"><div className="lg:sticky lg:top-24"><CadreDynamique page="fiches" lang={lang} elements={getElementsCadre(lang)} /></div></div>
       </div>
     </>
   )

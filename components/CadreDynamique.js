@@ -57,47 +57,141 @@ const ILLUSTRATIONS = {
     </svg>),
 }
 
-// Cadre « À découvrir » : UN élément par page vue, tiré au hasard après le chargement
-// (pas de décalage serveur/navigateur). La hauteur est réservée pour éviter tout saut de page.
-export default function CadreDynamique({ elements, lang }) {
-  const [el, setEl] = useState(null)
+// Cadre « À découvrir » : les annonces actives défilent l'une après l'autre (fondu discret).
+// - Durée par annonce : colonne duree_secondes (8 s par défaut, 3 s minimum).
+// - Pause : souris sur le cadre ou focus clavier dedans, onglet masqué.
+// - Aucun défilement si le visiteur a demandé « réduire les animations » (une seule annonce, fixe).
+// - Toutes les annonces sont empilées dans la même cellule : la hauteur du cadre est celle de la plus
+//   haute, donc la page ne saute pas quand l'annonce change.
+// page : 'fiches' | 'articles' | 'regions' (filtre la colonne « pages » de la feuille).
+// elements : éléments du code, utilisés si la route /api/cadre est inaccessible.
+const DUREE_DEFAUT = 8
+const DUREE_MIN = 3
+
+export default function CadreDynamique({ elements, lang, page }) {
+  const [liste, setListe] = useState([])
+  const [courant, setCourant] = useState(0)
+  const [pause, setPause] = useState(false)
+  const [reduit, setReduit] = useState(false)
+  const [tick, setTick] = useState(0) // relance la minuterie si l'onglet était masqué
   const fr = lang === 'fr'
 
+  // 1. Chargement : annonces éligibles (page, dates, âge de l'article, poids)
   useEffect(() => {
-    const maintenant = Date.now()
-    const dispo = elements.filter((e) => {
-      if (e.type !== 'article') return true
-      const age = (maintenant - new Date(e.date).getTime()) / 86400000
-      return age >= 0 && age < ARTICLE_MAX_JOURS
-    })
-    if (dispo.length) setEl(dispo[Math.floor(Math.random() * dispo.length)])
-  }, [elements])
+    let annule = false
+    const ctrl = new AbortController()
+    const delai = setTimeout(() => ctrl.abort(), 3000)
 
-  const partenaire = el?.type === 'partenaire'
-  const Icon = el ? ILLUSTRATIONS[el.illustration] : null
+    function retenir(brut) {
+      const maintenant = Date.now()
+      const aujourdhui = new Date().toLocaleDateString('en-CA') // AAAA-MM-JJ, jour local
+      const dispo = brut.filter((e) => {
+        if (e.pages && e.pages !== 'toutes' && e.pages !== page) return false
+        if (e.debut && aujourdhui < e.debut) return false
+        if (e.fin && aujourdhui > e.fin) return false
+        if (!(poidsDe(e) > 0)) return false
+        if (e.type === 'article') {
+          const age = (maintenant - new Date(e.date).getTime()) / 86400000
+          if (!(age >= 0 && age < ARTICLE_MAX_JOURS)) return false
+        }
+        return true
+      })
+      if (annule || !dispo.length) return
+      const depart = tirer(dispo, -1)
+      setListe(dispo)
+      setCourant(depart)
+    }
+
+    fetch('/api/cadre', { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => retenir(Array.isArray(d?.elements?.[lang]) && d.elements[lang].length ? d.elements[lang] : elements))
+      .catch(() => retenir(elements))
+      .finally(() => clearTimeout(delai))
+    return () => { annule = true; clearTimeout(delai); ctrl.abort() }
+  }, [elements, lang, page])
+
+  // 2. Préférence « réduire les animations »
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const maj = () => setReduit(mq.matches)
+    maj()
+    mq.addEventListener?.('change', maj)
+    return () => mq.removeEventListener?.('change', maj)
+  }, [])
+
+  // 3. Défilement : prochaine annonce après duree_secondes (tirage pondéré, jamais deux fois la même d'affilée)
+  useEffect(() => {
+    if (liste.length < 2 || pause || reduit) return
+    const e = liste[courant]
+    const secondes = Math.max(DUREE_MIN, Number(e?.duree) || DUREE_DEFAUT)
+    const t = setTimeout(() => {
+      if (document.hidden) setTick((n) => n + 1)
+      else setCourant((c) => tirer(liste, c))
+    }, secondes * 1000)
+    return () => clearTimeout(t)
+  }, [liste, courant, pause, reduit, tick])
+
+  const actifs = liste.length > 0
 
   return (
-    <aside aria-label={fr ? 'À découvrir' : 'Discover'} className="min-h-[10.5rem] rounded-2xl border border-slate-200 bg-white px-5 py-5 shadow-sm">
+    <aside
+      aria-label={fr ? 'À découvrir' : 'Discover'}
+      className="min-h-[12.5rem] rounded-2xl border border-slate-200 bg-white px-5 py-5 shadow-sm"
+      onMouseEnter={() => setPause(true)}
+      onMouseLeave={() => setPause(false)}
+      onFocus={() => setPause(true)}
+      onBlur={() => setPause(false)}
+    >
       <div className="flex items-center justify-between">
         <p className="text-xs font-bold uppercase tracking-widest text-quebec-blue">{fr ? 'À découvrir' : 'Discover'}</p>
-        {partenaire && <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">{fr ? 'Partenaire' : 'Partner'}</span>}
+        {actifs && liste[courant]?.type === 'partenaire' && (
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">{fr ? 'Partenaire' : 'Partner'}</span>
+        )}
       </div>
-      {el && (
-        <a
-          href={el.lien}
-          {...(partenaire
-            ? { target: '_blank', rel: 'sponsored noopener', 'data-emplacement': `cadre-${el.id}` }
-            : { 'data-clic-interne': `cadre-${el.id}` })}
-          className="group mt-4 flex items-start gap-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
-        >
-          <Icon />
-          <span className="flex-1">
-            <span className="block text-base font-semibold leading-snug text-quebec-navy group-hover:text-quebec-blue">{el.titre}</span>
-            <span className="mt-1 block text-sm leading-snug text-slate-500">{el.texte}</span>
-          </span>
-          <span aria-hidden="true" className="text-slate-300 transition-colors group-hover:text-quebec-blue">{partenaire ? '↗' : '→'}</span>
-        </a>
+      {actifs && (
+        <div className="mt-4 grid">
+          {liste.map((el, i) => {
+            const visible = i === courant
+            const partenaire = el.type === 'partenaire'
+            const Icon = ILLUSTRATIONS[el.illustration] ?? ILLUSTRATIONS.region
+            return (
+              <a
+                key={el.id}
+                href={el.lien}
+                {...(partenaire
+                  ? { target: '_blank', rel: 'sponsored noopener', 'data-emplacement': `cadre-${el.id}` }
+                  : { 'data-clic-interne': `cadre-${el.id}` })}
+                data-annonce={el.id}
+                aria-hidden={!visible}
+                tabIndex={visible ? 0 : -1}
+                className={`group col-start-1 row-start-1 flex items-start gap-4 rounded-xl transition-[opacity,visibility] duration-500 motion-reduce:transition-none ${visible ? 'visible opacity-100' : 'invisible opacity-0 pointer-events-none'}`}
+              >
+                {el.image
+                  // eslint-disable-next-line @next/next/no-img-element
+                  ? <img src={el.image} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-xl object-cover" />
+                  : <Icon />}
+                <span className="flex-1">
+                  <span className="block text-base font-semibold leading-snug text-quebec-navy group-hover:text-quebec-blue">{el.titre}</span>
+                  {el.texte && <span className="mt-1 block text-sm leading-snug text-slate-500">{el.texte}</span>}
+                  {el.bouton && <span className="mt-2 inline-block rounded-full bg-quebec-blue px-3 py-1 text-xs font-semibold text-white">{el.bouton}</span>}
+                </span>
+                <span aria-hidden="true" className="text-slate-300 transition-colors group-hover:text-quebec-blue">{partenaire ? '↗' : '→'}</span>
+              </a>
+            )
+          })}
+        </div>
       )}
     </aside>
   )
+}
+
+const poidsDe = (e) => (e.poids === undefined ? 1 : e.poids)
+
+// Tirage pondéré (poids de la feuille) ; exclut l'annonce `sauf` pour ne pas répéter la même.
+function tirer(liste, sauf) {
+  const idx = liste.map((_, i) => i).filter((i) => i !== sauf && poidsDe(liste[i]) > 0)
+  if (!idx.length) return Math.max(sauf, 0)
+  let t = Math.random() * idx.reduce((s, i) => s + poidsDe(liste[i]), 0)
+  for (const i of idx) { t -= poidsDe(liste[i]); if (t < 0) return i }
+  return idx[idx.length - 1]
 }
