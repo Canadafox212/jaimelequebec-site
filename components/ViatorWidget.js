@@ -1,4 +1,5 @@
 import { searchViatorProducts } from '@/lib/viator'
+import { withParam } from '@/lib/affiliates'
 
 // Affiche les meilleures activités Viator bookables pour la région/thème.
 // Server Component — la clé API reste côté serveur.
@@ -33,7 +34,7 @@ export default async function ViatorWidget({ regionNum, themeId, lang }) {
           return (
             <a
               key={p.productCode}
-              href={p.productUrl}
+              href={withParam(p.productUrl, 'currency', 'CAD')}
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 border border-teal-50 flex flex-col"
