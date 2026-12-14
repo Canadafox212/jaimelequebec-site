@@ -89,7 +89,7 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
     {
       emplacement: emp('hotel'),
       Icon: IllustrationHotel,
-      label: isFr ? 'Hôtels' : 'Hotels',
+      label: estRegion && hotelPageHref ? (isFr ? 'Hébergements' : 'Places to stay') : (isFr ? 'Hôtels' : 'Hotels'),
       // Pages région : si hotelPageHref existe, le bouton mène à la page interne des hébergements (non affilié)
       ...(estRegion && hotelPageHref
         ? { href: hotelPageHref, interneSimple: true }

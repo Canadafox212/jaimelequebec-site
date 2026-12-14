@@ -1,13 +1,14 @@
 import { bookingVilleResultatsUrl, getHotelAffiliation, withSid } from '@/lib/affiliates'
 
 // Types d'hébergement pour lesquels on propose une recherche Booking quand aucun lien vérifié n'existe
-const RECHERCHE_BOOKING_TYPES = ['Hôtel', 'Gîte touristique']
+export const RECHERCHE_BOOKING_TYPES = ['Hôtel', 'Gîte touristique']
 
 // Boutons Booking d'un hébergement (fiches /sites/[slug] et pages /activites/[region]/hebergements).
 // - lien vérifié (data/hotel-affiliations.json) : « Voir les disponibilités » + mention « via Booking.com »
 // - sinon, hôtels et gîtes : recherche Booking pour la ville
 // - campings et pourvoiries sans lien vérifié : aucun bouton
-export default function BoutonsHebergement({ h, lang }) {
+// sansRecherche : pas de bouton de recherche de ville (page des hébergements par région : un lien discret par ville)
+export default function BoutonsHebergement({ h, lang, sansRecherche = false }) {
   const isFr = lang === 'fr'
   const affiliation = getHotelAffiliation(h.hebergement_id)
 
@@ -23,7 +24,7 @@ export default function BoutonsHebergement({ h, lang }) {
     )
   }
 
-  if (RECHERCHE_BOOKING_TYPES.includes(h.type)) {
+  if (!sansRecherche && RECHERCHE_BOOKING_TYPES.includes(h.type)) {
     return (
       <a href={withSid(bookingVilleResultatsUrl(h.ville, lang), `heb-${h.hebergement_id}-recherche`)} target="_blank" rel="sponsored nofollow noopener"
         className="ml-4 mt-1.5 inline-flex items-center justify-center gap-1.5 self-start border border-[#003580] text-[#003580] hover:bg-[#003580] hover:text-white text-xs font-bold px-4 py-2 rounded-full transition-colors">

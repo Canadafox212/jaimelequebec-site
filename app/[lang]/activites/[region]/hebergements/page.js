@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getRegion, getRegionsWithCounts } from '@/lib/activites'
 import { getHebergementsRegion } from '@/lib/hebergementsRegion'
-import BoutonsHebergement from '@/components/BoutonsHebergement'
+import BoutonsHebergement, { RECHERCHE_BOOKING_TYPES } from '@/components/BoutonsHebergement'
+import { bookingVilleResultatsUrl, getHotelAffiliation, withSid } from '@/lib/affiliates'
 import { LANGS, getAlternates } from '@/lib/i18n'
 
 const GAMMES = {
@@ -10,6 +11,9 @@ const GAMMES = {
   confort:    { fr: 'Confort',       en: 'Comfort', badge: 'bg-blue-100 text-blue-800',   dot: 'bg-blue-500' },
   haut_gamme: { fr: 'Haut de gamme', en: 'Luxury',  badge: 'bg-amber-100 text-amber-800', dot: 'bg-amber-500' },
 }
+
+// « Baie-Saint-Paul » → « baie-saint-paul » (pour le sid ville-<ville>-recherche)
+const slugVille = (v) => v.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export async function generateStaticParams() {
   const regions = getRegionsWithCounts().filter((r) => getHebergementsRegion(r.num).length > 0)
@@ -59,9 +63,21 @@ export default async function HebergementsRegion({ params }) {
       <div className="flex flex-col gap-10">
         {groupes.map(({ ville, items }) => (
           <section key={ville}>
-            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-gray-900 mb-4 pb-3 border-b border-gray-100">
-              <span>🏨</span> {ville}
-            </h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4 pb-3 border-b border-gray-100">
+              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-gray-900">
+                <span>🏨</span> {ville}
+              </h2>
+              {/* Un seul lien discret par ville, seulement si elle a un hôtel ou gîte sans lien vérifié */}
+              {items.some((h) => RECHERCHE_BOOKING_TYPES.includes(h.type) && !getHotelAffiliation(h.hebergement_id)) && (
+                <a
+                  href={withSid(bookingVilleResultatsUrl(ville, lang), `ville-${slugVille(ville)}-recherche`)}
+                  target="_blank" rel="sponsored nofollow noopener"
+                  className="text-xs text-gray-500 hover:underline"
+                >
+                  {isFr ? 'Disponibilités sur Booking.com' : 'Availability on Booking.com'}
+                </a>
+              )}
+            </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {items.map((h) => {
                 const g = GAMMES[h.gamme] ?? GAMMES.confort
@@ -88,7 +104,7 @@ export default async function HebergementsRegion({ params }) {
                         </a>
                       )}
                     </div>
-                    <BoutonsHebergement h={h} lang={lang} />
+                    <BoutonsHebergement h={h} lang={lang} sansRecherche />
                   </div>
                 )
               })}
