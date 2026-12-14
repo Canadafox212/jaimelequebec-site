@@ -64,7 +64,7 @@ function IllustrationAuto() {
 // Chaque bouton porte data-emplacement (lu par AffiliateTracker).
 // Props optionnelles (pages région) : titre, sousTitre, code, hotelHref, viatorTexte, autoHref.
 // Sans elles, rendu et liens des fiches inchangés.
-export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, viatorTexte, autoHref }) {
+export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, hotelPageHref, viatorTexte, autoHref }) {
   const isFr = lang === 'fr'
   const norm = (s) => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
   const estRegion = code != null
@@ -90,7 +90,10 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
       emplacement: emp('hotel'),
       Icon: IllustrationHotel,
       label: isFr ? 'Hôtels' : 'Hotels',
-      href: withSid(estRegion ? hotelHref : bookingSearchUrl(ville, lang), emp('hotel')),
+      // Pages région : si hotelPageHref existe, le bouton mène à la page interne des hébergements (non affilié)
+      ...(estRegion && hotelPageHref
+        ? { href: hotelPageHref, interneSimple: true }
+        : { href: withSid(estRegion ? hotelHref : bookingSearchUrl(ville, lang), emp('hotel')) }),
     },
     {
       emplacement: emp('auto'),
@@ -115,6 +118,8 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
             href={b.href}
             {...(b.interne
               ? { 'data-ancre-interne': b.emplacement }
+              : b.interneSimple
+              ? { 'data-clic-interne': b.emplacement }
               : { target: '_blank', rel: 'noopener sponsored nofollow', 'data-emplacement': b.emplacement })}
             className={`group flex ${estRegion ? 'flex-col sm:flex-row text-center sm:text-left' : ''} items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 text-base font-semibold text-quebec-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-quebec-blue hover:shadow-md`}
           >

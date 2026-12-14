@@ -8,6 +8,7 @@ import PreparerVisite from '@/components/PreparerVisite'
 import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
 import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
+import { compterHebergementsRegion } from '@/lib/hebergementsRegion'
 import { discovercarsNearestUrl, discovercarsUrl, viatorUrl } from '@/lib/affiliates'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { readFileSync } from 'fs'
@@ -107,6 +108,7 @@ export default async function RegionThemes({ params }) {
             sousTitre={nom}
             code={affil.code}
             hotelHref={affil.booking(lang)}
+            hotelPageHref={compterHebergementsRegion(r.num) > 0 ? `/${lang}/activites/${r.num}/hebergements` : undefined}
             viatorTexte={affil.viator}
             autoHref={r.num === 7 ? discovercarsUrl('chicoutimi', lang) : discovercarsNearestUrl(r.lat, r.lng, lang)}
           />
