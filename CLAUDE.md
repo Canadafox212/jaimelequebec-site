@@ -133,7 +133,7 @@ case correspondante et la section "État d'avancement" en fin de session.
 - [x] **Session 7 — Déploiement**
       Mise en ligne Vercel (URL de test), validation, puis bascule DNS
       Hostinger vers Vercel.
-      Point d'arrêt : jaimelequebec.org est en ligne.
+      Point d'arrêt : jaimelequebec.com est en ligne.
 
 Règle de segmentation : si une session dépasse ~1h-1h30 de travail actif,
 ou si les réponses deviennent lentes / le fil semble perdu, compacter
@@ -151,9 +151,9 @@ atteint à 100% — reprendre au point exact dans une nouvelle session.
 - [x] Déploiement Vercel — jaimelequebec.com en ligne (2026-07-01)
 - [x] Finitions visuelles session 8 — déployé 2026-07-02
 - [x] Session 9 (2026-07-06) — Bugs CSV, carte régions, contact, liens activités, 8 langues
-- [x] Bascule DNS Hostinger → Vercel pour jaimelequebec.org (site public)
-- [x] Session 10 (2026-07-07) — SEO complet : hreflang 8 langues, sitemap .org, middleware
-      corrigé (sitemap.xml/robots.txt), domaine canonique .org, www→.org redirect 308,
+- [x] Bascule DNS Hostinger → Vercel pour jaimelequebec.org (redirige vers jaimelequebec.com, l'adresse principale)
+- [x] Session 10 (2026-07-07) — SEO complet : hreflang 8 langues, sitemap .com, middleware
+      corrigé (sitemap.xml/robots.txt), domaine canonique .com, www→.com redirect 308,
       formulaire contact (Resend, honeypot, pays 8 langues), Google Search Console :
       1 824 pages soumises.
 - [x] Session 11 (2026-07-07) — Calculateur road trip : API OpenRouteService (route-leg),
@@ -234,6 +234,34 @@ atteint à 100% — reprendre au point exact dans une nouvelle session.
       AnimauxMap : marqueurs différenciés par réseau (cercle=SÉPAQ, carré=Parcs Canada, triangle=autres).
       AnimauxClient : lien TRACES cliquable, banderole "vérifier par secteur", accordéon article 20 LBSA.
       Dictionnaires 9 langues : art20_title, art20_intro, art20_bullets, verify_sectors. Déployé Vercel.
+- [x] Session 20 (2026-12) — Affiliation et UX, une branche par étape, fusion dans main sur demande :
+      * Étape 3 : encadré « Préparer votre séjour » (PreparerVisite) sur 19 pages région (sauf région 20),
+        4 boutons : Activités libres (ancre interne), Activités guidées (Viator), Hébergements, Location d'auto.
+        Table lib/regionsAffiliation.js (code, lien Booking, texte Viator par n° de région).
+      * Étape 5 / 5c : cadre « À découvrir » (CadreDynamique), un élément tiré au hasard et pondéré, rotation
+        (duree_secondes, 8 s par défaut, 3 s min), pause au survol, respect de « réduire les animations ».
+        Piloté par une feuille Google publiée en CSV (variable CADRE_CSV_URL, définie dans Vercel Production,
+        jamais commitée) via app/api/cadre (revalidate 600 s). Colonne latérale sur fiches et articles,
+        sous la grille sur les régions. Repli silencieux sur les éléments du code si la feuille est invalide.
+      * Étape 5b : devise CAD forcée sur les liens partenaires (Booking selected_currency=CAD, Viator et
+        GetYourGuide currency=CAD, DiscoverCars currency=CAD). Identifiants d'affiliation intacts.
+      * Étape 6 : boutons Booking sur les cartes d'hébergement des fiches /sites/[slug] : lien vérifié
+        (data/hotel-affiliations.json, sid heb-<id>-booking), sinon recherche de la ville pour Hôtel et Gîte
+        touristique (searchresults.<lang>.html?ss=<ville>, Québec, Canada, sid heb-<id>-recherche, en-gb pour EN),
+        rien pour campings et pourvoiries. 627 hébergements uniques, 65 liens vérifiés.
+      * Page des hébergements par région : /[lang]/activites/[region]/hebergements (404 si aucun hébergement).
+        Données = champ hebergement des sites de la région, sans doublon, groupés par ville. Le bouton « Hôtels »
+        des pages région devient « Hébergements » / « Places to stay » (lien interne, clic mesuré, sans sid).
+        Composant partagé components/BoutonsHebergement.js (fiches et nouvelle page) : bouton vérifié avec la
+        mention « via Booking.com » en dessous ; sur la nouvelle page, pas de bouton de recherche par carte mais
+        un lien discret « Disponibilités sur Booking.com » / « Availability on Booking.com » à droite du nom de
+        chaque ville (sid ville-<ville>-recherche), seulement si la ville a un hôtel ou gîte sans lien vérifié.
+      * Mesure : AffiliateTracker (Vercel Analytics) : clic_affilie (liens sponsored, label = data-emplacement),
+        clic_interne (data-ancre-interne, data-clic-interne).
+      * Règles de travail : une branche par étape, résumé avant commit, pas de git stash, jamais de fusion dans
+        main sans accord. À faire plus tard : booking_url dans hotel-affiliations.json pour les établissements
+        importants ; tester GetYourGuide et Booking en dollars ; second lien /region/ca/quebec des pages région
+        (non modifié) ; rubrique « Préparer mon voyage » et lien soNomad (inactifs dans la feuille).
 
 ## Décisions techniques prises
 - Images toujours stockées localement dans le projet, jamais en lien
