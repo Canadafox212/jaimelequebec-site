@@ -12,7 +12,7 @@ import PreparerVisite from '@/components/PreparerVisite'
 import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
-import { bookingSearchUrl, bookingEtabSearchUrl, getHotelAffiliation, withSid } from '@/lib/affiliates'
+import { bookingSearchUrl, getHotelAffiliation, withSid } from '@/lib/affiliates'
 import labelI18n from '@/data/activity-labels-i18n.json'
 import servicesData from '@/data/services.json'
 import animauxData from '@/data/animaux.json'
@@ -392,11 +392,11 @@ export default async function AttractionPage({ params }) {
                             {isFr ? (affiliation.button_label || 'Voir les disponibilités') : 'Check availability'}
                           </a>
                         )}
-                        {/* Recherche Booking de secours : hôtels et gîtes seulement (pas de campings ni de pourvoiries) */}
+                        {/* Secours : page Booking de la ville (la recherche par nom ne trouve rien). Hôtels et gîtes seulement, pas de campings ni de pourvoiries */}
                         {!affiliation && RECHERCHE_BOOKING_TYPES.includes(h.type) && (
-                          <a href={withSid(bookingEtabSearchUrl(h.nom, h.ville, lang), `heb-${h.hebergement_id}-recherche`)} target="_blank" rel="sponsored nofollow noopener"
+                          <a href={withSid(bookingSearchUrl(h.ville, lang), `heb-${h.hebergement_id}-recherche`)} target="_blank" rel="sponsored nofollow noopener"
                             className="ml-4 mt-1.5 inline-flex items-center justify-center gap-1.5 self-start border border-[#003580] text-[#003580] hover:bg-[#003580] hover:text-white text-xs font-bold px-4 py-2 rounded-full transition-colors">
-                            {isFr ? 'Chercher sur Booking.com' : 'Search on Booking.com'}
+                            {isFr ? `Hôtels à ${h.ville} sur Booking.com` : `Hotels in ${h.ville} on Booking.com`}
                           </a>
                         )}
                       </div>
