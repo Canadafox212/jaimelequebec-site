@@ -21,4 +21,6 @@ app/api/admin-services
 app/api/admin-translate
 
 # Articles — pas encore publiés pour le lancement v1 (réduction du nombre de fonctions)
-app/\[lang\]/articles
+# Préversion article-assurance-voyage : section articles réactivée pour relecture.
+# À décider avec Fox avant toute fusion dans main (cela publierait toute la section articles).
+# app/\[lang\]/articles
