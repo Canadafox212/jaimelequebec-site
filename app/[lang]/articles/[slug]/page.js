@@ -31,7 +31,7 @@ export async function generateMetadata({ params }) {
     )
   }
   return {
-    title: `${content.titre} — J'aime le Québec`,
+    title: content.titre,
     description: content.resume,
     openGraph: article.photo ? { images: [{ url: article.photo }] } : undefined,
     alternates,
