@@ -12,11 +12,14 @@ import PreparerVisite from '@/components/PreparerVisite'
 import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
-import { bookingSearchUrl, getHotelAffiliation, withSid } from '@/lib/affiliates'
+import { bookingSearchUrl, bookingVilleResultatsUrl, getHotelAffiliation, withSid } from '@/lib/affiliates'
 import labelI18n from '@/data/activity-labels-i18n.json'
 import servicesData from '@/data/services.json'
 import animauxData from '@/data/animaux.json'
 import pmrData from '@/data/pmr.json'
+
+// Types d'hébergement pour lesquels on propose une recherche Booking quand aucun lien vérifié n'existe
+const RECHERCHE_BOOKING_TYPES = ['Hôtel', 'Gîte touristique']
 
 export async function generateStaticParams() {
   const attractions = getAllAttractions()
@@ -384,9 +387,16 @@ export default async function AttractionPage({ params }) {
                           )}
                         </div>
                         {affiliation && (
-                          <a href={withSid(affiliation.affiliate_url, `hotel-${slug}`)} target="_blank" rel="sponsored nofollow noopener"
+                          <a href={withSid(affiliation.affiliate_url, `heb-${h.hebergement_id}-booking`)} target="_blank" rel="sponsored nofollow noopener"
                             className="ml-4 mt-1.5 inline-flex items-center justify-center gap-1.5 self-start bg-[#003580] hover:bg-[#002a66] text-white text-xs font-bold px-4 py-2 rounded-full transition-colors shadow-sm">
-                            {affiliation.button_label || (isFr ? 'Voir les disponibilités' : 'Check availability')}
+                            {isFr ? (affiliation.button_label || 'Voir les disponibilités') : 'Check availability'}
+                          </a>
+                        )}
+                        {/* Secours : résultats Booking pour la ville (la recherche par nom ne trouve rien, et /city/ n'existe pas partout). Hôtels et gîtes seulement */}
+                        {!affiliation && RECHERCHE_BOOKING_TYPES.includes(h.type) && (
+                          <a href={withSid(bookingVilleResultatsUrl(h.ville, lang), `heb-${h.hebergement_id}-recherche`)} target="_blank" rel="sponsored nofollow noopener"
+                            className="ml-4 mt-1.5 inline-flex items-center justify-center gap-1.5 self-start border border-[#003580] text-[#003580] hover:bg-[#003580] hover:text-white text-xs font-bold px-4 py-2 rounded-full transition-colors">
+                            {isFr ? `Hôtels à ${h.ville} sur Booking.com` : `Hotels in ${h.ville} on Booking.com`}
                           </a>
                         )}
                       </div>
