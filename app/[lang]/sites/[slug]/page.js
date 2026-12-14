@@ -9,6 +9,8 @@ import MapModal from '@/components/MapModal'
 import ShareLieuButton from '@/components/ShareLieuButton'
 import AddToRoadTripButton from '@/components/AddToRoadTripButton'
 import PreparerVisite from '@/components/PreparerVisite'
+import CadreDynamique from '@/components/CadreDynamique'
+import { getElementsCadre } from '@/lib/cadreDynamique'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { bookingSearchUrl, getHotelAffiliation, withSid } from '@/lib/affiliates'
 import labelI18n from '@/data/activity-labels-i18n.json'
@@ -169,7 +171,8 @@ export default async function AttractionPage({ params }) {
         </div>
       )}
 
-      <div className="max-w-4xl mx-auto px-4 py-10">
+      <div className="max-w-7xl mx-auto px-4 py-10 lg:grid lg:grid-cols-[minmax(0,56rem)_17rem] lg:gap-10 lg:justify-center">
+      <div className="min-w-0">
 
         {/* En-tête fallback (si pas d'image et pas de coords) */}
         {!imageSrc && (!loc.latitude || !loc.longitude) && (
@@ -502,6 +505,8 @@ export default async function AttractionPage({ params }) {
           </section>
         )}
 
+      </div>
+      <div className="mt-10 lg:mt-0"><div className="lg:sticky lg:top-24"><CadreDynamique page="fiches" lang={lang} elements={getElementsCadre(lang)} /></div></div>
       </div>
     </>
   )

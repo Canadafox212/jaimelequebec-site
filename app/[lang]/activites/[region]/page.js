@@ -5,6 +5,8 @@ import ThemeCard from '@/components/ThemeCard'
 import QuebecRegionMap from '@/components/QuebecRegionMap'
 import RegionImageBanner from '@/components/RegionImageBanner'
 import PreparerVisite from '@/components/PreparerVisite'
+import CadreDynamique from '@/components/CadreDynamique'
+import { getElementsCadre } from '@/lib/cadreDynamique'
 import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
 import { discovercarsNearestUrl, discovercarsUrl, viatorUrl } from '@/lib/affiliates'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
@@ -129,6 +131,8 @@ export default async function RegionThemes({ params }) {
             </a>
           </p>
         )}
+
+        <div className="mt-10 max-w-xl"><CadreDynamique page="regions" lang={lang} elements={getElementsCadre(lang)} /></div>
 
         {/* ── JAMAIS SANS VOTRE CHIEN ? ─────────────────────────────── */}
         {sitesChien.length > 0 && (

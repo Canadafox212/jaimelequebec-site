@@ -7,6 +7,9 @@ import { track } from '@vercel/analytics'
 export default function AffiliateTracker() {
   useEffect(() => {
     function onClick(e) {
+      // Lien interne simple (ex. cadre « À découvrir ») : mesure seulement
+      const simple = e.target.closest?.('a[data-clic-interne]')
+      if (simple) { try { track('clic_interne', { label: simple.dataset.clicInterne, ...(simple.dataset.annonce ? { annonce: simple.dataset.annonce } : {}) }) } catch {} return }
       // Lien interne (non affilié) : mesure + défilement doux vers l'ancre
       const interne = e.target.closest?.('a[data-ancre-interne]')
       if (interne) {
@@ -21,7 +24,7 @@ export default function AffiliateTracker() {
         const u = new URL(a.href)
         const inner = u.searchParams.get('url')
         const host = inner ? new URL(inner).hostname : u.hostname
-        track('clic_affilie', { partner: host.replace(/^www\./, ''), label: a.dataset.emplacement || u.searchParams.get('sid') || u.searchParams.get('campaign') || '' })
+        track('clic_affilie', { partner: host.replace(/^www\./, ''), label: a.dataset.emplacement || u.searchParams.get('sid') || u.searchParams.get('campaign') || '', ...(a.dataset.annonce ? { annonce: a.dataset.annonce } : {}) })
       } catch {}
     }
     document.addEventListener('click', onClick)

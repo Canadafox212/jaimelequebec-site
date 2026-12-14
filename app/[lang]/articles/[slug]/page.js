@@ -5,6 +5,8 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { getAllArticles, getArticleBySlug } from '@/lib/articles'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
+import CadreDynamique from '@/components/CadreDynamique'
+import { getElementsCadre } from '@/lib/cadreDynamique'
 
 export async function generateStaticParams() {
   const articles = getAllArticles()
@@ -69,7 +71,8 @@ export default async function ArticlePage({ params }) {
       </div>
 
       {/* Corps */}
-      <article className="max-w-4xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 py-8 lg:grid lg:grid-cols-[minmax(0,56rem)_17rem] lg:gap-10 lg:justify-center">
+      <article className="min-w-0">
         <div className="flex items-center gap-3 text-sm text-gray-400 mb-8 pb-6 border-b border-gray-100">
           <span>{new Date(article.date).toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })}</span>
           {article.auteur && <><span>·</span><span>{article.auteur}</span></>}
@@ -121,6 +124,8 @@ export default async function ArticlePage({ params }) {
           )}
         </div>
       </article>
+      <div className="mt-10 lg:mt-0"><div className="lg:sticky lg:top-24"><CadreDynamique page="articles" lang={lang} elements={getElementsCadre(lang)} /></div></div>
+      </div>
     </>
   )
 }
