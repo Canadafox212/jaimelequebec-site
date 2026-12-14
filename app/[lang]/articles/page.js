@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
 export default async function ArticlesPage({ params }) {
   const { lang } = await params
   const t = dicts[lang]
-  const articles = getAllArticles()
+  const articles = getAllArticles(lang)
 
   return (
     <>

@@ -7,8 +7,8 @@ import { allEtabSlugs } from '@/lib/etabSlugs'
 import { SITE_URL } from '@/lib/site'
 const BASE = SITE_URL
 
-function alts(path) {
-  const langs = Object.fromEntries(LANGS.map(l => [l, `${BASE}/${l}${path}`]))
+function alts(path, langues = LANGS) {
+  const langs = Object.fromEntries(langues.map(l => [l, `${BASE}/${l}${path}`]))
   return { languages: { ...langs, 'x-default': `${BASE}/fr${path}` } }
 }
 
@@ -64,8 +64,9 @@ export default function sitemap() {
   for (const a of articles) {
     const path = `/articles/${a.slug}`
     const date = new Date(a.date)
-    for (const lang of LANGS) {
-      entries.push({ url: `${BASE}/${lang}${path}`, lastModified: date, changeFrequency: 'monthly', priority: 0.6, alternates: alts(path) })
+    const langues = Array.isArray(a.langues) ? LANGS.filter((l) => a.langues.includes(l)) : LANGS
+    for (const lang of langues) {
+      entries.push({ url: `${BASE}/${lang}${path}`, lastModified: date, changeFrequency: 'monthly', priority: 0.6, alternates: alts(path, langues) })
     }
   }
 
