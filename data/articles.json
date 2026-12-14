@@ -23,6 +23,7 @@
   {
     "slug": "soiree-au-bistro-pape-george-a-quebec",
     "date": "2026-07-05",
+    "publie": false,
     "photo": "/images/articles/Pape-georges-vignette.png",
     "photo_bandeau": "/images/articles/Pape-georges.png",
     "video": "https://youtu.be/eHZXD87BqMQ",
@@ -74,6 +75,7 @@
   {
     "slug": "real-boulet-heros-du-6-juin-44",
     "date": "2026-07-03",
+    "publie": false,
     "photo": "/images/articles/Real-Boulet.jpg",
     "photo_bandeau": "/images/articles/bandeau-real-boulet.png",
     "video": "https://youtu.be/EdZOpWV81HQ?si=7-6Rvvu3xDhRmEWn",
@@ -125,6 +127,7 @@
   {
     "slug": "conduire-au-quebec",
     "date": "2026-07-03",
+    "publie": false,
     "photo": "/images/articles/conduire-quebec.png",
     "video": null,
     "auteur": "Philippe Goupil",
@@ -175,6 +178,7 @@
   {
     "slug": "automne-laurentides-couleurs",
     "date": "2026-06-25",
+    "publie": false,
     "photo": "/images/attractions/station-mont-tremblant.webp",
     "photo_bandeau": null,
     "video": null,

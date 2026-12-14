@@ -20,5 +20,4 @@ app/api/admin-save-image
 app/api/admin-services
 app/api/admin-translate
 
-# Articles — pas encore publiés pour le lancement v1 (réduction du nombre de fonctions)
-app/\[lang\]/articles
+# Articles : section en ligne depuis le 14 déc. 2026. Les articles non prêts portent « publie: false » dans data/articles.json.
