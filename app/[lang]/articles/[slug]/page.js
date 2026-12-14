@@ -124,6 +124,19 @@ export default async function ArticlePage({ params }) {
                     </span>
                   )
                 },
+                // Un élément de liste qui commence par un mot en gras reçoit un peu plus d'air au-dessus et en dessous.
+                li({ node, children, ...props }) {
+                  const premier = node?.children?.find((c) => !(c.type === 'text' && !c.value.trim()))
+                  const commenceEnGras =
+                    premier?.type === 'element' &&
+                    (premier.tagName === 'strong' ||
+                      (premier.tagName === 'p' && premier.children?.[0]?.tagName === 'strong'))
+                  return (
+                    <li {...props} style={commenceEnGras ? { marginTop: '0.9em', marginBottom: '0.9em' } : undefined}>
+                      {children}
+                    </li>
+                  )
+                },
               }}
             >
               {morceau}
