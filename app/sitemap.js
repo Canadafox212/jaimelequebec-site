@@ -26,6 +26,11 @@ export default function sitemap() {
     { path: '/activites',  priority: 0.8, freq: 'weekly'  },
     { path: '/decouvrir',  priority: 0.8, freq: 'monthly' },
     { path: '/planifier',  priority: 0.7, freq: 'monthly' },
+    { path: '/preparer-mon-voyage', priority: 0.7, freq: 'monthly' },
+    { path: '/preparer-mon-voyage/formalites', priority: 0.6, freq: 'monthly' },
+    { path: '/preparer-mon-voyage/assurance-voyage', priority: 0.6, freq: 'monthly' },
+    { path: '/preparer-mon-voyage/vols-et-aeroports', priority: 0.6, freq: 'monthly' },
+    { path: '/preparer-mon-voyage/auto-et-conduite', priority: 0.6, freq: 'monthly' },
     { path: '/nouvelles',  priority: 0.7, freq: 'weekly'  },
     { path: '/articles',   priority: 0.7, freq: 'weekly'  },
   ]
