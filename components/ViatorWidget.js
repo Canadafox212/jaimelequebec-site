@@ -16,7 +16,7 @@ export default async function ViatorWidget({ regionNum, themeId, lang, regionNom
     return (
       <p className="text-sm text-gray-500">
         <a
-          href={viatorUrl(lang, `region-${affil.code}-theme`, affil.viator)}
+          href={viatorUrl(lang, `region-${affil.code}-theme`, affil.viatorDest)}
           target="_blank"
           rel="noopener noreferrer sponsored nofollow"
           data-emplacement={`region-${affil.code}-viator-theme`}
