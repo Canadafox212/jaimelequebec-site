@@ -1,7 +1,7 @@
-import { SONOMAD_URL } from '@/lib/affiliates'
+import { sonomadUrl } from '@/lib/affiliates'
 
-// Encart « Assurance voyage » (partenaire soNomad), français et anglais seulement.
-// Les autres langues n'affichent rien (Heymondo viendra plus tard).
+// Encart « Assurance voyage » (partenaire soNomad).
+// Texte et lien français sur les pages fr ; texte et lien anglais sur toutes les autres langues (choix de Fox, 15 déc. 2026).
 // Le bouton porte rel="sponsored" + data-emplacement (lu par AffiliateTracker).
 const TEXTES = {
   fr: {
@@ -49,9 +49,9 @@ function IllustrationBouclier() {
 }
 
 export default function EncartAssuranceVoyage({ lang, emplacement }) {
-  const t = TEXTES[lang]
-  if (!t) return null
-  const lienPret = SONOMAD_URL !== ''
+  const t = TEXTES[lang] ?? TEXTES.en
+  const lien = sonomadUrl(lang)
+  const lienPret = Boolean(lien)
   // Préversion Vercel : bouton visible sans lien, pour voir la mise en page complète.
   const apercu = !lienPret && process.env.VERCEL_ENV !== 'production'
 
@@ -79,7 +79,7 @@ export default function EncartAssuranceVoyage({ lang, emplacement }) {
         {lienPret && (
           <div className="text-center">
             <a
-              href={SONOMAD_URL}
+              href={lien}
               target="_blank"
               rel="noopener sponsored nofollow"
               data-emplacement={emplacement}
