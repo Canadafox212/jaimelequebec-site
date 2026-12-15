@@ -261,7 +261,19 @@ atteint à 100% — reprendre au point exact dans une nouvelle session.
       * Règles de travail : une branche par étape, résumé avant commit, pas de git stash, jamais de fusion dans
         main sans accord. À faire plus tard : booking_url dans hotel-affiliations.json pour les établissements
         importants ; tester GetYourGuide et Booking en dollars ; second lien /region/ca/quebec des pages région
-        (non modifié) ; rubrique « Préparer mon voyage » et lien soNomad (inactifs dans la feuille).
+        (non modifié) ; rubrique « Préparer mon voyage » et lien soNomad : faits à l'étape 4 ci-dessous.
+      * Étape 4 : rubrique /[lang]/preparer-mon-voyage, 5 pages (accueil, formalités, assurance voyage, vols et
+        aéroports, auto et conduite). Textes FR/EN dans lib/preparerVoyage.js. Composant EncadreVoyage : carte à
+        un ou deux boutons (boutons:[{bouton,href,emplacement}]). soNomad : sonomadUrl(lang) de lib/affiliates.js
+        (FR sur les pages fr, EN ailleurs), cartes visibles sur accueil, formalités et assurance. Expedia via CJ
+        (cjExpediaUrl) ; EXPEDIA_FORFAIT_MONTREAL et EXPEDIA_FORFAIT_QUEBEC (Vol + Hôtel) encore vides : repli sur
+        l'accueil d'expedia.ca. Sitemap : 5 adresses × 9 langues. Pied de page : lien après Road trip. Cadre « À
+        découvrir » : élément preparer-voyage actif (lien vers la rubrique ; la feuille Google peut le cacher).
+      * Menu : le menu bureau passe de lg (1024) à xl (1280) ; en dessous, le menu hamburger. Retirés du menu bureau
+        seulement : « Parlez québécois » et « Voyager avec son chien » (restent dans le menu mobile et le pied de
+        page). Raison : avec « Préparer mon voyage », 8 liens débordaient en FR sous ~1700 px.
+      * Piège : le service worker PWA (sw.js) garde des pages en cache ; en test local, le vider (Application >
+        Service workers, caches jlq-*) sinon l'ancien menu s'affiche.
 
 ## Décisions techniques prises
 - Images toujours stockées localement dans le projet, jamais en lien

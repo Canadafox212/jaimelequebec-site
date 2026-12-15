@@ -14,13 +14,13 @@ export default function Footer({ t, lang }) {
 
           {/* Identité */}
           <div className="flex flex-col gap-3">
-            <Link href={`/${lang}`} className="inline-block hover:opacity-80 transition-opacity">
+            <Link href={`/${lang}`} className="inline-block self-start rounded-xl bg-white p-2 hover:opacity-90 transition-opacity">
               <Image
-                src="/images/logo.svg"
+                src="/images/logo.png"
                 alt="J'aime le Québec"
                 width={180}
                 height={54}
-                className="h-14 w-auto invert"
+                className="h-12 w-auto"
               />
             </Link>
             <p className="text-xs text-slate-400 leading-relaxed max-w-[200px]">
@@ -83,6 +83,11 @@ export default function Footer({ t, lang }) {
               <li>
                 <Link href={`/${lang}/planifier`} className="text-slate-400 hover:text-white transition-colors">
                   {t.nav.roadtrip ?? 'Road trip'}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${lang}/preparer-mon-voyage`} className="text-slate-400 hover:text-white transition-colors">
+                  {t.nav.preparer ?? (lang === 'fr' ? 'Préparer mon voyage' : 'Plan my trip')}
                 </Link>
               </li>
               <li>
