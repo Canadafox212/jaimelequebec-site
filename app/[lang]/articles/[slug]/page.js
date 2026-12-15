@@ -138,6 +138,13 @@ export default async function ArticlePage({ params }) {
                     </span>
                   )
                 },
+                // Liens vers d'autres sites : nouvel onglet. Les liens internes (/fr/...) ne changent pas.
+                a({ href, children }) {
+                  const externe = /^https?:\/\//i.test(href || '') && !/^https?:\/\/(www\.)?jaimelequebec\.(com|org)/i.test(href)
+                  return externe
+                    ? <a href={href} target="_blank" rel="noopener">{children}</a>
+                    : <a href={href}>{children}</a>
+                },
                 // Un élément de liste qui commence par un mot en gras reçoit un peu plus d'air au-dessus et en dessous.
                 li({ node, children, ...props }) {
                   const premier = node?.children?.find((c) => !(c.type === 'text' && !c.value.trim()))
