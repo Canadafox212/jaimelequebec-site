@@ -86,6 +86,11 @@ export default function Footer({ t, lang }) {
                 </Link>
               </li>
               <li>
+                <Link href={`/${lang}/preparer-mon-voyage`} className="text-slate-400 hover:text-white transition-colors">
+                  {t.nav.preparer ?? (lang === 'fr' ? 'Préparer mon voyage' : 'Plan my trip')}
+                </Link>
+              </li>
+              <li>
                 <Link href={`/${lang}/articles`} className="text-slate-400 hover:text-white transition-colors">
                   {t.nav.articles}
                 </Link>
