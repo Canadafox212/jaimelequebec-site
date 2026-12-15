@@ -39,6 +39,7 @@ export async function generateMetadata({ params }) {
 export default async function ThemeResults({ params }) {
   const { lang, region, theme } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   const r = getRegion(region)
   const th = getTheme(theme)
   if (!r || !th) notFound()

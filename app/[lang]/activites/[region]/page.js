@@ -44,6 +44,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { lang, region } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   const r = getRegion(region)
   if (!r) return {}
   const nom = r[`nom_${lang}`] ?? r.nom_en ?? r.nom_fr
@@ -56,6 +57,7 @@ export async function generateMetadata({ params }) {
 export default async function RegionThemes({ params }) {
   const { lang, region } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   const r = getRegion(region)
   if (!r) notFound()
   const nom = r[`nom_${lang}`] ?? r.nom_en ?? r.nom_fr

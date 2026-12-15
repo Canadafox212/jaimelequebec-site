@@ -26,5 +26,5 @@ export function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|api|favicon\\.ico|favicon\\.png|icons|images|maps|admin|qr|go|sw\\.js|manifest.*\\.json|apple-touch-icon|sitemap\\.xml|robots\\.txt).*)'],
+  matcher: ['/((?!_next/|api/|icons/|images/|maps/|livres/|admin(?:/|$)|qr/|go/|favicon\\.ico$|favicon\\.png$|sw\\.js$|manifest[^/]*\\.json$|apple-touch-icon[^/]*$|sitemap\\.xml$|robots\\.txt$).*)'],
 }

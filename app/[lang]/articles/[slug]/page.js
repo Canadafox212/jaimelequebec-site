@@ -3,28 +3,38 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { getAllArticles, getArticleBySlug } from '@/lib/articles'
+import { getAllArticles, getArticleBySlug, articleInLang } from '@/lib/articles'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
+import EncartAssuranceVoyage from '@/components/EncartAssuranceVoyage'
+
+// Repère placé dans le texte d'un article pour y insérer l'encart soNomad.
+const REPERE_ENCART_SONOMAD = '<!-- encart-sonomad -->'
 
 export async function generateStaticParams() {
   const articles = getAllArticles()
   return LANGS.flatMap((lang) =>
-    articles.map((a) => ({ lang, slug: a.slug }))
+    articles.filter((a) => articleInLang(a, lang)).map((a) => ({ lang, slug: a.slug }))
   )
 }
 
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params
-  const article = getArticleBySlug(slug)
+  const article = getArticleBySlug(slug, lang)
   if (!article) return {}
   const content = article[lang] || article.en || article.fr
+  const alternates = getAlternates(`/articles/${slug}`, lang)
+  if (Array.isArray(article.langues)) {
+    alternates.languages = Object.fromEntries(
+      Object.entries(alternates.languages).filter(([l]) => l === 'x-default' || article.langues.includes(l))
+    )
+  }
   return {
-    title: `${content.titre} — J'aime le Québec`,
+    title: content.titre,
     description: content.resume,
     openGraph: article.photo ? { images: [{ url: article.photo }] } : undefined,
-    alternates: getAlternates(`/articles/${slug}`),
+    alternates,
   }
 }
 
@@ -37,7 +47,8 @@ function getYouTubeId(url) {
 export default async function ArticlePage({ params }) {
   const { lang, slug } = await params
   const t = dicts[lang]
-  const article = getArticleBySlug(slug)
+  if (!t) notFound()
+  const article = getArticleBySlug(slug, lang)
   if (!article) notFound()
 
   const content = article[lang] || article.en || article.fr
@@ -95,23 +106,45 @@ export default async function ArticlePage({ params }) {
           </div>
         )}
 
-        <div className="prose prose-lg prose-headings:font-display prose-headings:text-gray-900 prose-a:text-quebec-blue prose-img:rounded-xl prose-img:shadow-md prose-table:text-sm max-w-none">
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            components={{
-              img({ src, alt }) {
-                if (!src) return null
-                return (
-                  <span className="block my-6">
-                    <img src={src} alt={alt || ''} className="rounded-xl shadow-md w-full object-cover" />
-                  </span>
-                )
-              },
-            }}
-          >
-            {content.corps}
-          </ReactMarkdown>
-        </div>
+        {content.corps.split(REPERE_ENCART_SONOMAD).map((morceau, i) => (
+          <div key={i}>
+            {i > 0 && (
+              <div className="not-prose my-10 -mx-4 sm:mx-0 sm:rounded-2xl overflow-hidden">
+                <EncartAssuranceVoyage lang={lang} emplacement={`encart-sonomad-article-${slug}`} />
+              </div>
+            )}
+            <div className="prose prose-lg prose-headings:font-display prose-headings:text-gray-900 prose-a:text-quebec-blue prose-img:rounded-xl prose-img:shadow-md prose-table:text-sm max-w-none">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                img({ src, alt }) {
+                  if (!src) return null
+                  return (
+                    <span className="block my-6">
+                      <img src={src} alt={alt || ''} className="rounded-xl shadow-md w-full object-cover" />
+                    </span>
+                  )
+                },
+                // Un élément de liste qui commence par un mot en gras reçoit un peu plus d'air au-dessus et en dessous.
+                li({ node, children, ...props }) {
+                  const premier = node?.children?.find((c) => !(c.type === 'text' && !c.value.trim()))
+                  const commenceEnGras =
+                    premier?.type === 'element' &&
+                    (premier.tagName === 'strong' ||
+                      (premier.tagName === 'p' && premier.children?.[0]?.tagName === 'strong'))
+                  return (
+                    <li {...props} style={commenceEnGras ? { marginTop: '0.9em', marginBottom: '0.9em' } : undefined}>
+                      {children}
+                    </li>
+                  )
+                },
+              }}
+            >
+              {morceau}
+            </ReactMarkdown>
+            </div>
+          </div>
+        ))}
 
         <div className="mt-12 pt-8 border-t border-gray-100 flex items-center justify-between">
           <Link href={`/${lang}/articles`} className="text-sm font-bold text-quebec-blue hover:underline">

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import EncadreVoyage from '@/components/EncadreVoyage'
 import { LANGS, getAlternates } from '@/lib/i18n'
-import { SONOMAD_URL } from '@/lib/affiliates'
+import { sonomadUrl } from '@/lib/affiliates'
 import { getAccueilVoyage, getFormalites, BASE_RUBRIQUE } from '@/lib/preparerVoyage'
 
 const CHEMIN = `${BASE_RUBRIQUE}/formalites`
@@ -44,7 +44,7 @@ export default async function FormalitesPage({ params }) {
     })
 
   const cartes = [
-    { icone: 'bouclier', ...accueil.cartes.sonomad, emplacement: 'voyage-formalites-sonomad', href: SONOMAD_URL },
+    { icone: 'bouclier', ...accueil.cartes.sonomad, emplacement: 'voyage-formalites-sonomad', href: sonomadUrl(lang) },
   ]
 
   return (

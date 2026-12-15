@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import EncadreVoyage from '@/components/EncadreVoyage'
 import { LANGS, getAlternates } from '@/lib/i18n'
-import { SONOMAD_URL } from '@/lib/affiliates'
+import { sonomadUrl } from '@/lib/affiliates'
 import { getAssurance, BASE_RUBRIQUE } from '@/lib/preparerVoyage'
 
 const CHEMIN = `${BASE_RUBRIQUE}/assurance-voyage`
@@ -26,7 +26,7 @@ export default async function AssuranceVoyagePage({ params }) {
   const base = `/${lang}${BASE_RUBRIQUE}`
 
   const carte = (emplacement) => [
-    { icone: 'bouclier', ...t.carte, emplacement, href: SONOMAD_URL },
+    { icone: 'bouclier', ...t.carte, emplacement, href: sonomadUrl(lang) },
   ]
   const h2 = 'font-display text-xl font-bold text-gray-900 mb-3 pb-2 border-b border-gray-100'
 

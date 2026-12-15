@@ -65,6 +65,7 @@ export async function generateMetadata({ params }) {
 export default async function AttractionPage({ params }) {
   const { lang, slug } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   const attraction = getAttractionBySlug(slug)
   if (!attraction) notFound()
 

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import EncadreVoyage from '@/components/EncadreVoyage'
 import IllustrationPrises from '@/components/IllustrationPrises'
 import { LANGS, getAlternates } from '@/lib/i18n'
-import { bookingSearchUrl, cjExpediaUrl, discovercarsUrl, withSid, SONOMAD_URL, EXPEDIA_FORFAIT_MONTREAL } from '@/lib/affiliates'
+import { bookingSearchUrl, cjExpediaUrl, discovercarsUrl, withSid, sonomadUrl, EXPEDIA_FORFAIT_MONTREAL } from '@/lib/affiliates'
 import { getAccueilVoyage, BASE_RUBRIQUE } from '@/lib/preparerVoyage'
 
 export async function generateStaticParams() {
@@ -51,7 +51,7 @@ export default async function PreparerMonVoyagePage({ params }) {
   const expediaBase = EXPEDIA_FORFAIT_MONTREAL || (lang === 'fr' ? 'https://www.expedia.ca/fr' : 'https://www.expedia.ca')
 
   const cartes = [
-    { icone: 'bouclier', ...t.cartes.sonomad, emplacement: 'voyage-accueil-sonomad', href: SONOMAD_URL },
+    { icone: 'bouclier', ...t.cartes.sonomad, emplacement: 'voyage-accueil-sonomad', href: sonomadUrl(lang) },
     { icone: 'avion',    ...t.cartes.expedia, emplacement: 'voyage-accueil-expedia', href: withSid(cjExpediaUrl(expediaBase), 'voyage-accueil-expedia') },
     { icone: 'auto',     ...t.cartes.auto,    emplacement: 'voyage-accueil-auto',    href: discovercarsUrl('yul', lang) },
     { icone: 'hotel',    ...t.cartes.hotel,   emplacement: 'voyage-accueil-hotel',   href: withSid(bookingSearchUrl('Montréal', lang), 'voyage-accueil-hotel') },
