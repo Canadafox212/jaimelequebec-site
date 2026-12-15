@@ -1,11 +1,31 @@
 import { searchViatorProducts } from '@/lib/viator'
-import { withParam } from '@/lib/affiliates'
+import { withParam, viatorUrl } from '@/lib/affiliates'
+import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
 
 // Affiche les meilleures activités Viator bookables pour la région/thème.
 // Server Component — la clé API reste côté serveur.
-export default async function ViatorWidget({ regionNum, themeId, lang }) {
+export default async function ViatorWidget({ regionNum, themeId, lang, regionNom }) {
+  if (themeId === 'hebergement') return null
   const products = await searchViatorProducts({ regionNum, themeId, count: 6, lang })
-  if (!products.length) return null
+  if (!products.length) {
+    // Aucune offre Viator dans la région : petit lien discret vers une recherche Viator sur la région.
+    const affil = REGIONS_AFFILIATION[regionNum]
+    if (!affil || !regionNom) return null
+    const texteLien = lang === 'fr' ? `Activités en ${regionNom} sur Viator` : `Activities in ${regionNom} on Viator`
+    return (
+      <p className="text-sm text-gray-500">
+        <a
+          href={viatorUrl(lang, `region-${affil.code}-theme`, affil.viator)}
+          target="_blank"
+          rel="noopener noreferrer sponsored nofollow"
+          data-emplacement={`region-${affil.code}-viator-theme`}
+          className="underline underline-offset-2 hover:text-teal-700"
+        >
+          {texteLien} →
+        </a>
+      </p>
+    )
+  }
 
   const label = lang === 'fr' ? 'Réserver' : 'Book now'
   const subtitle = lang === 'fr'

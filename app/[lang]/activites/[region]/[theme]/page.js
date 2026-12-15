@@ -76,7 +76,7 @@ export default async function ThemeResults({ params }) {
         hasAttractions={attractions.length > 0}
       />
       <div className="max-w-6xl mx-auto px-4 pb-10 space-y-14">
-        <ViatorWidget regionNum={Number(region)} themeId={theme} lang={lang} />
+        <ViatorWidget regionNum={Number(region)} themeId={theme} lang={lang} regionNom={nom} />
         <AvisSection type="activite" cible={theme} lang={lang} />
       </div>
     </>
