@@ -1,9 +1,19 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import EncadreVoyage from '@/components/EncadreVoyage'
-import IllustrationPrises from '@/components/IllustrationPrises'
 import { LANGS, getAlternates } from '@/lib/i18n'
 import { bookingSearchUrl, cjExpediaUrl, discovercarsUrl, withSid, sonomadUrl, EXPEDIA_FORFAIT_MONTREAL } from '@/lib/affiliates'
 import { getAccueilVoyage, BASE_RUBRIQUE } from '@/lib/preparerVoyage'
+
+// Image des prises (le texte de l'image est en français). Légende sous l'image sur les pages non françaises ;
+// texte alternatif anglais pour toutes les langues autres que le français.
+const PRISES = {
+  fr: { alt: 'Prises électriques au Québec : type A à 2 broches et type B à 3 broches, 120 V, 60 Hz', legende: null },
+  en: {
+    alt: 'Electrical outlets in Québec: type A (2 prongs) and type B (3 prongs), 120 V, 60 Hz',
+    legende: 'Type A: 2 prongs · Type B: 3 prongs · 120 V, 60 Hz',
+  },
+}
 
 export async function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }))
@@ -103,10 +113,21 @@ export default async function PreparerMonVoyagePage({ params }) {
           {t.surPlace.map((c, i) => (
             <li key={i} className="text-sm text-gray-700">
               {c.illustration === 'prises' ? (
-                <span className="flex flex-wrap items-center gap-3">
-                  <span className="flex-1 min-w-[12rem]"><LigneAvecLien c={c} /></span>
-                  <IllustrationPrises lang={lang} />
-                </span>
+                <>
+                  <LigneAvecLien c={c} />
+                  <figure className="mt-3 mb-2 flex flex-col items-center text-center">
+                    <Image
+                      src="/images/preparer-voyage/prises-nord-americaines.png"
+                      alt={(lang === 'fr' ? PRISES.fr : PRISES.en).alt}
+                      width={222}
+                      height={100}
+                      className="h-auto w-full max-w-[222px]"
+                    />
+                    {lang !== 'fr' && (
+                      <figcaption className="mt-1.5 text-xs text-gray-500">{PRISES.en.legende}</figcaption>
+                    )}
+                  </figure>
+                </>
               ) : (
                 <LigneAvecLien c={c} />
               )}
