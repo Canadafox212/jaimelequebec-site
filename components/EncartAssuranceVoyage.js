@@ -1,4 +1,4 @@
-import { SONOMAD_URL } from '@/lib/affiliates'
+import { sonomadUrl } from '@/lib/affiliates'
 
 // Encart « Assurance voyage » (partenaire soNomad), français et anglais seulement.
 // Les autres langues n'affichent rien (Heymondo viendra plus tard).
@@ -51,7 +51,8 @@ function IllustrationBouclier() {
 export default function EncartAssuranceVoyage({ lang, emplacement }) {
   const t = TEXTES[lang]
   if (!t) return null
-  const lienPret = SONOMAD_URL !== ''
+  const lien = sonomadUrl(lang)
+  const lienPret = Boolean(lien)
   // Préversion Vercel : bouton visible sans lien, pour voir la mise en page complète.
   const apercu = !lienPret && process.env.VERCEL_ENV !== 'production'
 
@@ -79,7 +80,7 @@ export default function EncartAssuranceVoyage({ lang, emplacement }) {
         {lienPret && (
           <div className="text-center">
             <a
-              href={SONOMAD_URL}
+              href={lien}
               target="_blank"
               rel="noopener sponsored nofollow"
               data-emplacement={emplacement}
