@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation'
 import SitesBrowser from '@/components/SitesBrowser'
 import { getAllAttractions, getFiltres, getAttractionImageSrc } from '@/lib/attractions'
 import { getTaxonomie, getRegionThemes } from '@/lib/activites'
@@ -21,9 +22,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
+  const t = dicts[lang]
+  if (!t) notFound()
   return {
-    title: `${dicts[lang].list.title} — J'aime le Québec`,
-    description: dicts[lang].list.grand_guide_sub,
+    title: `${t.list.title} — J'aime le Québec`,
+    description: t.list.grand_guide_sub,
     // canonical sans paramètres, auto-référent
     alternates: getAlternates('/sites', lang),
   }
@@ -36,6 +39,7 @@ function norm(str) {
 export default async function AttractionsPage({ params }) {
   const { lang } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   const filtres = getFiltres()
   const all = getAllAttractions()
   const tax = getTaxonomie()

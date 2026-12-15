@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import AttractionCard from '@/components/AttractionCard'
@@ -40,6 +41,7 @@ export default async function RecherchePage({ params, searchParams }) {
   const { lang } = await params
   const sp = await searchParams
   const t = dicts[lang]
+  if (!t) notFound()
   const query = sp?.q?.trim() ?? ''
 
   if (!query) {

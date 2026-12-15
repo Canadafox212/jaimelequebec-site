@@ -3,10 +3,7 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getServiceByPage, findEtablissement } from '@/lib/activites'
 import MapEmbed from '@/components/MapEmbed'
-import fr from '@/dictionaries/fr'
-import en from '@/dictionaries/en'
-
-const dicts = { fr, en }
+import { getDictionary } from '@/lib/i18n'
 
 function mapsSearch(query) {
   return `https://www.google.com/maps?q=${encodeURIComponent(query)}&t=h`
@@ -45,6 +42,7 @@ function keywordTags(type, labels) {
 
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params
+  if (!getDictionary(lang)) notFound()
   const svc = getServiceByPage(slug)
   if (!svc) return {}
   const desc = lang === 'fr' ? svc.description_fr : svc.description_en
@@ -53,7 +51,8 @@ export async function generateMetadata({ params }) {
 
 export default async function LieuPage({ params }) {
   const { lang, slug } = await params
-  const t = dicts[lang]
+  const t = getDictionary(lang)
+  if (!t) notFound()
   const svc = getServiceByPage(slug)
   if (!svc) notFound()
 

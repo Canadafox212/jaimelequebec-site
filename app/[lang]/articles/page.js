@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { getAllArticles } from '@/lib/articles'
@@ -10,6 +11,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { lang } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   return {
     title: `${t.nav.articles} — J'aime le Québec`,
     alternates: getAlternates('/articles'),
@@ -19,6 +21,7 @@ export async function generateMetadata({ params }) {
 export default async function ArticlesPage({ params }) {
   const { lang } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   const articles = getAllArticles(lang)
 
   return (

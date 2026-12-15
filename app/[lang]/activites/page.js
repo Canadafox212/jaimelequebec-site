@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getRegionsWithCounts } from '@/lib/activites'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
@@ -10,6 +11,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { lang } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   return {
     title: `${t.activites.nav_title} — J'aime le Québec`,
     description: t.activites.pick_region_sub,
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }) {
 export default async function ActivitesIndex({ params }) {
   const { lang } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   const regions = getRegionsWithCounts()
     .slice()
     .sort((a, b) => {

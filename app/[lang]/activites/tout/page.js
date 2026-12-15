@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getEtablissementsIndex } from '@/lib/activites'
 import EtabExplorer from '@/components/EtabExplorer'
@@ -10,6 +11,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { lang } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   return {
     title: `${t.activites.tout_title} — J'aime le Québec`,
   }
@@ -19,6 +21,7 @@ export default async function ActivitesTout({ params, searchParams }) {
   const { lang } = await params
   const sp = await searchParams
   const t = dicts[lang]
+  if (!t) notFound()
   const items = getEtablissementsIndex()
   const initialTheme = sp?.theme ?? ''
 
