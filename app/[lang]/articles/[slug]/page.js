@@ -8,9 +8,14 @@ import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
 import EncartAssuranceVoyage from '@/components/EncartAssuranceVoyage'
+import EncartPartenairesHiver from '@/components/EncartPartenairesHiver'
 
 // Repère placé dans le texte d'un article pour y insérer l'encart soNomad.
 const REPERE_ENCART_SONOMAD = '<!-- encart-sonomad -->'
+// Repère pour l'encart partenaires d'hiver (article « Le Québec en hiver »).
+const REPERE_PARTENAIRES_HIVER = '<!-- partenaires-hiver -->'
+// Découpe le texte à chaque repère ; chaque repère est gardé pour savoir quel encart insérer.
+const DECOUPE_REPERES = new RegExp('(' + [REPERE_ENCART_SONOMAD, REPERE_PARTENAIRES_HIVER].join('|') + ')')
 
 export async function generateStaticParams() {
   const articles = getAllArticles()
@@ -106,11 +111,19 @@ export default async function ArticlePage({ params }) {
           </div>
         )}
 
-        {content.corps.split(REPERE_ENCART_SONOMAD).map((morceau, i) => (
+        {content.corps.split(DECOUPE_REPERES).map((morceau, i, morceaux) => {
+          if (morceau === REPERE_ENCART_SONOMAD || morceau === REPERE_PARTENAIRES_HIVER) return null
+          const repereAvant = i > 0 ? morceaux[i - 1] : null
+          return (
           <div key={i}>
-            {i > 0 && (
+            {repereAvant === REPERE_ENCART_SONOMAD && (
               <div className="not-prose my-10 -mx-4 sm:mx-0 sm:rounded-2xl overflow-hidden">
                 <EncartAssuranceVoyage lang={lang} emplacement={`encart-sonomad-article-${slug}`} />
+              </div>
+            )}
+            {repereAvant === REPERE_PARTENAIRES_HIVER && (
+              <div className="not-prose my-10 -mx-4 sm:mx-0 sm:rounded-2xl overflow-hidden">
+                <EncartPartenairesHiver />
               </div>
             )}
             <div className="prose prose-lg prose-headings:font-display prose-headings:text-gray-900 prose-a:text-quebec-blue prose-img:rounded-xl prose-img:shadow-md prose-table:text-sm max-w-none">
@@ -144,7 +157,8 @@ export default async function ArticlePage({ params }) {
             </ReactMarkdown>
             </div>
           </div>
-        ))}
+          )
+        })}
 
         <div className="mt-12 pt-8 border-t border-gray-100 flex items-center justify-between">
           <Link href={`/${lang}/articles`} className="text-sm font-bold text-quebec-blue hover:underline">
