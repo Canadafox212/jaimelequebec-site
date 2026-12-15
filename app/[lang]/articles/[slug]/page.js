@@ -47,6 +47,7 @@ function getYouTubeId(url) {
 export default async function ArticlePage({ params }) {
   const { lang, slug } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   const article = getArticleBySlug(slug, lang)
   if (!article) notFound()
 

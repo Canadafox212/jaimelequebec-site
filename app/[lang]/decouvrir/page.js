@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getRegionsWithCounts, getRegionThemeList } from '@/lib/activites'
 import QuebecMapClickable from '@/components/QuebecMapClickable'
@@ -6,6 +7,7 @@ import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 export async function generateMetadata({ params }) {
   const { lang } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   return {
     title: `${t.decouvrir.hero_title} — Régions, activités et attraits touristiques`,
     description: `${t.decouvrir.stat_attractions} · ${t.decouvrir.stat_regions} · ${t.decouvrir.stat_seasons}`,
@@ -39,6 +41,7 @@ const ALPHA_META = {
 export default async function DecouvrirPage({ params }) {
   const { lang } = await params
   const t = dicts[lang]
+  if (!t) notFound()
   const d = t.decouvrir
 
   const regionsData = getRegionsWithCounts().map(r => ({
