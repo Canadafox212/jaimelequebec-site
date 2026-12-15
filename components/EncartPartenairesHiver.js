@@ -23,7 +23,7 @@ function IllustrationFlocon() {
 
 export default function EncartPartenairesHiver() {
   const boutons = [
-    { texte: "Sorties d'hiver sur Viator", href: viatorUrl('fr', 'article-hiver') },
+    { texte: "Sorties d'hiver sur Viator", href: viatorUrl('fr', 'article-hiver', 'hiver Québec') },
     { texte: 'Activités sur GetYourGuide', href: gygUrl() },
     { texte: 'Trouver un hébergement (Booking.com)', href: withSid(bookingRegionUrl('fr'), 'article-hiver') },
     { texte: 'Louer une voiture', href: discovercarsUrl(null, 'fr') },
