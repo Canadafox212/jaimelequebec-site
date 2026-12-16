@@ -79,7 +79,7 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
       emplacement: `${EMP}-activites-libres`,
       Icon: IllustrationLibre,
       label: isFr ? 'Activités libres' : 'Free activities',
-      href: `/${lang}/toutes-les-activites`,
+      href: `/${lang}/activites/tout`,
       interneSimple: true,
     },
     {
