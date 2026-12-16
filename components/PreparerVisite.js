@@ -1,4 +1,4 @@
-import { bookingSearchUrl, discovercarsNearestUrl, viatorUrl, withSid } from '@/lib/affiliates'
+import { bookingSearchUrl, bookingRegionUrl, discovercarsNearestUrl, discovercarsUrl, viatorUrl, withSid } from '@/lib/affiliates'
 
 // Illustrations SVG (couleurs du site : bleu #003087, marine #001a4d, rouge #D42B2B)
 const SVG_PROPS = { viewBox: '0 0 64 64', width: 56, height: 56, 'aria-hidden': 'true', focusable: 'false', className: 'shrink-0' }
@@ -64,7 +64,8 @@ function IllustrationAuto() {
 // Chaque bouton porte data-emplacement (lu par AffiliateTracker).
 // Props optionnelles (pages région) : titre, sousTitre, code, hotelHref, viatorTexte, autoHref.
 // Sans elles, rendu et liens des fiches inchangés.
-export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, hotelPageHref, viatorTexte, autoHref }) {
+// toutQuebec (page /sites, sans région) : 4 boutons valables pour tout le Québec, emplacements « sites-boutons-… ».
+export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, hotelPageHref, viatorTexte, autoHref, toutQuebec }) {
   const isFr = lang === 'fr'
   const norm = (s) => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
   const estRegion = code != null
@@ -72,7 +73,36 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
   const id = estRegion ? `region-${code}` : `visite-${slug}`
   const emp = (type) => (estRegion ? `region-${code}-${type}` : `visite-${type}-${slug}`)
 
-  const boutons = [
+  const EMP = 'sites-boutons'
+  const boutonsQuebec = [
+    {
+      emplacement: `${EMP}-activites-libres`,
+      Icon: IllustrationLibre,
+      label: isFr ? 'Activités libres' : 'Free activities',
+      href: `/${lang}/toutes-les-activites`,
+      interneSimple: true,
+    },
+    {
+      emplacement: `${EMP}-activites`,
+      Icon: IllustrationPaysage,
+      label: isFr ? 'Activités guidées' : 'Guided tours',
+      href: viatorUrl(lang, `${EMP}-activites`), // destination 264 : province du Québec
+    },
+    {
+      emplacement: `${EMP}-hotel`,
+      Icon: IllustrationHotel,
+      label: isFr ? 'Hébergements' : 'Places to stay',
+      href: withSid(bookingRegionUrl(lang), `${EMP}-hotel`),
+    },
+    {
+      emplacement: `${EMP}-auto`,
+      Icon: IllustrationAuto,
+      label: isFr ? "Location d'auto" : 'Car rental',
+      href: discovercarsUrl('yul', lang), // aéroport de Montréal (YUL)
+    },
+  ]
+
+  const boutons = toutQuebec ? boutonsQuebec : [
     ...(estRegion ? [{
       emplacement: emp('activites-libres'),
       Icon: IllustrationLibre,
@@ -106,12 +136,12 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
   return (
     <section className="mb-8 rounded-2xl border border-slate-200 bg-white px-5 py-5 shadow-sm">
       <p className="text-xs font-bold uppercase tracking-widest text-quebec-blue">
-        {titre ?? (isFr ? 'Préparer votre visite' : 'Plan your visit')}
+        {titre ?? (toutQuebec ? (isFr ? 'Préparer votre voyage' : 'Plan your trip') : (isFr ? 'Préparer votre visite' : 'Plan your visit'))}
       </p>
       <p className="mt-0.5 mb-4 text-sm text-slate-500">
-        {sousTitre ?? (isFr ? `à ${ville}` : `in ${ville}`)}
+        {sousTitre ?? (toutQuebec ? (isFr ? 'Au Québec' : 'In Québec') : (isFr ? `à ${ville}` : `in ${ville}`))}
       </p>
-      <div className={estRegion ? 'grid grid-cols-2 sm:grid-cols-4 gap-3' : 'grid grid-cols-1 sm:grid-cols-3 gap-3'}>
+      <div className={estRegion || toutQuebec ? 'grid grid-cols-2 sm:grid-cols-4 gap-3' : 'grid grid-cols-1 sm:grid-cols-3 gap-3'}>
         {boutons.map((b) => (
           <a
             key={b.emplacement}
@@ -121,7 +151,7 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
               : b.interneSimple
               ? { 'data-clic-interne': b.emplacement }
               : { target: '_blank', rel: 'noopener sponsored nofollow', 'data-emplacement': b.emplacement })}
-            className={`group flex ${estRegion ? 'flex-col sm:flex-row text-center sm:text-left' : ''} items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 text-base font-semibold text-quebec-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-quebec-blue hover:shadow-md`}
+            className={`group flex ${estRegion || toutQuebec ? 'flex-col sm:flex-row text-center sm:text-left' : ''} items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 text-base font-semibold text-quebec-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-quebec-blue hover:shadow-md`}
           >
             <b.Icon />
             <span className="flex-1">{b.label}</span>

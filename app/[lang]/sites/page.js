@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import SitesBrowser from '@/components/SitesBrowser'
+import PreparerVisite from '@/components/PreparerVisite'
 import { getAllAttractions, getFiltres, getAttractionImageSrc } from '@/lib/attractions'
 import { getTaxonomie, getRegionThemes } from '@/lib/activites'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
@@ -137,6 +138,7 @@ export default async function AttractionsPage({ params }) {
         petMap={petMap}
         pmrMap={pmrData}
         viatorHref={viatorUrl(lang, 'sites')}
+        boutonsPartenaires={<PreparerVisite lang={lang} toutQuebec />}
       />
     </>
   )
