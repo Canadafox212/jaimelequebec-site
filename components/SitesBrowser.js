@@ -13,7 +13,7 @@ function norm(str) {
 
 // Les filtres s'appliquent côté client : la page est statique (HTML complet, non filtré),
 // et l'URL (?region=…&theme=…&chien=1…) pilote l'affichage après hydratation.
-function Browser({ sp, lang, t, regions, themes, themesDisponibles, attractions, catToTheme, preciseByRegion, regionsDesc, petMap, pmrMap, viatorHref }) {
+function Browser({ sp, lang, t, regions, themes, themesDisponibles, attractions, catToTheme, preciseByRegion, regionsDesc, petMap, pmrMap, viatorHref, boutonsPartenaires }) {
   const get = (k) => sp.get(k)
 
   const regionNum   = get('region') ? Number(get('region')) : null
@@ -184,6 +184,8 @@ function Browser({ sp, lang, t, regions, themes, themesDisponibles, attractions,
             {lang === 'fr' ? ' pour plus de résultats.' : ' for more results.'}
           </div>
         )}
+
+        {boutonsPartenaires}
 
         <SitesViewContainer
           attractions={viewList}
