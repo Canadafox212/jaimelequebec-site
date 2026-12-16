@@ -2,11 +2,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getRegion, getRegionsWithCounts } from '@/lib/activites'
 import { getHebergementsRegion } from '@/lib/hebergementsRegion'
-import BoutonsHebergement, { RECHERCHE_BOOKING_TYPES } from '@/components/BoutonsHebergement'
-import { bookingVilleResultatsUrl, expediaHotelsVilleUrl, getHotelAffiliation, withSid } from '@/lib/affiliates'
-import LienDates from '@/components/LienDates'
-import DatesHebergement from '@/components/DatesHebergement'
-import { REGIONS_SAISONNIERES, EXPEDIA_TYPES } from '@/lib/hebergementsDates'
+import BoutonsHebergement from '@/components/BoutonsHebergement'
+import { bookingVilleResultatsUrl, expediaHotelsVilleUrl, withSid } from '@/lib/affiliates'
+import BlocDisponibilites from '@/components/BlocDisponibilites'
+import { REGIONS_SAISONNIERES } from '@/lib/hebergementsDates'
 import { LANGS, getAlternates } from '@/lib/i18n'
 
 const GAMMES = {
@@ -64,13 +63,11 @@ export default async function HebergementsRegion({ params }) {
             : 'Many places in this region open only in summer. Pick your dates to see which ones are open.'}
         </p>
       )}
-      <p className="mt-2 mb-6 text-sm text-gray-600 max-w-2xl">
+      <p className="mt-2 mb-8 text-sm text-gray-600 max-w-2xl">
         {isFr
           ? `${total} hébergements à proximité des sites de la région, regroupés par ville.`
           : `${total} accommodations near the region's sites, grouped by town.`}
       </p>
-
-      <DatesHebergement lang={lang} />
 
       <div className="flex flex-col gap-10">
         {groupes.map(({ ville, items }) => (
@@ -79,18 +76,13 @@ export default async function HebergementsRegion({ params }) {
               <h2 className="flex items-center gap-2 font-display text-xl font-bold text-gray-900">
                 <span>🏨</span> {ville}
               </h2>
-              {/* Un seul lien discret par ville, seulement si elle a un hôtel ou gîte sans lien vérifié */}
-              {items.some((h) => RECHERCHE_BOOKING_TYPES.includes(h.type) && !getHotelAffiliation(h.hebergement_id)) && (
-                <LienDates
-                  famille="booking"
-                  href={withSid(bookingVilleResultatsUrl(ville, lang), `ville-${slugVille(ville)}-recherche`)}
-                  target="_blank" rel="sponsored nofollow noopener"
-                  className="text-xs text-gray-500 hover:underline"
-                >
-                  {isFr ? 'Disponibilités sur Booking.com' : 'Availability on Booking.com'}
-                </LienDates>
-              )}
             </div>
+            <BlocDisponibilites
+              ville={ville}
+              lang={lang}
+              hrefBooking={withSid(bookingVilleResultatsUrl(ville, lang), `ville-${slugVille(ville)}-recherche`)}
+              hrefExpedia={expediaHotelsVilleUrl(ville, `ville-${slugVille(ville)}-expedia`)}
+            />
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {items.map((h) => {
                 const g = GAMMES[h.gamme] ?? GAMMES.confort
@@ -115,18 +107,6 @@ export default async function HebergementsRegion({ params }) {
                           className="text-xs text-quebec-blue hover:underline font-medium">
                           🌐 {isFr ? 'Site web' : 'Website'}
                         </a>
-                      )}
-                      {/* Hôtels, gîtes et auberges sans lien Booking vérifié : recherche Expedia sur la ville */}
-                      {h.ville && EXPEDIA_TYPES.includes(h.type) && !getHotelAffiliation(h.hebergement_id) && (
-                        <LienDates
-                          famille="expedia"
-                          href={expediaHotelsVilleUrl(h.ville, `heb-${h.hebergement_id}-expedia`)}
-                          target="_blank" rel="sponsored nofollow noopener"
-                          data-emplacement={`heb-${h.hebergement_id}-expedia`}
-                          className="text-xs text-gray-500 hover:underline"
-                        >
-                          {isFr ? 'Voir sur Expedia' : 'View on Expedia'}
-                        </LienDates>
                       )}
                     </div>
                     <BoutonsHebergement h={h} lang={lang} sansRecherche />
