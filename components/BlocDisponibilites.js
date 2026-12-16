@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import LienDates from '@/components/LienDates'
 import { aujourdhui, lendemain, validerDates, analyserDates, lireDatesBrut, enregistrerDates } from '@/lib/hebergementsDates'
 
@@ -13,11 +13,13 @@ export default function BlocDisponibilites({ ville, lang, hrefBooking, hrefExped
   const [adultes, setAdultes] = useState(2)
   const [erreur, setErreur] = useState('')
   const [min, setMin] = useState('')
+  const soi = useRef(false)   // vrai pendant qu'on enregistre depuis ce bloc (ne pas se relire soi-même)
 
   // Au chargement : dates déjà choisies (dans ce bloc ou un autre) ; les changements des autres blocs sont suivis
   useEffect(() => {
     setMin(aujourdhui())
     const lire = () => {
+      if (soi.current) return
       const d = analyserDates(lireDatesBrut())
       if (d) { setArrivee(d.arrivee); setDepart(d.depart); setAdultes(d.adultes); setErreur('') }
       else if (!lireDatesBrut()) { setArrivee(''); setDepart(''); setAdultes(2); setErreur('') }
@@ -27,24 +29,27 @@ export default function BlocDisponibilites({ ville, lang, hrefBooking, hrefExped
     return () => window.removeEventListener('jlq-dates-hebergement', lire)
   }, [])
 
+  const enreg = (d) => { soi.current = true; enregistrerDates(d); soi.current = false }
+
+  // Dates invalides ou incomplètes : rien n'est enregistré, les boutons restent sans dates.
   function appliquer(a, d, n) {
-    if (!a || !d) { setErreur(''); return }
-    if (a < aujourdhui()) { setErreur(isFr ? "La date d'arrivée est déjà passée." : 'The arrival date is in the past.'); return }
-    if (d <= a) { setErreur(isFr ? "La date de départ doit être après l'arrivée." : 'The departure must be after the arrival.'); return }
+    if (!a || !d) { setErreur(''); enreg(null); return }
+    if (a < aujourdhui()) { setErreur(isFr ? "La date d'arrivée est déjà passée." : 'The arrival date is in the past.'); enreg(null); return }
+    if (d <= a) { setErreur(isFr ? "La date de départ doit être après l'arrivée." : 'The departure must be after the arrival.'); enreg(null); return }
     const ok = validerDates({ arrivee: a, depart: d, adultes: n })
-    if (!ok) { setErreur(isFr ? 'Dates invalides.' : 'Invalid dates.'); return }
-    setErreur(''); enregistrerDates(ok)
+    if (!ok) { setErreur(isFr ? 'Dates invalides.' : 'Invalid dates.'); enreg(null); return }
+    setErreur(''); enreg(ok)
   }
   const onArrivee = (v) => {
     setArrivee(v)
-    // Départ avant ou égal à la nouvelle arrivée : on le vide pour que le visiteur le rechoisisse
-    const dep = depart && v && depart <= v ? '' : depart
+    // Départ vide ou pas après l'arrivée : on le règle au lendemain de l'arrivée (le visiteur peut le changer)
+    const dep = v && (!depart || depart <= v) ? lendemain(v) : depart
     if (dep !== depart) setDepart(dep)
     appliquer(v, dep, adultes)
   }
   const onDepart = (v) => { setDepart(v); appliquer(arrivee, v, adultes) }
   const onAdultes = (v) => { const n = Math.min(12, Math.max(1, Number(v) || 1)); setAdultes(n); appliquer(arrivee, depart, n) }
-  const effacer = () => { setArrivee(''); setDepart(''); setAdultes(2); setErreur(''); enregistrerDates(null) }
+  const effacer = () => { setArrivee(''); setDepart(''); setAdultes(2); setErreur(''); enreg(null) }
 
   const id = `disp-${ville.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
   const champ = 'rounded-md border border-gray-300 bg-white px-2 py-1 text-xs text-gray-800 focus:border-quebec-blue focus:outline-none'
@@ -83,7 +88,13 @@ export default function BlocDisponibilites({ ville, lang, hrefBooking, hrefExped
           </LienDates>
         </div>
       </div>
-      {erreur && <p role="alert" className="mt-2 text-xs text-red-700">{erreur}</p>}
+      {erreur
+        ? <p role="alert" className="mt-2 text-xs text-red-700">{erreur}</p>
+        : (arrivee && !depart && (
+            <p role="alert" className="mt-2 text-xs text-red-700">{isFr ? 'Choisissez aussi votre date de départ' : 'Please also choose your check-out date'}</p>
+          )) || (!arrivee && depart && (
+            <p role="alert" className="mt-2 text-xs text-red-700">{isFr ? "Choisissez aussi votre date d'arrivée" : 'Please also choose your check-in date'}</p>
+          ))}
     </form>
   )
 }
