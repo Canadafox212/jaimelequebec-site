@@ -1,5 +1,10 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
+
+// true = les cartes défilent (ancien comportement), false = une carte fixe tirée au hasard pondéré à chaque page vue
+const ROTATION = false
+
 // Un article de plus de 21 jours n'est pas proposé.
 const ARTICLE_MAX_JOURS = 21
 
@@ -57,12 +62,11 @@ const ILLUSTRATIONS = {
     </svg>),
 }
 
-// Cadre « À découvrir » : les annonces actives défilent l'une après l'autre (fondu discret).
-// - Durée par annonce : colonne duree_secondes (8 s par défaut, 3 s minimum).
-// - Pause : souris sur le cadre ou focus clavier dedans, onglet masqué.
-// - Aucun défilement si le visiteur a demandé « réduire les animations » (une seule annonce, fixe).
-// - Toutes les annonces sont empilées dans la même cellule : la hauteur du cadre est celle de la plus
-//   haute, donc la page ne saute pas quand l'annonce change.
+// Cadre « À découvrir » : une seule carte fixe par page vue, tirée au hasard (poids de la feuille).
+// - Jamais la page déjà ouverte ni une de ses pages parentes (comparaison des chemins sans barre finale).
+// - Jamais une carte dont masquerSur contient le type de la page en cours (fiches, articles, regions).
+// - ROTATION = true rétablit le défilement (duree_secondes, pause au survol, onglet masqué, « réduire
+//   les animations ») : les cartes sont alors empilées dans la même cellule pour garder une hauteur stable.
 // page : 'fiches' | 'articles' | 'regions' (filtre la colonne « pages » de la feuille).
 // elements : éléments du code, utilisés si la route /api/cadre est inaccessible.
 const DUREE_DEFAUT = 8
@@ -74,6 +78,7 @@ export default function CadreDynamique({ elements, lang, page }) {
   const [pause, setPause] = useState(false)
   const [reduit, setReduit] = useState(false)
   const [tick, setTick] = useState(0) // relance la minuterie si l'onglet était masqué
+  const pathname = usePathname() || ''
   const fr = lang === 'fr'
 
   // 1. Chargement : annonces éligibles (page, dates, âge de l'article, poids)
@@ -87,6 +92,8 @@ export default function CadreDynamique({ elements, lang, page }) {
       const aujourdhui = new Date().toLocaleDateString('en-CA') // AAAA-MM-JJ, jour local
       const dispo = brut.filter((e) => {
         if (e.pages && e.pages !== 'toutes' && e.pages !== page) return false
+        if (Array.isArray(e.masquerSur) && e.masquerSur.includes(page)) return false
+        if (memePageOuParente(e.lien, pathname)) return false
         if (e.debut && aujourdhui < e.debut) return false
         if (e.fin && aujourdhui > e.fin) return false
         if (!(poidsDe(e) > 0)) return false
@@ -108,7 +115,7 @@ export default function CadreDynamique({ elements, lang, page }) {
       .catch(() => retenir(elements))
       .finally(() => clearTimeout(delai))
     return () => { annule = true; clearTimeout(delai); ctrl.abort() }
-  }, [elements, lang, page])
+  }, [elements, lang, page, pathname])
 
   // 2. Préférence « réduire les animations »
   useEffect(() => {
@@ -121,7 +128,7 @@ export default function CadreDynamique({ elements, lang, page }) {
 
   // 3. Défilement : prochaine annonce après duree_secondes (tirage pondéré, jamais deux fois la même d'affilée)
   useEffect(() => {
-    if (liste.length < 2 || pause || reduit) return
+    if (!ROTATION || liste.length < 2 || pause || reduit) return
     const e = liste[courant]
     const secondes = Math.max(DUREE_MIN, Number(e?.duree) || DUREE_DEFAUT)
     const t = setTimeout(() => {
@@ -151,6 +158,7 @@ export default function CadreDynamique({ elements, lang, page }) {
       {actifs && (
         <div className="mt-4 grid">
           {liste.map((el, i) => {
+            if (!ROTATION && i !== courant) return null
             const visible = i === courant
             const partenaire = el.type === 'partenaire'
             const Icon = ILLUSTRATIONS[el.illustration] ?? ILLUSTRATIONS.region
@@ -172,7 +180,7 @@ export default function CadreDynamique({ elements, lang, page }) {
                   : <Icon />}
                 <span className="flex-1">
                   <span className="block text-base font-semibold leading-snug text-quebec-navy group-hover:text-quebec-blue">{el.titre}</span>
-                  {el.texte && <span className="mt-1 block text-sm leading-snug text-slate-500">{el.texte}</span>}
+                  {el.texte && <span className="mt-1 line-clamp-3 text-sm leading-snug text-slate-500">{el.texte}</span>}
                   {el.bouton && <span className="mt-2 inline-block rounded-full bg-quebec-blue px-3 py-1 text-xs font-semibold text-white">{el.bouton}</span>}
                 </span>
                 <span aria-hidden="true" className="text-slate-300 transition-colors group-hover:text-quebec-blue">{partenaire ? '↗' : '→'}</span>
@@ -183,6 +191,14 @@ export default function CadreDynamique({ elements, lang, page }) {
       )}
     </aside>
   )
+}
+
+// Vrai si le lien interne est la page courante ou une de ses pages parentes. Liens externes : jamais.
+function memePageOuParente(lien, pathname) {
+  if (!lien || !lien.startsWith('/') || lien.startsWith('//')) return false
+  const nettoie = (x) => x.split(/[?#]/)[0].replace(/\/+$/, '')
+  const p = nettoie(lien), c = nettoie(pathname)
+  return !!p && (c === p || c.startsWith(p + '/'))
 }
 
 const poidsDe = (e) => (e.poids === undefined ? 1 : e.poids)
