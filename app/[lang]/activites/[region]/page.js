@@ -111,7 +111,7 @@ export default async function RegionThemes({ params }) {
             code={affil.code}
             hotelHref={affil.booking(lang)}
             hotelPageHref={compterHebergementsRegion(r.num) > 0 ? `/${lang}/activites/${r.num}/hebergements` : undefined}
-            viatorTexte={affil.viator}
+            viatorTexte={affil.viatorDest}
             autoHref={r.num === 7 ? discovercarsUrl('chicoutimi', lang) : discovercarsNearestUrl(r.lat, r.lng, lang)}
           />
         )}
@@ -125,7 +125,7 @@ export default async function RegionThemes({ params }) {
         {affil && (
           <p className="mt-6 text-sm text-slate-600">
             <a
-              href={viatorUrl(lang, `region-${affil.code}`, affil.viator)}
+              href={viatorUrl(lang, `region-${affil.code}`, affil.viatorDest)}
               target="_blank"
               rel="noopener sponsored nofollow"
               data-emplacement={`region-${affil.code}-viator-bas`}
