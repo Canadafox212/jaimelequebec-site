@@ -266,6 +266,7 @@ const en = {
     summer: '☀️ Summer',
     winter: '❄️ Winter',
     computing: 'Computing…',
+    route_unavailable: 'Drive time unavailable for now',
     no_route: 'Route unavailable',
     leg_of: 'driving',
     subtotal: 'Leg subtotal',

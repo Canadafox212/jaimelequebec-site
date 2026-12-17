@@ -1,6 +1,8 @@
 export const runtime = 'edge'
 
 export async function GET(request) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 9000)
   try {
     const { searchParams } = new URL(request.url)
     const text = searchParams.get('q')?.trim()
@@ -9,9 +11,16 @@ export async function GET(request) {
     const apiKey = process.env.openrouteservice
     if (!apiKey) return Response.json({ error: 'No API key' }, { status: 500 })
 
-    const url = `https://api.openrouteservice.org/geocode/autocomplete?api_key=${apiKey}&text=${encodeURIComponent(text)}&layers=locality,county&boundary.country=CA&boundary.rect.min_lat=44.9&boundary.rect.max_lat=62.6&boundary.rect.min_lon=-79.8&boundary.rect.max_lon=-56.9&size=6`
-    const res = await fetch(url)
-    const data = await res.json()
+    const url = `https://api.heigit.org/pelias/v1/autocomplete?api_key=${apiKey}&text=${encodeURIComponent(text)}&layers=locality,county&boundary.country=CA&boundary.rect.min_lat=44.9&boundary.rect.max_lat=62.6&boundary.rect.min_lon=-79.8&boundary.rect.max_lon=-56.9&size=6`
+    const res = await fetch(url, { signal: ctrl.signal })
+
+    const body = await res.text()
+    let data = null
+    try { data = JSON.parse(body) } catch {}
+    if (!res.ok || !data) {
+      console.error('[geocode] Pelias HTTP', res.status, body.slice(0, 200))
+      return Response.json({ error: 'geocode_unavailable', results: [] }, { status: 502 })
+    }
 
     const results = (data.features ?? [])
       .filter(f => {
@@ -26,6 +35,9 @@ export async function GET(request) {
 
     return Response.json({ results })
   } catch (err) {
-    return Response.json({ error: err.message }, { status: 500 })
+    console.error('[geocode] échec', err?.name === 'AbortError' ? 'délai dépassé (9 s)' : err?.name)
+    return Response.json({ error: 'geocode_unavailable', results: [] }, { status: 502 })
+  } finally {
+    clearTimeout(timer)
   }
 }

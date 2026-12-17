@@ -314,6 +314,7 @@ const fr = {
     summer: '☀️ Été',
     winter: '❄️ Hiver',
     computing: 'Calcul…',
+    route_unavailable: 'Temps de route indisponible pour l\'instant',
     no_route: 'Itinéraire indisponible',
     leg_of: 'de trajet',
     subtotal: 'Sous-total tronçon',

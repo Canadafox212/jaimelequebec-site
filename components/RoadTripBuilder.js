@@ -22,6 +22,16 @@ function loadTrip() {
   }
 }
 
+// Trajets enregistrés à ne pas conserver : sans distance (échec d'un ancien calcul) ou marqués
+// « indisponible ». Les trajets vers/depuis les Îles-de-la-Madeleine sans distance sont volontaires.
+function purgeLegs(legs) {
+  return (legs || []).filter(l => {
+    if (l.unavailable) return false
+    if (l.distanceKm != null) return true
+    return isIlesMadeleine(l.fromLat, l.fromLng) || isIlesMadeleine(l.toLat, l.toLng)
+  })
+}
+
 function saveTrip(trip) {
   localStorage.setItem(LS_KEY, JSON.stringify(trip))
   window.dispatchEvent(new Event('roadtrip-updated'))
@@ -469,7 +479,12 @@ function LegConnector({ leg, legIndex, legBase, legTotal, cumulKm, stopTypes, op
         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-9.293A1 1 0 014.382 9h15.236a1 1 0 01.851 1.707L15 20M9 20h6M9 20V12m6 8V12" />
         </svg>
-        {leg.distanceKm ? (
+        {leg.distanceKm && leg.unavailable ? (
+          <span className="text-sm font-medium text-gray-700">
+            ≈ {leg.distanceKm} km · {fmtTime(legBase)}
+            <span className="block text-xs text-gray-400 font-normal">{t.route_unavailable ?? 'Drive time unavailable for now'}</span>
+          </span>
+        ) : leg.distanceKm ? (
           <span className="text-sm font-medium text-gray-700">
             {leg.distanceKm} km · {fmtTime(legBase)}
             {cumulKm != null && cumulKm > (leg.distanceKm || 0) && (
@@ -681,7 +696,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
     } catch {}
     if (!trip) trip = loadTrip()
     setStops(trip.stops || [])
-    setLegs(trip.legs || [])
+    setLegs(purgeLegs(trip.legs))
     setSeason(trip.season || 'summer')
     setDeparture(trip.departure || null)
     loadedRef.current = true
@@ -717,7 +732,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
       const from = dStops[i], to = dStops[i + 1]
       // Relancer si absent OU si estimé sans géométrie (rechargement de page)
       // Ne pas relancer les legs null intentionnels (traversier, îles) : estimated === undefined
-      const legOk = legs.some(l => l.fromSlug === from.slug && l.toSlug === to.slug && (!l.estimated || l.geometry))
+      const legOk = legs.some(l => l.fromSlug === from.slug && l.toSlug === to.slug && (!l.estimated || l.geometry || l.unavailable))
       if (!legOk) missing.push({ from, to })
     }
     if (missing.length === 0) { autoComputeRef.current = false; return }
@@ -778,18 +793,25 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
     }
     const cached = routeCacheGet(fromStop.lat, fromStop.lng, toStop.lat, toStop.lng)
     if (cached) return cached
+    // Délai maximum de 10 s : au-delà, ou en cas d'erreur, estimation de repli (non mise en cache)
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 10000)
     try {
       const res = await fetch('/api/route-leg', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fromLat: fromStop.lat, fromLng: fromStop.lng, toLat: toStop.lat, toLng: toStop.lng }),
+        signal: ctrl.signal,
       })
       const data = await res.json()
-      const route = { distanceKm: data.distanceKm ?? null, durationMin: data.durationMin ?? null, geometry: data.geometry ?? null }
-      if (route.distanceKm) routeCacheSet(fromStop.lat, fromStop.lng, toStop.lat, toStop.lng, route)
+      if (!res.ok || !data.distanceKm) throw new Error('route_unavailable')
+      const route = { distanceKm: data.distanceKm, durationMin: data.durationMin ?? null, geometry: data.geometry ?? null }
+      routeCacheSet(fromStop.lat, fromStop.lng, toStop.lat, toStop.lng, route)
       return route
     } catch {
-      return { distanceKm: null, durationMin: null, geometry: null }
+      return { ...quickEstimate(fromStop, toStop), unavailable: true }
+    } finally {
+      clearTimeout(timer)
     }
   }
 
@@ -986,7 +1008,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
 
   function retryMissingLegs() {
     autoComputeRef.current = false
-    setLegs(prev => prev.filter(l => l.distanceKm))
+    setLegs(prev => prev.filter(l => l.distanceKm && !l.unavailable))
   }
 
   // ── Calculations ────────────────────────────────────────────────────────────
@@ -1020,8 +1042,8 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
     _cm += leg ? legTotalMin(leg) : 0
     return { cumulKm: Math.round(_ck * 10) / 10, cumulMin: _cm }
   })
-  const hasMissingLegs = displayStops.length >= 2 &&
-    displayStops.some((stop, i) => i < displayStops.length - 1 && !getLeg(stop.slug, displayStops[i + 1].slug))
+  const hasMissingLegs = displayStops.length >= 2 && (legs.some(l => l.unavailable) ||
+    displayStops.some((stop, i) => i < displayStops.length - 1 && !getLeg(stop.slug, displayStops[i + 1].slug)))
 
   // ── Partage URL ─────────────────────────────────────────────────────────────
   function buildShareUrl() {
@@ -1298,7 +1320,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
                     </a>
                     {/* Waze — destination finale */}
                     <a
-                      href={`https://www.waze.com/ul?ll=${displayStops[displayStops.length - 1].lat},${displayStops[displayStops.length - 1].lng}&navigate=yes`}
+                      href={`https://www.waze.com/ul?ll=${Number(displayStops[displayStops.length - 1].lat).toFixed(6)}%2C${Number(displayStops[displayStops.length - 1].lng).toFixed(6)}&navigate=yes`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-2.5 w-full px-4 py-2.5 rounded-xl border border-gray-200 hover:border-cyan-400 hover:bg-cyan-50 transition-colors text-sm font-semibold text-gray-700"
