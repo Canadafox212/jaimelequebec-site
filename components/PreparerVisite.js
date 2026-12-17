@@ -1,4 +1,4 @@
-import { bookingSearchUrl, bookingRegionUrl, discovercarsNearestUrl, discovercarsUrl, viatorUrl, withSid } from '@/lib/affiliates'
+import { bookingSearchUrl, bookingRegionUrl, discovercarsNearestUrl, discovercarsUrl, skipUrl, viatorUrl, withSid } from '@/lib/affiliates'
 
 // Illustrations SVG (couleurs du site : bleu #003087, marine #001a4d, rouge #D42B2B)
 const SVG_PROPS = { viewBox: '0 0 64 64', width: 56, height: 56, 'aria-hidden': 'true', focusable: 'false', className: 'shrink-0' }
@@ -56,6 +56,19 @@ function IllustrationAuto() {
       <circle cx="22" cy="46" r="2.3" fill="#fff" />
       <circle cx="44" cy="46" r="6" fill="#001a4d" />
       <circle cx="44" cy="46" r="2.3" fill="#fff" />
+    </svg>
+  )
+}
+
+function IllustrationRepas() {
+  return (
+    <svg {...SVG_PROPS}>
+      <rect width="64" height="64" rx="12" fill="#E8EEF8" />
+      <path d="M16 24 H48 L45 52 H19 Z" fill="#003087" />
+      <path d="M25 24 V19 a7 7 0 0 1 14 0 V24" fill="none" stroke="#001a4d" strokeWidth="3" strokeLinecap="round" />
+      <path d="M22 36 H42" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.9" />
+      <circle cx="32" cy="44" r="4" fill="#D42B2B" />
+      <path d="M8 56 H56" stroke="#001a4d" strokeWidth="2.5" strokeLinecap="round" opacity="0.35" />
     </svg>
   )
 }
@@ -133,6 +146,19 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
     },
   ]
 
+  // Fiches de lieux seulement : bouton Skip si Skip livre dans la ville (sinon rien)
+  const lienSkip = !estRegion && !toutQuebec ? skipUrl(ville, lang, emp('skip')) : null
+  if (lienSkip) {
+    boutons.push({
+      emplacement: emp('skip'),
+      Icon: IllustrationRepas,
+      label: isFr ? 'Repas livré' : 'Food delivery',
+      mention: 'via Skip',
+      href: lienSkip,
+    })
+  }
+  const quatreSurFiche = !estRegion && !toutQuebec && boutons.length === 4
+
   return (
     <section className="mb-8 rounded-2xl border border-slate-200 bg-white px-5 py-5 shadow-sm">
       <p className="text-xs font-bold uppercase tracking-widest text-quebec-blue">
@@ -141,7 +167,7 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
       <p className="mt-0.5 mb-4 text-sm text-slate-500">
         {sousTitre ?? (toutQuebec ? (isFr ? 'Au Québec' : 'In Québec') : (isFr ? `à ${ville}` : `in ${ville}`))}
       </p>
-      <div className={estRegion || toutQuebec ? 'grid grid-cols-2 sm:grid-cols-4 gap-3' : 'grid grid-cols-1 sm:grid-cols-3 gap-3'}>
+      <div className={estRegion || toutQuebec ? 'grid grid-cols-2 sm:grid-cols-4 gap-3' : quatreSurFiche ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3' : 'grid grid-cols-1 sm:grid-cols-3 gap-3'}>
         {boutons.map((b) => (
           <a
             key={b.emplacement}
@@ -154,7 +180,10 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
             className={`group flex ${estRegion || toutQuebec ? 'flex-col sm:flex-row text-center sm:text-left' : ''} items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 text-base font-semibold text-quebec-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-quebec-blue hover:shadow-md`}
           >
             <b.Icon />
-            <span className="flex-1">{b.label}</span>
+            <span className="flex-1">
+              {b.label}
+              {b.mention && <span className="block text-xs font-normal text-slate-400">{b.mention}</span>}
+            </span>
             <span aria-hidden="true" className="hidden sm:inline pr-1 text-slate-300 transition-colors group-hover:text-quebec-blue">↗</span>
           </a>
         ))}
