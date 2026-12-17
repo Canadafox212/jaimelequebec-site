@@ -340,7 +340,7 @@ const fr = {
     departure_label: '🏁 Point de départ',
     departure_placeholder: 'Ville de départ (Montréal, Québec, Gaspé…)',
     nav_open: 'Ouvrir dans…',
-    nav_waze_hint: '→ destination finale',
+    nav_waze_stop: 'Y aller avec Waze',
     departure_change: 'Changer',
     departure_hint: 'Commencez par indiquer votre ville de départ.',
     share: 'Partager',

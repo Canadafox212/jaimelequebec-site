@@ -339,7 +339,7 @@ const zh = {
     departure_label: '🏁 出发地',
     departure_placeholder: '出发城市（蒙特利尔、魁北克市、加斯佩…）',
     nav_open: '打开于…',
-    nav_waze_hint: '→ 最终目的地',
+    nav_waze_stop: 'Go with Waze',
     departure_change: '更改',
     departure_hint: '请先输入您的出发城市。',
     share: '分享',

@@ -292,7 +292,7 @@ const en = {
     departure_label: '🏁 Starting point',
     departure_placeholder: 'Departure city (Montreal, Quebec City, Gaspé…)',
     nav_open: 'Open in…',
-    nav_waze_hint: '→ final destination',
+    nav_waze_stop: 'Go with Waze',
     departure_change: 'Change',
     departure_hint: 'Start by entering your departure city.',
     share: 'Share',

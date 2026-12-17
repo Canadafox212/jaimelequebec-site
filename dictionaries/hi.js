@@ -339,7 +339,7 @@ const hi = {
     departure_label: '🏁 प्रस्थान बिंदु',
     departure_placeholder: 'प्रस्थान शहर (मॉन्ट्रियल, क्यूबेक, गास्पे…)',
     nav_open: 'खोलें…',
-    nav_waze_hint: '→ अंतिम गंतव्य',
+    nav_waze_stop: 'Go with Waze',
     departure_change: 'बदलें',
     departure_hint: 'पहले अपना प्रस्थान शहर दर्ज करें।',
     share: 'साझा करें',

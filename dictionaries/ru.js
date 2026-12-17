@@ -339,7 +339,7 @@ const ru = {
     departure_label: '🏁 Точка отправления',
     departure_placeholder: 'Город отправления (Монреаль, Квебек, Гаспе…)',
     nav_open: 'Открыть в…',
-    nav_waze_hint: '→ конечный пункт',
+    nav_waze_stop: 'Go with Waze',
     departure_change: 'Изменить',
     departure_hint: 'Начните с указания вашего города отправления.',
     share: 'Поделиться',

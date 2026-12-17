@@ -377,7 +377,7 @@ function DepartureInput({ value, onSelect, t }) {
 
 // ─── StopCard ─────────────────────────────────────────────────────────────────
 
-function StopCard({ stop, index, lang, onRemove, removeLabel, onMoveUp, onMoveDown, canMoveUp, canMoveDown, onSetNights }) {
+function StopCard({ stop, index, lang, onRemove, removeLabel, onMoveUp, onMoveDown, canMoveUp, canMoveDown, onSetNights, wazeLabel }) {
   const isDep  = stop.isCustomDeparture
   const nights = stop.nights ?? (stop.overnight ? 1 : 0)
   const isOvn  = nights > 0
@@ -418,6 +418,23 @@ function StopCard({ stop, index, lang, onRemove, removeLabel, onMoveUp, onMoveDo
         )}
         {isCity && <p className="text-xs text-gray-400">📍 Étape ville</p>}
         {isOvn && <p className="text-xs text-purple-600 font-medium mt-0.5">{nights === 1 ? 'Étape nuit' : `${nights} nuits`}</p>}
+        {!isDep && Number.isFinite(Number(stop.lat)) && Number.isFinite(Number(stop.lng)) && (
+          <a
+            href={`https://www.waze.com/ul?ll=${Number(stop.lat).toFixed(6)}%2C${Number(stop.lng).toFixed(6)}&navigate=yes`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 mt-1 text-xs font-semibold text-cyan-700 hover:text-cyan-900 print:hidden"
+          >
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0" fill="none">
+              <circle cx="12" cy="10" r="8" fill="#33CCFF"/>
+              <circle cx="9.5" cy="9" r="1.2" fill="white"/>
+              <circle cx="14.5" cy="9" r="1.2" fill="white"/>
+              <path d="M9 13c.8 1.2 5.2 1.2 6 0" stroke="white" strokeWidth="1.2" strokeLinecap="round"/>
+              <path d="M8 19l4-3 4 3" fill="#33CCFF" stroke="#33CCFF"/>
+            </svg>
+            {wazeLabel ?? 'Y aller avec Waze'}
+          </a>
+        )}
       </div>
 
       {/* Actions */}
@@ -1144,6 +1161,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
                       canMoveUp={!stop.isCustomDeparture && stopIdx > 0}
                       canMoveDown={!stop.isCustomDeparture && stopIdx < stops.length - 1}
                       onSetNights={(n) => setNights(stop.slug, n)}
+                      wazeLabel={t.nav_waze_stop}
                     />
                     {(stop.nights ?? (stop.overnight ? 1 : 0)) > 0 && !stop.isCustomDeparture && !stop.isPort && (
                       <OvernightPanel stop={stop} attractions={attractions} />
@@ -1317,25 +1335,6 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
                         <circle cx="12" cy="9" r="2.5" fill="white"/>
                       </svg>
                       Google Maps
-                    </a>
-                    {/* Waze — destination finale */}
-                    <a
-                      href={`https://www.waze.com/ul?ll=${Number(displayStops[displayStops.length - 1].lat).toFixed(6)}%2C${Number(displayStops[displayStops.length - 1].lng).toFixed(6)}&navigate=yes`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2.5 w-full px-4 py-2.5 rounded-xl border border-gray-200 hover:border-cyan-400 hover:bg-cyan-50 transition-colors text-sm font-semibold text-gray-700"
-                    >
-                      <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" fill="none">
-                        <circle cx="12" cy="10" r="8" fill="#33CCFF"/>
-                        <circle cx="9.5" cy="9" r="1.2" fill="white"/>
-                        <circle cx="14.5" cy="9" r="1.2" fill="white"/>
-                        <path d="M9 13c.8 1.2 5.2 1.2 6 0" stroke="white" strokeWidth="1.2" strokeLinecap="round"/>
-                        <path d="M8 19l4-3 4 3" fill="#33CCFF" stroke="#33CCFF"/>
-                      </svg>
-                      Waze
-                      <span className="text-xs text-gray-400 font-normal ml-auto">
-                        {t.nav_waze_hint ?? '→ destination finale'}
-                      </span>
                     </a>
                   </div>
                 )}
