@@ -2,7 +2,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getDictionary } from '@/lib/i18n'
-import { getActivityPhotoSrc } from '@/lib/attractions'
+import { getActivityPhotoSrc, getAllAttractions } from '@/lib/attractions'
+import { bookingVilleResultatsUrl } from '@/lib/affiliates'
+import PreparerVisite from '@/components/PreparerVisite'
 import { findEtablissement } from '@/lib/activites'
 import { allEtabSlugs, etabNomFromSlug } from '@/lib/etabSlugs'
 import { getAlternates } from '@/lib/i18n'
@@ -25,6 +27,21 @@ export async function generateMetadata({ params }) {
     title: nom.trim(),
     alternates: getAlternates(`/etab/${slug}`, lang),
   }
+}
+
+// Ville servant au cadre « Préparer votre visite » : ville du lieu parent (déjà affichée en en-tête).
+// Quelques lieux parents couvrent un trajet (« de Montréal à Québec », « Cantons-de-l'Est et Québec ») :
+// pas de ville unique, le cadre passe alors à la version « tout le Québec ».
+function villeUnique(ville) {
+  if (!ville) return null
+  if (/^(de|du|des)\s.+\s(à|a)\s/i.test(ville) || /\set\s/i.test(ville)) return null
+  return ville
+}
+
+// Coordonnées d'un lieu de la même ville (pour le pôle DiscoverCars le plus proche).
+function coordsVille(ville) {
+  const a = getAllAttractions().find((x) => x.localisation?.ville === ville && x.localisation?.latitude != null)
+  return a ? { lat: a.localisation.latitude, lng: a.localisation.longitude } : { lat: null, lng: null }
 }
 
 function mapsUrl(nom, place) {
@@ -60,6 +77,12 @@ export default async function EtabPage({ params }) {
   }
 
   const maps = mapsUrl(nom, place)
+
+  // Cadre « Préparer votre visite » (même composant que les pages /sites/)
+  const villeCadre = villeUnique(info?.ville)
+  const { lat, lng } = villeCadre ? coordsVille(villeCadre) : { lat: null, lng: null }
+  // Suivi : visite-<type>-etab-<slug>, raccourci pour rester sous 64 caractères (sid CJ)
+  const slugSuivi = `etab-${slug}`.slice(0, 50).replace(/-+$/, '')
 
   return (
     <>
@@ -107,6 +130,20 @@ export default async function EtabPage({ params }) {
 
       {/* ── GRILLE D'ACTIVITÉS ───────────────────────────────────────────── */}
       <div className="max-w-4xl mx-auto px-4 py-10">
+        {villeCadre ? (
+          <PreparerVisite
+            slug={slugSuivi}
+            ville={villeCadre}
+            lat={lat}
+            lng={lng}
+            region={info?.region}
+            lang={lang}
+            hotelHref={bookingVilleResultatsUrl(villeCadre, lang)}
+          />
+        ) : (
+          <PreparerVisite lang={lang} toutQuebec />
+        )}
+
         {withPhoto.length > 0 ? (
           <>
             <h2 className="font-display text-2xl font-bold text-gray-900 mb-6">

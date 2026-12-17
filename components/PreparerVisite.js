@@ -64,6 +64,7 @@ function IllustrationAuto() {
 // Chaque bouton porte data-emplacement (lu par AffiliateTracker).
 // Props optionnelles (pages région) : titre, sousTitre, code, hotelHref, viatorTexte, autoHref.
 // Sans elles, rendu et liens des fiches inchangés.
+// Fiches /etab/ : hotelHref remplace aussi le lien Booking par ville (recherche Booking, valable pour toute localité).
 // toutQuebec (page /sites, sans région) : 4 boutons valables pour tout le Québec, emplacements « sites-boutons-… ».
 export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, hotelPageHref, viatorTexte, autoHref, toutQuebec }) {
   const isFr = lang === 'fr'
@@ -123,7 +124,7 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
       // Pages région : si hotelPageHref existe, le bouton mène à la page interne des hébergements (non affilié)
       ...(estRegion && hotelPageHref
         ? { href: hotelPageHref, interneSimple: true }
-        : { href: withSid(estRegion ? hotelHref : bookingSearchUrl(ville, lang), emp('hotel')) }),
+        : { href: withSid(estRegion || hotelHref ? hotelHref : bookingSearchUrl(ville, lang), emp('hotel')) }),
     },
     {
       emplacement: emp('auto'),
