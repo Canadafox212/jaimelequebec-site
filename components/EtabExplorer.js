@@ -4,9 +4,14 @@ import EtabCard from './EtabCard'
 import QuebecRegionMap from './QuebecRegionMap'
 
 // Liste d'établissements filtrable par facettes (région + sous-catégorie).
-export default function EtabExplorer({ items, lang, t, showRegion = true, showTheme = false, cap = 0, initialTheme = '' }) {
+export default function EtabExplorer({ items, lang, t, showRegion = true, showTheme = false, cap = 0, initialTheme = '', initialSous = '' }) {
   const [region, setRegion] = useState('')
-  const [sous, setSous] = useState('')
+  // ?sous= : ignoré sans erreur s'il ne correspond à aucune sous-catégorie connue (dans le thème demandé, le cas échéant)
+  const [sous, setSous] = useState(() => {
+    if (!initialSous) return ''
+    const known = items.some((e) => (!initialTheme || e.themeId === initialTheme) && (e.type === initialSous || (e.labels || []).includes(initialSous)))
+    return known ? initialSous : ''
+  })
   const [theme, setTheme] = useState(initialTheme)
 
   const regions = useMemo(() => {

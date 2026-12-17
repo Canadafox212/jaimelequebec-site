@@ -24,6 +24,7 @@ export default async function ActivitesTout({ params, searchParams }) {
   if (!t) notFound()
   const items = getEtablissementsIndex()
   const initialTheme = sp?.theme ?? ''
+  const initialSous = typeof sp?.sous === 'string' ? sp.sous : ''
 
   return (
     <>
@@ -45,7 +46,7 @@ export default async function ActivitesTout({ params, searchParams }) {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 py-10">
-        <EtabExplorer items={items} lang={lang} t={t} showRegion showTheme initialTheme={initialTheme} />
+        <EtabExplorer items={items} lang={lang} t={t} showRegion showTheme initialTheme={initialTheme} initialSous={initialSous} />
       </div>
     </>
   )
