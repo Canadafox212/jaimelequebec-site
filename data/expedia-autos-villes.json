@@ -1,0 +1,320 @@
+[
+ {
+  "ville": "Alma",
+  "lat": 48.5737,
+  "lng": -71.6787,
+  "voitures": 18
+ },
+ {
+  "ville": "Amos",
+  "lat": 48.5839,
+  "lng": -78.0728,
+  "voitures": 19
+ },
+ {
+  "ville": "Baie-Comeau",
+  "lat": 49.2167,
+  "lng": -68.15,
+  "voitures": 7
+ },
+ {
+  "ville": "Baie-du-Febvre",
+  "lat": 46.1667,
+  "lng": -72.7833,
+  "voitures": 21
+ },
+ {
+  "ville": "Berthierville",
+  "lat": 46.08,
+  "lng": -73.1796,
+  "voitures": 9
+ },
+ {
+  "ville": "Bromont",
+  "lat": 45.308,
+  "lng": -72.6532,
+  "voitures": 16
+ },
+ {
+  "ville": "Carleton-sur-Mer",
+  "lat": 48.1073,
+  "lng": -66.1196,
+  "voitures": 6
+ },
+ {
+  "ville": "Chambord",
+  "lat": 48.4362,
+  "lng": -72.0707,
+  "voitures": 4
+ },
+ {
+  "ville": "Chelsea",
+  "lat": 45.5283,
+  "lng": -75.8296,
+  "voitures": 81
+ },
+ {
+  "ville": "Cookshire-Eaton",
+  "lat": 45.3744,
+  "lng": -71.6878,
+  "voitures": 42
+ },
+ {
+  "ville": "Drummondville",
+  "lat": 45.8857,
+  "lng": -72.495,
+  "voitures": 8
+ },
+ {
+  "ville": "Gaspé",
+  "lat": 48.9119,
+  "lng": -64.2575,
+  "voitures": 4
+ },
+ {
+  "ville": "Gatineau",
+  "lat": 45.4233,
+  "lng": -75.7108,
+  "voitures": 403
+ },
+ {
+  "ville": "Granby",
+  "lat": 45.403,
+  "lng": -72.7323,
+  "voitures": 10
+ },
+ {
+  "ville": "Grandes-Piles",
+  "lat": 46.6723,
+  "lng": -72.7617,
+  "voitures": 5
+ },
+ {
+  "ville": "Havre-Saint-Pierre",
+  "lat": 50.2534,
+  "lng": -63.635,
+  "voitures": 1
+ },
+ {
+  "ville": "Kamouraska",
+  "lat": 47.5638,
+  "lng": -69.87,
+  "voitures": 12
+ },
+ {
+  "ville": "Lac-Brome",
+  "lat": 45.2371,
+  "lng": -72.5388,
+  "voitures": 16
+ },
+ {
+  "ville": "Lac-Supérieur",
+  "lat": 46.1972,
+  "lng": -74.4673,
+  "voitures": 6
+ },
+ {
+  "ville": "Magog",
+  "lat": 45.2667,
+  "lng": -72.15,
+  "voitures": 4
+ },
+ {
+  "ville": "Malartic",
+  "lat": 48.1366,
+  "lng": -78.1224,
+  "voitures": 15
+ },
+ {
+  "ville": "Mashteuiatsh",
+  "lat": 48.5769,
+  "lng": -72.2465,
+  "voitures": 4
+ },
+ {
+  "ville": "Matane",
+  "lat": 48.85,
+  "lng": -67.5333,
+  "voitures": 6
+ },
+ {
+  "ville": "North Hatley",
+  "lat": 45.2733,
+  "lng": -71.9805,
+  "voitures": 46
+ },
+ {
+  "ville": "Notre-Dame-du-Portage",
+  "lat": 47.7686,
+  "lng": -69.6092,
+  "voitures": 15
+ },
+ {
+  "ville": "Orford",
+  "lat": 45.3187,
+  "lng": -72.1709,
+  "voitures": 27
+ },
+ {
+  "ville": "Percé",
+  "lat": 48.5247,
+  "lng": -64.2128,
+  "voitures": 6
+ },
+ {
+  "ville": "Plaisance",
+  "lat": 45.6081,
+  "lng": -75.0766,
+  "voitures": 16
+ },
+ {
+  "ville": "Plessisville",
+  "lat": 46.2336,
+  "lng": -71.7686,
+  "voitures": 5
+ },
+ {
+  "ville": "Rawdon",
+  "lat": 46.0576,
+  "lng": -73.7517,
+  "voitures": 9
+ },
+ {
+  "ville": "Rimouski",
+  "lat": 48.3492,
+  "lng": -68.8453,
+  "voitures": 23
+ },
+ {
+  "ville": "Rivière-du-Loup",
+  "lat": 47.8395,
+  "lng": -69.5472,
+  "voitures": 15
+ },
+ {
+  "ville": "Rouyn-Noranda",
+  "lat": 48.2389,
+  "lng": -79.0258,
+  "voitures": 9
+ },
+ {
+  "ville": "Roxton Pond",
+  "lat": 45.4258,
+  "lng": -72.6236,
+  "voitures": 10
+ },
+ {
+  "ville": "Saguenay",
+  "lat": 48.4286,
+  "lng": -71.0681,
+  "voitures": 26
+ },
+ {
+  "ville": "Saint-Benoît-du-Lac",
+  "lat": 45.1669,
+  "lng": -72.271,
+  "voitures": 4
+ },
+ {
+  "ville": "Saint-Fulgence",
+  "lat": 48.4631,
+  "lng": -70.8684,
+  "voitures": 26
+ },
+ {
+  "ville": "Saint-Félicien",
+  "lat": 48.6609,
+  "lng": -72.404,
+  "voitures": 5
+ },
+ {
+  "ville": "Saint-Georges",
+  "lat": 46.1167,
+  "lng": -70.6667,
+  "voitures": 11
+ },
+ {
+  "ville": "Saint-Henri-de-Taillon",
+  "lat": 48.6525,
+  "lng": -71.8254,
+  "voitures": 18
+ },
+ {
+  "ville": "Saint-Jean-de-Matha",
+  "lat": 46.2544,
+  "lng": -73.541,
+  "voitures": 9
+ },
+ {
+  "ville": "Saint-Louis-de-Blandford",
+  "lat": 46.2694,
+  "lng": -72.0279,
+  "voitures": 5
+ },
+ {
+  "ville": "Saint-Sauveur",
+  "lat": 45.8869,
+  "lng": -74.1582,
+  "voitures": 18
+ },
+ {
+  "ville": "Sainte-Adèle",
+  "lat": 45.961,
+  "lng": -74.1505,
+  "voitures": 18
+ },
+ {
+  "ville": "Sainte-Agathe-des-Monts",
+  "lat": 46.0395,
+  "lng": -74.2777,
+  "voitures": 6
+ },
+ {
+  "ville": "Sept-Îles",
+  "lat": 50.2287,
+  "lng": -66.3921,
+  "voitures": 47
+ },
+ {
+  "ville": "Shawinigan",
+  "lat": 46.6833,
+  "lng": -72.8333,
+  "voitures": 5
+ },
+ {
+  "ville": "Sherbrooke",
+  "lat": 45.3859,
+  "lng": -71.9287,
+  "voitures": 42
+ },
+ {
+  "ville": "Thetford Mines",
+  "lat": 46.0939,
+  "lng": -71.3058,
+  "voitures": 15
+ },
+ {
+  "ville": "Trois-Rivières",
+  "lat": 46.3897,
+  "lng": -72.6164,
+  "voitures": 21
+ },
+ {
+  "ville": "Val-David",
+  "lat": 46.0304,
+  "lng": -74.2118,
+  "voitures": 6
+ },
+ {
+  "ville": "Val-d'Or",
+  "lat": 48.0767,
+  "lng": -77.7471,
+  "voitures": 15
+ },
+ {
+  "ville": "Victoriaville",
+  "lat": 46.0614,
+  "lng": -71.953,
+  "voitures": 5
+ }
+]

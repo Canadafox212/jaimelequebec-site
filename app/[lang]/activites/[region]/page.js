@@ -9,10 +9,14 @@ import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
 import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
 import { compterHebergementsRegion } from '@/lib/hebergementsRegion'
-import { discovercarsNearestUrl, discovercarsUrl, viatorUrl } from '@/lib/affiliates'
+import { locationAutoLien, viatorUrl } from '@/lib/affiliates'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { readFileSync } from 'fs'
 import { join } from 'path'
+
+// Ville du bouton « Location d'auto » des pages région (sinon : ville vérifiée la plus proche du centre de la région).
+// Charlevoix (DiscoverCars Québec) et Îles-de-la-Madeleine (DiscoverCars Gaspé) : exceptions dans lib/affiliates.js.
+const AUTO_VILLE_REGION = { 3: 'Baie-Saint-Paul', 6: 'Saguenay', 9: 'Gatineau', 10: 'Trois-Rivières', 12: 'Sainte-Adèle', 16: 'Les Îles-de-la-Madeleine' }
 
 const REGION_IMAGES = {
   1:  '/images/REGIONS/montréal_.png',
@@ -112,7 +116,7 @@ export default async function RegionThemes({ params }) {
             hotelHref={affil.booking(lang)}
             hotelPageHref={compterHebergementsRegion(r.num) > 0 ? `/${lang}/activites/${r.num}/hebergements` : undefined}
             viatorTexte={affil.viatorDest}
-            autoHref={r.num === 7 ? discovercarsUrl('chicoutimi', lang) : discovercarsNearestUrl(r.lat, r.lng, lang)}
+            autoHref={locationAutoLien({ ville: AUTO_VILLE_REGION[r.num], lat: r.lat, lng: r.lng, lang, sid: `region-${affil.code}-auto` })}
           />
         )}
 

@@ -1,4 +1,5 @@
-import { bookingSearchUrl, bookingRegionUrl, discovercarsNearestUrl, discovercarsUrl, viatorUrl, withSid } from '@/lib/affiliates'
+import { bookingSearchUrl, bookingRegionUrl, discovercarsUrl, locationAutoLien, viatorUrl, withSid } from '@/lib/affiliates'
+import LienAutoDates from '@/components/LienAutoDates'
 
 // Illustrations SVG (couleurs du site : bleu #003087, marine #001a4d, rouge #D42B2B)
 const SVG_PROPS = { viewBox: '0 0 64 64', width: 56, height: 56, 'aria-hidden': 'true', focusable: 'false', className: 'shrink-0' }
@@ -130,7 +131,9 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
       emplacement: emp('auto'),
       Icon: IllustrationAuto,
       label: isFr ? "Location d'auto" : 'Car rental',
-      href: estRegion ? autoHref : discovercarsNearestUrl(lat, lng, lang, region),
+      // Fiches : DiscoverCars près de Montréal et Québec, Expedia ailleurs (lib/affiliates.js, locationAutoLien).
+      // Pages région : autoHref est un objet { href, expedia } calculé par la page.
+      ...(estRegion ? autoHref : locationAutoLien({ ville, lat, lng, lang, sid: emp('auto') })),
     },
   ]
 
@@ -143,8 +146,8 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
         {sousTitre ?? (toutQuebec ? (isFr ? 'Au Québec' : 'In Québec') : (isFr ? `à ${ville}` : `in ${ville}`))}
       </p>
       <div className={estRegion || toutQuebec ? 'grid grid-cols-2 sm:grid-cols-4 gap-3' : 'grid grid-cols-1 sm:grid-cols-3 gap-3'}>
-        {boutons.map((b) => (
-          <a
+        {boutons.map((b) => { const Lien = b.expedia ? LienAutoDates : 'a'; return (
+          <Lien
             key={b.emplacement}
             href={b.href}
             {...(b.interne
@@ -157,8 +160,8 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
             <b.Icon />
             <span className="flex-1">{b.label}</span>
             <span aria-hidden="true" className="hidden sm:inline pr-1 text-slate-300 transition-colors group-hover:text-quebec-blue">↗</span>
-          </a>
-        ))}
+          </Lien>
+        ) })}
       </div>
     </section>
   )
