@@ -41,7 +41,7 @@ function decoder(str) {
   return pts
 }
 
-// Milieux des tronçons en traversier saisonnier (sur l'eau), pour les éviter au calcul suivant
+// Milieux des tronçons en traversier saisonnier (sur l'eau) ; une liste vide : aucune traverse saisonnière
 function traversesSaisonnieres(route) {
   const geo = typeof route.geometry === 'string' ? decoder(route.geometry) : null
   if (!geo) return []
@@ -63,14 +63,18 @@ function traversesSaisonnieres(route) {
   return milieux
 }
 
-function carre([lat, lng]) {
-  const d = 0.01 // environ 1 km, au milieu du fleuve
-  return [[[lng - d, lat - d], [lng + d, lat - d], [lng + d, lat + d], [lng - d, lat + d], [lng - d, lat - d]]]
-}
+// Les serveurs publics d'OpenRouteService refusent les zones à éviter au-delà de 150 km.
+// On passe donc par des trajets de rechange : un point posé au milieu d'une traverse à l'année
+// oblige le calcul à la prendre. On garde le plus rapide qui n'emprunte aucune traverse saisonnière.
+const RECHANGES = [
+  { nom: 'Matane–Baie-Comeau', via: [[-67.8414, 49.0318]] },
+  { nom: 'Matane–Godbout',     via: [[-67.5640, 49.0835]] },
+  { nom: 'Lévis',              via: [[-71.1800, 46.8000]] },
+]
 
-async function appelerOrs(apiKey, coordinates, aEviter, signal) {
-  const body = { coordinates, extra_info: ['waytype'] }
-  if (aEviter.length) body.options = { avoid_polygons: { type: 'MultiPolygon', coordinates: aEviter.map(carre) } }
+async function appelerOrs(apiKey, coordinates, signal, options) {
+  const body = { coordinates, extra_info: ['waytype'], radiuses: coordinates.map(() => -1) }
+  if (options) body.options = options
   const res = await fetch(ORS_URL, {
     method: 'POST',
     headers: { Authorization: apiKey, 'Content-Type': 'application/json' },
@@ -87,6 +91,17 @@ async function appelerOrs(apiKey, coordinates, aEviter, signal) {
   return data.routes?.[0] ?? null
 }
 
+// Trajet sans traverse saisonnière : rechanges en parallèle, puis, en dernier recours, sans aucun traversier
+async function trajetSansSaisonniere(apiKey, depart, arrivee, signal) {
+  const essais = await Promise.all(
+    RECHANGES.map(r => appelerOrs(apiKey, [depart, ...r.via, arrivee], signal).catch(() => null))
+  )
+  const bons = essais.filter(r => r?.summary && traversesSaisonnieres(r).length === 0)
+  if (bons.length) return bons.sort((a, b) => a.summary.duration - b.summary.duration)[0]
+  console.error('[route-leg] aucune rechange valable, calcul sans traversier')
+  return appelerOrs(apiKey, [depart, arrivee], signal, { avoid_features: ['ferries'] })
+}
+
 export async function POST(request) {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 9000)
@@ -96,17 +111,11 @@ export async function POST(request) {
     if (!apiKey) return Response.json({ error: 'No API key' }, { status: 500 })
     const coordinates = [[fromLng, fromLat], [toLng, toLat]]
 
-    // Jusqu'à 3 essais : si le trajet passe par une traverse saisonnière, on la bloque et on recalcule.
     // Un tronçon qui part d'un port choisi par le visiteur (traversier: true) garde toutes les traverses.
-    const aEviter = []
-    let route = null
-    for (let essai = 0; essai < 3; essai++) {
-      route = await appelerOrs(apiKey, coordinates, aEviter, ctrl.signal)
-      if (!route || traversier) break
-      const saisonnieres = traversesSaisonnieres(route)
-      if (saisonnieres.length === 0) break
-      aEviter.push(...saisonnieres)
-      route = null
+    // Sinon, si le trajet passe par une traverse saisonnière, on prend un trajet de rechange.
+    let route = await appelerOrs(apiKey, coordinates, ctrl.signal)
+    if (route && !traversier && traversesSaisonnieres(route).length > 0) {
+      route = await trajetSansSaisonniere(apiKey, coordinates[0], coordinates[1], ctrl.signal)
     }
     if (!route) return Response.json({ error: 'route_unavailable' }, { status: 502 })
 
