@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { routeCacheGet, routeCacheSet } from '@/lib/routeCache'
-import { bookingSearchUrl } from '@/lib/affiliates'
+import { bookingVilleResultatsUrl, withSid } from '@/lib/affiliates'
 import { CITIES_QC } from '@/lib/citiesQC'
 
 const PlanifierMap = dynamic(() => import('./PlanifierMap'), { ssr: false })
@@ -581,13 +581,13 @@ function LegConnector({ leg, legIndex, legBase, legTotal, cumulKm, stopTypes, op
 
 // ─── OvernightPanel ───────────────────────────────────────────────────────────
 
-function OvernightPanel({ stop, attractions }) {
+function OvernightPanel({ stop, attractions, lang }) {
   const slug = stop.pageSlug || stop.slug
   const attr = attractions.find(a => a.slug === slug)
   const h = attr?.hebergement
   const ville = (attr?.ville || attr?.region || stop.title || '').split(',')[0].trim()
 
-  const bookingUrl = bookingSearchUrl(ville, 'fr')
+  const bookingUrl = withSid(bookingVilleResultatsUrl(ville, lang), 'roadtrip-nuit')
 
   const tiers = [
     { key: 'economique',  label: '$',   color: 'text-green-700',  items: h?.economique  ?? [] },
@@ -1164,7 +1164,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
                       wazeLabel={t.nav_waze_stop}
                     />
                     {(stop.nights ?? (stop.overnight ? 1 : 0)) > 0 && !stop.isCustomDeparture && !stop.isPort && (
-                      <OvernightPanel stop={stop} attractions={attractions} />
+                      <OvernightPanel stop={stop} attractions={attractions} lang={lang} />
                     )}
                     {i < displayStops.length - 1 && (() => {
                       const nextStop = displayStops[i + 1]
