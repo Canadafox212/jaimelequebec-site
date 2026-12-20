@@ -55,6 +55,8 @@ const fr = {
     voiture_title: "Louez une voiture au Québec",
     voiture_desc: "Comparez des centaines d'offres et réservez la meilleure location pour explorer le Québec à votre rythme.",
     voiture_cta: "Comparer les offres →",
+    voiture_btn_dc: "Montréal et Québec",
+    voiture_btn_expedia: "Partout au Québec",
     hebergement_label: "Partenaire hébergement",
     hebergement_title: "Trouvez votre hébergement",
     hebergement_desc: "Comparez et réservez les meilleures options au Québec — des auberges de jeunesse aux hôtels de luxe.",

@@ -1,6 +1,7 @@
 import { getAllAttractions, getAttractionImageSrc } from '@/lib/attractions'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
-import { discovercarsUrl } from '@/lib/affiliates'
+import { discovercarsUrl, expediaAutosUrl } from '@/lib/affiliates'
+import LienAutoDates from '@/components/LienAutoDates'
 import RoadTripBuilder from '@/components/RoadTripBuilder'
 import EncartAssuranceVoyage from '@/components/EncartAssuranceVoyage'
 
@@ -60,14 +61,27 @@ export default async function PlanifierPage({ params }) {
           <p className="text-gray-600 text-base mb-7 max-w-xl mx-auto">
             {th.voiture_desc}
           </p>
-          <a
-            href={discovercarsUrl(null, lang)}
-            target="_blank"
-            rel="noopener sponsored"
-            className="inline-block bg-amber-500 text-white font-bold px-8 py-3.5 rounded-full hover:bg-amber-600 transition-colors shadow-lg text-sm"
-          >
-            {th.voiture_cta}
-          </a>
+          {/* Deux loueurs : DiscoverCars (Montréal et Québec) et Expedia (partout au Québec, dates ajoutées dans le navigateur) */}
+          <div className="flex flex-wrap justify-center gap-3">
+            <a
+              href={discovercarsUrl('yul', lang)}
+              target="_blank"
+              rel="noopener sponsored nofollow"
+              data-emplacement="planifier-auto-discovercars"
+              className="inline-block bg-amber-500 text-white font-bold px-8 py-3.5 rounded-full hover:bg-amber-600 transition-colors shadow-lg text-sm"
+            >
+              {th.voiture_btn_dc ?? dicts.en.home.voiture_btn_dc} ↗
+            </a>
+            <LienAutoDates
+              href={expediaAutosUrl('Montréal', 'planifier-auto-expedia')}
+              target="_blank"
+              rel="noopener sponsored nofollow"
+              data-emplacement="planifier-auto-expedia"
+              className="inline-block bg-amber-500 text-white font-bold px-8 py-3.5 rounded-full hover:bg-amber-600 transition-colors shadow-lg text-sm"
+            >
+              {th.voiture_btn_expedia ?? dicts.en.home.voiture_btn_expedia} ↗
+            </LienAutoDates>
+          </div>
         </div>
       </section>
     </main>

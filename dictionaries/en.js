@@ -55,6 +55,8 @@ const en = {
     voiture_title: "Rent a car in Québec",
     voiture_desc: "Compare hundreds of deals and book the best rental to explore Québec at your own pace.",
     voiture_cta: "Compare deals →",
+    voiture_btn_dc: "Montréal and Québec City",
+    voiture_btn_expedia: "Anywhere in Québec",
     hebergement_label: "Accommodation partner",
     hebergement_title: "Find your accommodation",
     hebergement_desc: "Compare and book the best options in Québec — from hostels to luxury hotels.",
