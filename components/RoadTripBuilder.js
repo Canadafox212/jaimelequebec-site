@@ -24,8 +24,11 @@ function loadTrip() {
 
 // Trajets enregistrés à ne pas conserver : sans distance (échec d'un ancien calcul) ou marqués
 // « indisponible ». Les trajets vers/depuis les Îles-de-la-Madeleine sans distance sont volontaires.
+// LEG_VERSION 2 : les trajets enregistrés avant (qui pouvaient passer par un traversier) sont recalculés.
+const LEG_VERSION = 2
 function purgeLegs(legs) {
   return (legs || []).filter(l => {
+    if (l.v !== LEG_VERSION) return false
     if (l.unavailable) return false
     if (l.distanceKm != null) return true
     return isIlesMadeleine(l.fromLat, l.fromLng) || isIlesMadeleine(l.toLat, l.toLng)
@@ -60,6 +63,7 @@ const FERRIES = [
     south: 'Matane',          southLat: 48.8467, southLng: -67.5322,
     northSide: 'Baie-Comeau', northLat: 49.2169, northLng: -68.1506,
     crossingMin: 140,
+    hiver: true, saison: 'Service à l\'année. Le calcul la prend tout seul quand elle raccourcit le trajet.',
     note: 'Réduit considérablement la distance depuis la Gaspésie. Réservation véhicule conseillée.',
   },
   {
@@ -70,6 +74,7 @@ const FERRIES = [
     south: 'Rivière-du-Loup', southLat: 47.8269, southLng: -69.5345,
     northSide: 'Saint-Siméon', northLat: 47.8385, northLng: -69.8833,
     crossingMin: 65,
+    hiver: false, saison: 'Saisonnier : de Pâques au début janvier.',
     note: 'La traversée la plus rapide du fleuve Saint-Laurent.',
   },
   {
@@ -81,6 +86,7 @@ const FERRIES = [
     northSide: 'Cap-aux-Meules', northLat: 47.3810, northLng: -61.8621,
     crossingMin: 300,
     mandatory: true,
+    hiver: true, saison: 'Service à l\'année.',
     note: 'Seul accès aux Îles-de-la-Madeleine par bateau. Réservation à l\'avance obligatoire — saison d\'été très chargée.',
   },
   {
@@ -91,13 +97,15 @@ const FERRIES = [
     south: 'Trois-Pistoles', southLat: 48.1192, southLng: -69.1788,
     northSide: 'Les Escoumins', northLat: 48.3567, northLng: -69.5186,
     crossingMin: 75,
-    note: 'Liaison saisonnière (mai–octobre). Réseau privé — réservation recommandée. Raccourci BSL ↔ Haute-Côte-Nord sans passer par Matane.',
+    hiver: false, saison: 'Saisonnier : de mai à la mi-octobre.',
+    note: 'Réseau privé, réservation recommandée. Raccourci Bas-Saint-Laurent ↔ Haute-Côte-Nord sans passer par Matane.',
   },
 ]
 
 // ── Shore classification ──────────────────────────────────────────────────────
 // Gaspésie / sud-est : rive sud est de Matane, connectée par route 132 sans traverser
-const isGaspesie = (lat, lng) => lat > 47.5 && lng > -68.5
+// (sans la Côte-Nord : Baie-Comeau et Godbout sont aussi à l'est de -68.5)
+const isGaspesie = (lat, lng) => lat > 47.5 && lng > -68.5 && !isNorthShore(lat, lng)
 // Îles-de-la-Madeleine : archipel isolé dans le golfe, aucun accès routier
 const isIlesMadeleine = (lat, lng) => lat > 47.0 && lat < 48.0 && lng > -62.5 && lng < -61.0
 
@@ -119,7 +127,12 @@ const isNorthShore = (lat, lng) => {
 const isBSL = (lat, lng) =>
   lat > 47 && lat < 49 && lng > -70.5 && lng < -68.5 && !isNorthShore(lat, lng)
 
-function getSuggestedFerries(fromLat, fromLng, toLat, toLng, distanceKm) {
+function getSuggestedFerries(fromLat, fromLng, toLat, toLng, distanceKm, season = 'summer') {
+  return suggestedFerriesBrut(fromLat, fromLng, toLat, toLng, distanceKm)
+    .filter(f => season !== 'winter' || f.hiver)
+}
+
+function suggestedFerriesBrut(fromLat, fromLng, toLat, toLng, distanceKm) {
   const ferries = []
 
   // Îles-de-la-Madeleine : traversier obligatoire (aucun accès routier), avant le garde de distance
@@ -134,22 +147,20 @@ function getSuggestedFerries(fromLat, fromLng, toLat, toLng, distanceKm) {
 
   // Matane ↔ Baie-Comeau : utile uniquement Gaspésie ↔ vraie Côte-Nord (Baie-Comeau 49.22°N, Sept-Îles 50.2°N)
   // NE PAS déclencher pour Québec, Charlevoix, Saguenay — accessibles par route sans traversier
+  // (aussi depuis le Bas-Saint-Laurent : Rimouski ↔ Baie-Comeau passe mieux par Matane)
   const isCoteNord = (la, lo) => la > 49.0 && lo > -72 && lo < -60
-  if ((isGaspesie(fromLat, fromLng) && isCoteNord(toLat, toLng)) ||
-      (isCoteNord(fromLat, fromLng) && isGaspesie(toLat, toLng))) {
+  const sudEst = (la, lo) => isBSL(la, lo) || isGaspesie(la, lo)
+  if ((sudEst(fromLat, fromLng) && isCoteNord(toLat, toLng)) ||
+      (isCoteNord(fromLat, fromLng) && sudEst(toLat, toLng))) {
     ferries.push(FERRIES[0])
   }
 
-  // Rivière-du-Loup ↔ Saint-Siméon : utile quand Bas-Saint-Laurent ↔ rive nord
-  if ((isBSL(fromLat, fromLng) && isNorthShore(toLat, toLng)) ||
-      (isNorthShore(fromLat, fromLng) && isBSL(toLat, toLng))) {
+  // Rivière-du-Loup ↔ Saint-Siméon et Trois-Pistoles ↔ Les Escoumins : utiles quand
+  // Bas-Saint-Laurent ou Gaspésie ↔ Charlevoix, Tadoussac, Haute-Côte-Nord (pas Gaspésie ↔ Côte-Nord : Matane)
+  const versNord = (aLa, aLo, bLa, bLo) =>
+    sudEst(aLa, aLo) && isNorthShore(bLa, bLo) && !(isGaspesie(aLa, aLo) && isCoteNord(bLa, bLo))
+  if (versNord(fromLat, fromLng, toLat, toLng) || versNord(toLat, toLng, fromLat, fromLng)) {
     ferries.push(FERRIES[1])
-  }
-
-  // Trois-Pistoles ↔ Les Escoumins : alternative privée BSL ↔ Haute-Côte-Nord (mai–oct)
-  // Utile sur les mêmes tronçons que RDL-StSimeon — l'utilisateur choisit
-  if ((isBSL(fromLat, fromLng) && isNorthShore(toLat, toLng)) ||
-      (isNorthShore(fromLat, fromLng) && isBSL(toLat, toLng))) {
     ferries.push(FERRIES[3])
   }
 
@@ -472,12 +483,12 @@ function StopCard({ stop, index, lang, onRemove, removeLabel, onMoveUp, onMoveDo
 
 // ─── LegConnector ─────────────────────────────────────────────────────────────
 
-function LegConnector({ leg, legIndex, legBase, legTotal, cumulKm, stopTypes, openExtraMenu, setOpenExtraMenu, onAddExtra, onRemoveExtra, onAddFerryPort, t }) {
+function LegConnector({ leg, legIndex, legBase, legTotal, cumulKm, stopTypes, openExtraMenu, setOpenExtraMenu, onAddExtra, onRemoveExtra, onAddFerryPort, season, t }) {
   const menuRef = useRef(null)
   const [ferryOpen, setFerryOpen] = useState(false)
   const showEVTip = leg.distanceKm && leg.distanceKm > EV_DISTANCE_KM
   const suggestedFerries = (leg.fromLat != null)
-    ? getSuggestedFerries(leg.fromLat, leg.fromLng, leg.toLat, leg.toLng, leg.distanceKm)
+    ? getSuggestedFerries(leg.fromLat, leg.fromLng, leg.toLat, leg.toLng, leg.distanceKm, season)
     : []
 
   useEffect(() => {
@@ -558,6 +569,7 @@ function LegConnector({ leg, legIndex, legBase, legTotal, cumulKm, stopTypes, op
                 <div key={f.id} className="text-xs text-cyan-900 space-y-1">
                   <p className="font-semibold">{f.name}</p>
                   <p>Traversée : <strong>{fmtTime(f.crossingMin)}</strong> · {f.company}</p>
+                  {f.saison && <p className="font-semibold text-cyan-800">{f.saison}</p>}
                   <p className="text-cyan-700 leading-relaxed">{f.note}</p>
                   <div className="flex gap-2 flex-wrap pt-1">
                     <a href={f.url} target="_blank" rel="noopener noreferrer"
@@ -775,6 +787,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
   function mkLeg(from, to, route) {
     return {
       id: `${from.slug}__${to.slug}__${Date.now()}`,
+      v: LEG_VERSION,
       fromSlug: from.slug, toSlug: to.slug,
       fromLat: from.lat, fromLng: from.lng,
       toLat: to.lat, toLng: to.lng,
@@ -808,7 +821,9 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
     if (isIlesMadeleine(fromStop.lat, fromStop.lng) || isIlesMadeleine(toStop.lat, toStop.lng)) {
       return { distanceKm: null, durationMin: null, geometry: null }
     }
-    const cached = routeCacheGet(fromStop.lat, fromStop.lng, toStop.lat, toStop.lng)
+    // Traversier permis seulement quand le tronçon part d'un port ajouté par le visiteur
+    const traversier = !!fromStop.isPort
+    const cached = routeCacheGet(fromStop.lat, fromStop.lng, toStop.lat, toStop.lng, traversier)
     if (cached) return cached
     // Délai maximum de 10 s : au-delà, ou en cas d'erreur, estimation de repli (non mise en cache)
     const ctrl = new AbortController()
@@ -817,13 +832,13 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
       const res = await fetch('/api/route-leg', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fromLat: fromStop.lat, fromLng: fromStop.lng, toLat: toStop.lat, toLng: toStop.lng }),
+        body: JSON.stringify({ fromLat: fromStop.lat, fromLng: fromStop.lng, toLat: toStop.lat, toLng: toStop.lng, traversier }),
         signal: ctrl.signal,
       })
       const data = await res.json()
       if (!res.ok || !data.distanceKm) throw new Error('route_unavailable')
       const route = { distanceKm: data.distanceKm, durationMin: data.durationMin ?? null, geometry: data.geometry ?? null }
-      routeCacheSet(fromStop.lat, fromStop.lng, toStop.lat, toStop.lng, route)
+      routeCacheSet(fromStop.lat, fromStop.lng, toStop.lat, toStop.lng, route, traversier)
       return route
     } catch {
       return { ...quickEstimate(fromStop, toStop), unavailable: true }
@@ -1182,6 +1197,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
                           onAddExtra={addExtraStop}
                           onRemoveExtra={removeExtraStop}
                           onAddFerryPort={addFerryPort}
+                          season={season}
                           t={t}
                         />
                       ) : (
