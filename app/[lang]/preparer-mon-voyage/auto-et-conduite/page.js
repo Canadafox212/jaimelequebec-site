@@ -43,7 +43,7 @@ export default async function AutoEtConduitePage({ params }) {
       return <a key={i} href={m.href} target="_blank" rel="noopener" className={classeLien}>{m.libelle}</a>
     })
 
-  // Deux cartes à deux boutons : DiscoverCars (sans sid) et Expedia (sid CJ, dates ajoutées dans le navigateur)
+  // Deux cartes : DiscoverCars à deux boutons (sans sid) et Expedia à un bouton (sid CJ, dates ajoutées dans le navigateur)
   const cartes = [
     {
       icone: 'auto', titre: t.carte.titre, texte: t.carte.texte,
@@ -55,8 +55,7 @@ export default async function AutoEtConduitePage({ params }) {
     {
       icone: 'auto', titre: t.carteExpedia.titre, texte: t.carteExpedia.texte,
       boutons: [
-        { bouton: t.carteExpedia.boutonMontreal, href: expediaAutosUrl('Montréal', 'voyage-auto-expedia-montreal'), emplacement: 'voyage-auto-expedia-montreal', expedia: true },
-        { bouton: t.carteExpedia.boutonQuebec, href: expediaAutosUrl('Québec', 'voyage-auto-expedia-quebec'), emplacement: 'voyage-auto-expedia-quebec', expedia: true },
+        { bouton: t.carteExpedia.boutonTout, href: expediaAutosUrl('Montréal', 'voyage-auto-expedia'), emplacement: 'voyage-auto-expedia', expedia: true },
       ],
     },
   ]
