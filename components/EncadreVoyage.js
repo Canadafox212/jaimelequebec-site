@@ -1,10 +1,13 @@
 // Encadré affilié de la rubrique « Préparer mon voyage » (style de PreparerVisite).
 // cartes : [{ titre, texte, bouton, href, emplacement, icone }]
 //   icone : 'bouclier' | 'avion' | 'auto' | 'hotel'
-// Une carte peut aussi avoir 2 boutons : boutons: [{ bouton, href, emplacement }] (au lieu de bouton/href/emplacement).
+// Une carte peut aussi avoir 2 boutons : boutons: [{ bouton, href, emplacement, expedia }] (au lieu de bouton/href/emplacement).
+//   expedia: true = recherche d'autos Expedia : les dates sont ajoutées dans le navigateur (LienAutoDates).
 //   Seuls les boutons avec href sont affichés ; sans aucun bouton, la carte est cachée.
 // Une carte sans lien (href vide) n'est pas affichée. Sans aucune carte, rien n'est affiché.
 // Chaque lien porte data-emplacement (lu par AffiliateTracker).
+
+import LienAutoDates from '@/components/LienAutoDates'
 
 // Illustrations SVG (couleurs du site : bleu #003087, marine #001a4d, rouge #D42B2B)
 const SVG_PROPS = { viewBox: '0 0 64 64', width: 56, height: 56, 'aria-hidden': 'true', focusable: 'false', className: 'shrink-0' }
@@ -91,8 +94,8 @@ export default function EncadreVoyage({ titre, cartes = [], lang }) {
                   <span className="block text-base font-semibold text-quebec-navy">{c.titre}</span>
                   <span className="block text-sm text-slate-500">{c.texte}</span>
                   <span className="mt-1.5 flex flex-wrap gap-2">
-                    {c.boutons.map((b) => (
-                      <a
+                    {c.boutons.map((b) => { const Lien = b.expedia ? LienAutoDates : 'a'; return (
+                      <Lien
                         key={b.emplacement}
                         href={b.href}
                         target="_blank"
@@ -101,8 +104,8 @@ export default function EncadreVoyage({ titre, cartes = [], lang }) {
                         className="inline-block rounded-full bg-quebec-blue px-3 py-1 text-xs font-bold text-white transition-opacity hover:opacity-90"
                       >
                         {b.bouton} ↗
-                      </a>
-                    ))}
+                      </Lien>
+                    ) })}
                   </span>
                 </span>
               </div>

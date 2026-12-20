@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import EncadreVoyage from '@/components/EncadreVoyage'
 import { LANGS, getAlternates } from '@/lib/i18n'
-import { bookingSearchUrl, cjExpediaUrl, discovercarsUrl, withSid, sonomadUrl, EXPEDIA_FORFAIT_MONTREAL } from '@/lib/affiliates'
+import { bookingSearchUrl, cjExpediaUrl, discovercarsUrl, expediaAutosUrl, withSid, sonomadUrl, EXPEDIA_FORFAIT_MONTREAL } from '@/lib/affiliates'
 import { getAccueilVoyage, BASE_RUBRIQUE } from '@/lib/preparerVoyage'
 
 // Image des prises (le texte de l'image est en français). Légende sous l'image sur les pages non françaises ;
@@ -63,7 +63,13 @@ export default async function PreparerMonVoyagePage({ params }) {
   const cartes = [
     { icone: 'bouclier', ...t.cartes.sonomad, emplacement: 'voyage-accueil-sonomad', href: sonomadUrl(lang) },
     { icone: 'avion',    ...t.cartes.expedia, emplacement: 'voyage-accueil-expedia', href: withSid(cjExpediaUrl(expediaBase), 'voyage-accueil-expedia') },
-    { icone: 'auto',     ...t.cartes.auto,    emplacement: 'voyage-accueil-auto',    href: discovercarsUrl('yul', lang) },
+    {
+      icone: 'auto', titre: t.cartes.auto.titre, texte: t.cartes.auto.texte,
+      boutons: [
+        { bouton: t.cartes.auto.boutonDc, href: discovercarsUrl('yul', lang), emplacement: 'voyage-accueil-auto' },
+        { bouton: t.cartes.auto.boutonExpedia, href: expediaAutosUrl('Montréal', 'voyage-accueil-auto-expedia'), emplacement: 'voyage-accueil-auto-expedia', expedia: true },
+      ],
+    },
     { icone: 'hotel',    ...t.cartes.hotel,   emplacement: 'voyage-accueil-hotel',   href: withSid(bookingSearchUrl('Montréal', lang), 'voyage-accueil-hotel') },
   ]
 

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import EncadreVoyage from '@/components/EncadreVoyage'
 import { LANGS, getAlternates } from '@/lib/i18n'
-import { discovercarsUrl } from '@/lib/affiliates'
+import { discovercarsUrl, expediaAutosUrl } from '@/lib/affiliates'
 import { getAuto, BASE_RUBRIQUE } from '@/lib/preparerVoyage'
 
 const CHEMIN = `${BASE_RUBRIQUE}/auto-et-conduite`
@@ -43,13 +43,19 @@ export default async function AutoEtConduitePage({ params }) {
       return <a key={i} href={m.href} target="_blank" rel="noopener" className={classeLien}>{m.libelle}</a>
     })
 
-  // Carte à deux boutons : DiscoverCars, sans sid
+  // Deux cartes : DiscoverCars à deux boutons (sans sid) et Expedia à un bouton (sid CJ, dates ajoutées dans le navigateur)
   const cartes = [
     {
       icone: 'auto', titre: t.carte.titre, texte: t.carte.texte,
       boutons: [
         { bouton: t.carte.boutonYul, href: discovercarsUrl('yul', lang), emplacement: 'voyage-auto-discovercars-yul' },
         { bouton: t.carte.boutonYqb, href: discovercarsUrl('yqb', lang), emplacement: 'voyage-auto-discovercars-yqb' },
+      ],
+    },
+    {
+      icone: 'auto', titre: t.carteExpedia.titre, texte: t.carteExpedia.texte,
+      boutons: [
+        { bouton: t.carteExpedia.boutonTout, href: expediaAutosUrl('Montréal', 'voyage-auto-expedia'), emplacement: 'voyage-auto-expedia', expedia: true },
       ],
     },
   ]
