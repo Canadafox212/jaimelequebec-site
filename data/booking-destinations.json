@@ -31,7 +31,7 @@
   "Drummondville": { "id": -574988, "type": "city" },
   "Duhamel-Ouest": { "id": 4776, "type": "region" },
   "Frontenac": { "id": 4782, "type": "region" },
-  "Gaspé": { "id": 3602, "type": "region" },
+  "Gaspé": { "id": -565124, "type": "city" },
   "Gatineau": { "id": -565140, "type": "city" },
   "Godbout": { "id": -560529, "type": "city" },
   "Granby": { "id": 4782, "type": "region" },
