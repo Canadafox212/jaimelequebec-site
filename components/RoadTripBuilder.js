@@ -599,7 +599,7 @@ function OvernightPanel({ stop, attractions, lang }) {
   const h = attr?.hebergement
   const ville = (attr?.ville || attr?.region || stop.title || '').split(',')[0].trim()
 
-  const bookingUrl = withSid(bookingVilleResultatsUrl(ville, lang), 'roadtrip-nuit')
+  const bookingUrl = withSid(bookingVilleResultatsUrl(ville, lang, stop.lat ?? attr?.lat, stop.lng ?? attr?.lng), 'roadtrip-nuit')
 
   const tiers = [
     { key: 'economique',  label: '$',   color: 'text-green-700',  items: h?.economique  ?? [] },
