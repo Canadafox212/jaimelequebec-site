@@ -4,7 +4,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { routeCacheGet, routeCacheSet } from '@/lib/routeCache'
-import { bookingVilleResultatsUrl, withSid } from '@/lib/affiliates'
+import { bookingVilleResultatsUrl, withSid, locationAutoLien, viatorUrl } from '@/lib/affiliates'
+import LienAutoDates from '@/components/LienAutoDates'
 import { CITIES_QC } from '@/lib/citiesQC'
 
 const PlanifierMap = dynamic(() => import('./PlanifierMap'), { ssr: false })
@@ -599,7 +600,16 @@ function OvernightPanel({ stop, attractions, lang }) {
   const h = attr?.hebergement
   const ville = (attr?.ville || attr?.region || stop.title || '').split(',')[0].trim()
 
-  const bookingUrl = withSid(bookingVilleResultatsUrl(ville, lang, stop.lat ?? attr?.lat, stop.lng ?? attr?.lng), 'roadtrip-nuit')
+  const lat = stop.lat ?? attr?.lat
+  const lng = stop.lng ?? attr?.lng
+  const isFr = lang === 'fr'
+  const bookingUrl = withSid(bookingVilleResultatsUrl(ville, lang, lat, lng), 'roadtrip-nuit')
+  // Location d'auto : DiscoverCars près de Montréal et Québec, Expedia ailleurs (même règle que les fiches)
+  const auto = locationAutoLien({ ville, lat, lng, lang, sid: 'roadtrip-nuit-auto' })
+  const LienAuto = auto.expedia ? LienAutoDates : 'a'
+  // Activités : page Viator de la ville si Viator la connaît, sinon tout le Québec
+  const activitesUrl = viatorUrl(lang, 'roadtrip-nuit-activites', ville)
+  const btn = 'text-xs bg-blue-600 text-white px-2.5 py-0.5 rounded-full hover:bg-blue-700 transition-colors shrink-0'
 
   const tiers = [
     { key: 'economique',  label: '$',   color: 'text-green-700',  items: h?.economique  ?? [] },
@@ -609,12 +619,19 @@ function OvernightPanel({ stop, attractions, lang }) {
 
   return (
     <div className="ml-6 -mt-0.5 mb-1 bg-purple-50 border border-purple-200 rounded-xl px-3 py-2.5">
-      <div className="flex items-center justify-between mb-2">
-        <p className="text-xs font-bold text-purple-800">🏨 Hébergements à proximité</p>
-        <a href={bookingUrl} target="_blank" rel="noopener sponsored"
-          className="text-xs bg-blue-600 text-white px-2.5 py-0.5 rounded-full hover:bg-blue-700 transition-colors shrink-0">
-          Voir les disponibilités →
-        </a>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <p className="text-xs font-bold text-purple-800">{isFr ? `🏨 Pour la nuit à ${ville}` : `🏨 For the night in ${ville}`}</p>
+        <div className="flex flex-wrap gap-1.5">
+          <a href={bookingUrl} target="_blank" rel="noopener sponsored nofollow" data-emplacement="roadtrip-nuit-hotel" className={btn}>
+            {isFr ? 'Hôtels ↗' : 'Hotels ↗'}
+          </a>
+          <LienAuto href={auto.href} target="_blank" rel="noopener sponsored nofollow" data-emplacement="roadtrip-nuit-auto" className={btn}>
+            {isFr ? "Location d'auto ↗" : 'Car rental ↗'}
+          </LienAuto>
+          <a href={activitesUrl} target="_blank" rel="noopener sponsored nofollow" data-emplacement="roadtrip-nuit-activites" className={btn}>
+            {isFr ? 'Activités ↗' : 'Activities ↗'}
+          </a>
+        </div>
       </div>
       {tiers.length > 0 ? (
         <div className="space-y-1.5">
@@ -632,9 +649,7 @@ function OvernightPanel({ stop, attractions, lang }) {
             </div>
           )))}
         </div>
-      ) : (
-        <p className="text-xs text-purple-600 italic">Rechercher des hébergements pour cette étape.</p>
-      )}
+      ) : null}
     </div>
   )
 }
@@ -714,10 +729,22 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
         const data = JSON.parse(decodeURIComponent(escape(atob(param))))
         trip = {
           departure: data.d ? { label: data.d.l, lat: data.d.la, lng: data.d.ln } : null,
-          stops: (data.s || []).map(s => ({
-            slug: s.sl, title: s.t, lat: s.la, lng: s.ln,
-            nights: typeof s.on === 'number' ? s.on : (s.on ? 1 : 0), extra: s.ex || [],
-          })),
+          stops: (data.s || []).map(s => {
+            const base = {
+              slug: s.sl, title: s.t, lat: s.la, lng: s.ln,
+              nights: typeof s.on === 'number' ? s.on : (s.on ? 1 : 0), extra: s.ex || [],
+            }
+            const sl = String(s.sl || '')
+            // Le lien partagé ne garde que le slug : on retrouve le type d'étape à partir de lui.
+            if (sl.startsWith('__city__')) return { ...base, isCity: true }
+            if (sl.startsWith('__port__')) {
+              const f = FERRIES.find(x => x.id === sl.slice(8))
+              return f ? { ...base, isPort: true, ferryId: f.id, ferryCrossingMin: f.crossingMin } : { ...base, isPort: true }
+            }
+            const pageSlug = sl.replace(/__\d+$/, '')
+            const attr = attractions.find(a => a.slug === pageSlug)
+            return { ...base, pageSlug, image: attr?.image || null }
+          }),
           legs: [],
           season: data.se || 'summer',
         }
