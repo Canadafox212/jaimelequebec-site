@@ -14,7 +14,10 @@ const QUAIS_SAISONNIERS = [
   { nom: 'Rimouski',         lat: 48.4500, lng: -68.5200, km: 10 },
   { nom: 'Forestville',      lat: 48.7380, lng: -69.0700, km: 10 },
 ]
-const BIT_TRAVERSIER = 4 // extra_info « waycategory » d'OpenRouteService : 4 = traversier
+// extra_info « waytype » d'OpenRouteService : 9 = traversier.
+// En secours, une traversée se voit aussi dans la géométrie : un saut de plus de 5 km entre deux points.
+const WAYTYPE_TRAVERSIER = 9
+const SAUT_KM = 5
 
 function distKm(lat1, lng1, lat2, lng2) {
   const R = 6371, r = (d) => d * Math.PI / 180
@@ -41,15 +44,21 @@ function decoder(str) {
 // Milieux des tronçons en traversier saisonnier (sur l'eau), pour les éviter au calcul suivant
 function traversesSaisonnieres(route) {
   const geo = typeof route.geometry === 'string' ? decoder(route.geometry) : null
-  const valeurs = route.extras?.waycategory?.values ?? []
   if (!geo) return []
+  const ex = route.extras ?? {}
+  const sections = ((ex.waytype ?? ex.waytypes)?.values ?? []).filter(([, , v]) => v === WAYTYPE_TRAVERSIER)
+  for (let i = 0; i < geo.length - 1; i++) {
+    if (distKm(geo[i][0], geo[i][1], geo[i + 1][0], geo[i + 1][1]) > SAUT_KM) sections.push([i, i + 1])
+  }
   const pres = (p) => QUAIS_SAISONNIERS.some(q => distKm(p[0], p[1], q.lat, q.lng) <= q.km)
   const milieux = []
-  for (const [debut, fin, v] of valeurs) {
-    if (!(v & BIT_TRAVERSIER)) continue
+  for (const [debut, fin] of sections) {
     const a = geo[debut], b = geo[fin]
     if (!a || !b) continue
-    if (pres(a) || pres(b)) milieux.push(geo[Math.floor((debut + fin) / 2)])
+    if (!(pres(a) || pres(b))) continue
+    // Milieu de la traversée : moyenne des deux points du milieu (sur l'eau même si le tronçon n'a que 2 points)
+    const m1 = geo[Math.floor((debut + fin) / 2)], m2 = geo[Math.ceil((debut + fin) / 2)]
+    milieux.push([(m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2])
   }
   return milieux
 }
@@ -60,7 +69,7 @@ function carre([lat, lng]) {
 }
 
 async function appelerOrs(apiKey, coordinates, aEviter, signal) {
-  const body = { coordinates, extra_info: ['waycategory'] }
+  const body = { coordinates, extra_info: ['waytype'] }
   if (aEviter.length) body.options = { avoid_polygons: { type: 'MultiPolygon', coordinates: aEviter.map(carre) } }
   const res = await fetch(ORS_URL, {
     method: 'POST',
