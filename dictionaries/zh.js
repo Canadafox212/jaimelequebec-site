@@ -55,6 +55,8 @@ const zh = {
     voiture_title: "在魁北克租车",
     voiture_desc: "比较数百个优惠，预订最佳租车方案，以自己的节奏探索魁北克。",
     voiture_cta: "比较优惠 →",
+    voiture_btn_dc: "蒙特利尔和魁北克市",
+    voiture_btn_expedia: "魁北克全省",
     hebergement_label: "住宿合作伙伴",
     hebergement_title: "查找住宿",
     hebergement_desc: "比较并预订魁北克最优质的住宿选择——从青年旅舍到豪华酒店。",

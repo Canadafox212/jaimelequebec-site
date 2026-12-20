@@ -55,6 +55,8 @@ const pt = {
     voiture_title: "Alugue um carro no Quebeque",
     voiture_desc: "Compare centenas de ofertas e reserve o melhor aluguer para explorar o Quebeque ao seu ritmo.",
     voiture_cta: "Comparar ofertas →",
+    voiture_btn_dc: "Montréal e Québec",
+    voiture_btn_expedia: "Em todo o Québec",
     hebergement_label: "Parceiro de alojamento",
     hebergement_title: "Encontre o seu alojamento",
     hebergement_desc: "Compare e reserve as melhores opções no Quebeque — de albergues a hotéis de luxo.",

@@ -55,6 +55,8 @@ const de = {
     voiture_title: "Mietwagen in Québec",
     voiture_desc: "Vergleichen Sie hunderte Angebote und buchen Sie das beste Mietauto, um Québec in Ihrem eigenen Tempo zu erkunden.",
     voiture_cta: "Angebote vergleichen →",
+    voiture_btn_dc: "Montréal und Québec",
+    voiture_btn_expedia: "Überall in Québec",
     hebergement_label: "Unterkunftspartner",
     hebergement_title: "Unterkunft finden",
     hebergement_desc: "Vergleichen und buchen Sie die besten Unterkünfte in Québec — von Jugendherbergen bis zu Luxushotels.",

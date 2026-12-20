@@ -55,6 +55,8 @@ const it = {
     voiture_title: 'Noleggia un\'auto in Québec',
     voiture_desc: 'Confronta centinaia di offerte e prenota il noleggio migliore per esplorare il Québec al vostro ritmo.',
     voiture_cta: 'Confronta le offerte →',
+    voiture_btn_dc: "Montréal e Québec",
+    voiture_btn_expedia: "In tutto il Québec",
     hebergement_label: 'Partner alloggi',
     hebergement_title: 'Trova il tuo alloggio',
     hebergement_desc: 'Confronta e prenota le migliori opzioni in Québec — dagli ostelli agli hotel di lusso.',
