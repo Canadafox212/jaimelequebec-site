@@ -63,9 +63,43 @@ function traversesSaisonnieres(route) {
   return milieux
 }
 
+// OpenRouteService compte les grandes traversées beaucoup trop lentement (environ 10 km/h :
+// Matane–Godbout ressortait à plus de 5 h). Pour une traversée de plus de 10 km, on remplace
+// son temps par la distance sur l'eau à 25 km/h (Matane–Baie-Comeau : 2 h 20 en vrai).
+const VITESSE_TRAVERSIER_KMH = 25
+const TRAVERSEE_LONGUE_KM = 10
+
+function dureeCorrigee(route) {
+  const base = route?.summary?.duration ?? 0
+  const geo = typeof route?.geometry === 'string' ? decoder(route.geometry) : null
+  if (!geo) return base
+  const ex = route.extras ?? {}
+  const sections = ((ex.waytype ?? ex.waytypes)?.values ?? []).filter(([, , v]) => v === WAYTYPE_TRAVERSIER)
+  const etapes = (route.segments ?? []).flatMap(s => s.steps ?? [])
+  let duree = base
+  for (const [a, b] of sections) {
+    let km = 0
+    for (let i = a; i < b && i + 1 < geo.length; i++) km += distKm(geo[i][0], geo[i][1], geo[i + 1][0], geo[i + 1][1])
+    if (km < TRAVERSEE_LONGUE_KM) continue
+    // Temps qu'ORS donne à la traversée : les étapes (ou la part des étapes) qui tombent dans ce tronçon
+    let tempsOrs = 0
+    for (const e of etapes) {
+      const [d, f] = e.way_points ?? []
+      if (d == null || f == null || f <= d) continue
+      const commun = Math.min(f, b) - Math.max(d, a)
+      if (commun <= 0) continue
+      const part = commun / (f - d)
+      tempsOrs += (e.duration ?? 0) * (part >= 0.5 ? 1 : part)
+    }
+    if (tempsOrs <= 0) continue
+    duree = duree - tempsOrs + (km / VITESSE_TRAVERSIER_KMH) * 3600
+  }
+  return Math.max(duree, 0)
+}
+
 // Les serveurs publics d'OpenRouteService refusent les zones à éviter au-delà de 150 km.
 // On passe donc par des trajets de rechange : un point posé au milieu d'une traverse à l'année
-// oblige le calcul à la prendre. On garde le plus rapide qui n'emprunte aucune traverse saisonnière.
+// oblige le calcul à la prendre. On garde le plus rapide (temps de traversée corrigé) qui n'emprunte aucune traverse saisonnière.
 const RECHANGES = [
   { nom: 'Matane–Baie-Comeau', via: [[-67.8414, 49.0318]] },
   { nom: 'Matane–Godbout',     via: [[-67.5640, 49.0835]] },
@@ -97,7 +131,7 @@ async function trajetSansSaisonniere(apiKey, depart, arrivee, signal) {
     RECHANGES.map(r => appelerOrs(apiKey, [depart, ...r.via, arrivee], signal).catch(() => null))
   )
   const bons = essais.filter(r => r?.summary && traversesSaisonnieres(r).length === 0)
-  if (bons.length) return bons.sort((a, b) => a.summary.duration - b.summary.duration)[0]
+  if (bons.length) return bons.sort((a, b) => dureeCorrigee(a) - dureeCorrigee(b))[0]
   console.error('[route-leg] aucune rechange valable, calcul sans traversier')
   return appelerOrs(apiKey, [depart, arrivee], signal, { avoid_features: ['ferries'] })
 }
@@ -124,7 +158,7 @@ export async function POST(request) {
 
     return Response.json({
       distanceKm: Math.round(summary.distance / 100) / 10,
-      durationMin: Math.round(summary.duration / 60),
+      durationMin: Math.round(dureeCorrigee(route) / 60),
       geometry: route.geometry,
     })
   } catch (err) {
