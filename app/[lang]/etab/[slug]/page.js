@@ -1,8 +1,7 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getDictionary } from '@/lib/i18n'
-import { getActivityPhotoSrc, getAllAttractions } from '@/lib/attractions'
+import { getAllAttractions } from '@/lib/attractions'
 import { bookingVilleResultatsUrl } from '@/lib/affiliates'
 import PreparerVisite from '@/components/PreparerVisite'
 import { findEtablissement } from '@/lib/activites'
@@ -68,15 +67,6 @@ export default async function EtabPage({ params }) {
   const adresse = (vis.adresse !== false && svc?.adresse) ? svc.adresse : null
   const telephone = (vis.telephone !== false && svc?.telephone) ? svc.telephone : null
   const siteWeb = svc?.site_web ?? site ?? null
-
-  // Cherche la photo de chaque label (server-side — existsSync autorisé ici)
-  const withPhoto = []
-  const withoutPhoto = []
-  for (const label of labels) {
-    const src = getActivityPhotoSrc(label)
-    if (src) withPhoto.push({ label, src })
-    else withoutPhoto.push(label)
-  }
 
   const maps = mapsUrl(nom, place)
 
@@ -147,59 +137,24 @@ export default async function EtabPage({ params }) {
           <PreparerVisite lang={lang} toutQuebec />
         )}
 
-        {withPhoto.length > 0 ? (
+        {/* Activités sur place : simple liste (aucun lien par activité), puis le lien vers la page officielle */}
+        {labels.length > 0 && (
           <>
-            <h2 className="font-display text-2xl font-bold text-gray-900 mb-6">
+            <h2 className="font-display text-2xl font-bold text-gray-900 mb-4">
               {t.etab.activities_title}
             </h2>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-              {withPhoto.map(({ label, src }) => (
-                <div
-                  key={label}
-                  className="rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
-                >
-                  <div className="relative h-32">
-                    <Image
-                      src={src}
-                      alt={label}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 25vw"
-                    />
-                  </div>
-                  <p className="text-xs font-semibold text-gray-700 px-2 py-2 text-center leading-snug">
-                    {label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </>
-        ) : (
-          <p className="text-gray-500 text-center py-10">{t.etab.no_photos}</p>
-        )}
-
-        {/* Labels sans photo */}
-        {withoutPhoto.length > 0 && (
-          <div className="mt-8">
-            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">
-              {t.etab.other_activities}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {withoutPhoto.map((l) => (
-                <span
-                  key={l}
-                  className="bg-gray-100 text-gray-600 text-xs font-medium px-3 py-1 rounded-full"
-                >
+            <ul className="flex flex-wrap gap-2">
+              {labels.map((l) => (
+                <li key={l} className="bg-gray-100 text-gray-700 text-sm font-medium px-3 py-1.5 rounded-full">
                   {l}
-                </span>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </>
         )}
 
-        {/* Boutons répétés en bas pour mobile */}
-        <div className="flex flex-wrap gap-3 mt-10 pt-8 border-t border-gray-100">
+        {/* Page officielle et Google Maps, juste sous la liste */}
+        <div className="flex flex-wrap gap-3 mt-6 pt-6 border-t border-gray-100">
           {siteWeb && (
             <a
               href={siteWeb}
