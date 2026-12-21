@@ -77,7 +77,7 @@
   "Martinville": { "id": 4782, "type": "region" },
   "Mascouche": { "id": 4773, "type": "region" },
   "Mashteuiatsh": { "id": 4786, "type": "region" },
-  "Matane": { "id": 3602, "type": "region" },
+  "Matane": { "id": -568834, "type": "city" },
   "Mont-Joli": { "id": 3602, "type": "region" },
   "Mont-Saint-Grégoire": { "id": 4772, "type": "region" },
   "Mont-Saint-Hilaire": { "id": 4772, "type": "region" },

@@ -174,10 +174,10 @@
       "site_web": true,
       "courriel": false
     },
-    "site_web": "https://www.ville.matane.qc.ca/loisirs-culture-et-vie-communautaire/autres-installations-sportives-plein-air/parc-espaces-verts",
-    "adresse": "230, av. St-Jérôme, G4W 3A2 Matane",
-    "telephone": "418 562-2333",
-    "courriel": "loisirs@ville.matane.qc.ca"
+    "site_web": "http://www.marinamatane.com",
+    "adresse": "175, rue du Barachois, G4W 3N1 Matane",
+    "telephone": "418 562-3300",
+    "courriel": "marinamatane@gmail.com"
   },
   "Centre nautique de Grandes-Piles": {
     "site_web": "https://centrenautiquedegrandespiles.com/",
@@ -734,10 +734,10 @@
     "description_hi": "मटान के विंड माउंटेन बाइक क्लब में आपका स्वागत है, माउंटेन बाइकिंग उत्साही लोगों के लिए एक आश्रय। यह गतिशील क्लब पर्यावरण और सुरक्षा का सम्मान करते हुए विभिन्न गतिविधियों का प्रस्ताव देता है, एक सुंदर रखरखाव वाले टिकाऊ ट्रेल नेटवर्क के साथ।"
   },
   "Réserve faunique de Matane": {
-    "site_web": "https://www.ville.matane.qc.ca/loisirs-culture-et-vie-communautaire/autres-installations-sportives-plein-air/parc-espaces-verts",
-    "adresse": "230, av. St-Jérôme, G4W 3A2 Matane",
-    "telephone": "418 562-2333",
-    "courriel": "loisirs@ville.matane.qc.ca"
+    "site_web": "https://www.sepaq.com/fr/destinations/reserves-fauniques/matane",
+    "adresse": "500, chemin de la Réserve-Faunique, G0J 3E0 Saint-René-de-Matane",
+    "telephone": "1 800 665-6527",
+    "ville": "Matane"
   },
   "Le Naufrageur": {
     "site_web": "https://www.lenaufrageur.com",
@@ -858,10 +858,6 @@
     "description_hi": "एड्रेनालिन ऑफ-पिस्ट आपको चिक-चोक्स के राजसी पहाड़ों को खोजने के लिए आमंत्रित करता है, पारंपरिक ट्रेल्स से दूर। 1000 मीटर से अधिक की चोटियां, चक्कर आने वाली ढलानें और लगभग 2500 वर्ग किमी की जंगली क्षेत्र में समुद्र और पहाड़ों के बीच शानदार दृश्य खोजें।"
   },
   "Pavillon d'Éducation Physique et des Sports (PEPS) (Cégep de Rimouski)": {
-    "site_web": "https://rimouski.ca/loisirs-culture/sports-et-plein-air/parcs-et-espaces-verts",
-    "adresse": "400, boul. de la Rivière, G5L5C7 Rimouski",
-    "telephone": "418 724-3167",
-    "courriel": "loisirs@ville.rimouski.qc.ca",
     "description_fr": "Le Pavillon d'Éducation Physique et des Sports du Cégep de Rimouski est un centre dynamique dédié au bien-être et à l'activité physique. Cet établissement moderne propose des installations de qualité pour la pratique du sport et du conditionnement physique, dans une atmosphère accueillante et stimulante. Que vous soyez athlète, étudiant ou amateur de fitness, vous y découvrirez un lieu idéal pour vous entraîner et prendre soin de votre santé.",
     "description_en": "The Physical Education and Sports Pavilion at Cégep de Rimouski is a dynamic wellness hub dedicated to sports and fitness. This modern facility offers quality equipment and amenities for physical training and conditioning, fostering an inclusive and motivating atmosphere. Whether you're an athlete, student, or fitness enthusiast, you'll find this venue perfect for your training goals and maintaining a healthy lifestyle.",
     "description_es": "El Pabellón de Educación Física y Deportes del Cégep de Rimouski es un centro dinámico dedicado al bienestar y la actividad física. Este establecimiento moderno propone instalaciones de calidad para la práctica del deporte y acondicionamiento físico en una atmósfera acogedora y estimulante.",
@@ -872,10 +868,6 @@
     "description_hi": "रिमौस्की कॉलेज की शारीरिक शिक्षा और खेल मंडप कल्याण और शारीरिक गतिविधि के लिए समर्पित एक गतिशील केंद्र है। यह आधुनिक प्रतिष्ठान खेल और फिटनेस प्रशिक्षण के अभ्यास के लिए गुणवत्ता वाली सुविधाएं प्रदान करता है जो एक स्वागत और उत्तेजक वातावरण में हैं।"
   },
   "Noah Spa (Rimouski)": {
-    "site_web": "https://rimouski.ca/loisirs-culture/sports-et-plein-air/parcs-et-espaces-verts",
-    "adresse": "400, boul. de la Rivière, G5L5C7 Rimouski",
-    "telephone": "418 724-3167",
-    "courriel": "loisirs@ville.rimouski.qc.ca",
     "description_fr": "Noah Spa à Rimouski est votre refuge idéal pour une pause bien-être en plein cœur de la région. Cet établissement offre une expérience de détente complète avec des soins et services spa haut de gamme, conçus pour revitaliser votre corps et apaiser votre esprit. Parfait pour s'échapper du quotidien et se ressourcer lors de votre visite rimouskloise.",
     "description_en": "Noah Spa in Rimouski is your ideal sanctuary for a wellness retreat in the heart of the region. This establishment offers a complete relaxation experience with premium spa treatments and services, designed to revitalize your body and soothe your mind. Perfect for escaping the everyday hustle and rejuvenating during your visit to Rimouski.",
     "description_es": "Noah Spa en Rimouski es su refugio ideal para un descanso de bienestar en el corazón de la región. Este establecimiento ofrece una experiencia de relajación completa con cuidados y servicios spa de alta gama, diseñados para revitalizar su cuerpo y calmar su espíritu.",

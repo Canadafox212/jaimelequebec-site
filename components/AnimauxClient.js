@@ -120,11 +120,13 @@ function bookingUrl(site) {
   const q = encodeURIComponent(ville)
   const d = BOOKING_DEST[ville]
   const { id, type = 'city', filtre = true } = typeof d === 'object' ? d : { id: d }
-  const dest = id ? `&dest_id=${id}&dest_type=${type}` : ''
+  // Par le lien CJ, une recherche par nom (ss=) renvoie à l'accueil de Booking :
+  // avec le numéro de destination, on n'envoie pas le nom.
+  const cible = id ? `dest_id=${id}&dest_type=${type}` : `ss=${q}`
   // travelling_with_pets=1 traverse le lien CJ ; nflt=hotelfacility%3D4 y est supprimé
   // ou vide les résultats.
   const nflt = filtre ? '&travelling_with_pets=1' : ''
-  return cjBookingUrl(`https://www.booking.com/searchresults.fr.html?ss=${q}${dest}${nflt}`)
+  return cjBookingUrl(`https://www.booking.com/searchresults.fr.html?${cible}${nflt}`)
 }
 
 const BADGE_COLORS = {
