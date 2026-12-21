@@ -67,7 +67,8 @@ function IllustrationAuto() {
 // Sans elles, rendu et liens des fiches inchangés.
 // Fiches /etab/ : hotelHref remplace aussi le lien Booking par ville (recherche Booking, valable pour toute localité).
 // toutQuebec (page /sites, sans région) : 4 boutons valables pour tout le Québec, emplacements « sites-boutons-… ».
-export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, hotelPageHref, viatorTexte, autoHref, toutQuebec }) {
+// activitesHref (fiches de parcs et réserves Sépaq) : le bouton Activités mène à cette page (non affiliée) au lieu de Viator.
+export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, hotelPageHref, viatorTexte, autoHref, toutQuebec, activitesHref }) {
   const isFr = lang === 'fr'
   const norm = (s) => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
   const estRegion = code != null
@@ -112,7 +113,13 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
       href: '#activites-region',
       interne: true,
     }] : []),
-    {
+    activitesHref && !estRegion ? {
+      emplacement: emp('activites-sepaq'),
+      Icon: IllustrationPaysage,
+      label: isFr ? 'Activités' : 'Activities',
+      href: activitesHref,
+      externeSimple: true,
+    } : {
       emplacement: emp('activites'),
       Icon: IllustrationPaysage,
       label: estRegion ? (isFr ? 'Activités guidées' : 'Guided tours') : (isFr ? 'Activités' : 'Activities'),
@@ -154,6 +161,8 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
               ? { 'data-ancre-interne': b.emplacement }
               : b.interneSimple
               ? { 'data-clic-interne': b.emplacement }
+              : b.externeSimple
+              ? { target: '_blank', rel: 'noopener', 'data-clic-interne': b.emplacement }
               : { target: '_blank', rel: 'noopener sponsored nofollow', 'data-emplacement': b.emplacement })}
             className={`group flex ${estRegion || toutQuebec ? 'flex-col sm:flex-row text-center sm:text-left' : ''} items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 text-base font-semibold text-quebec-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-quebec-blue hover:shadow-md`}
           >

@@ -7,6 +7,7 @@ import { bookingVilleResultatsUrl } from '@/lib/affiliates'
 import PreparerVisite from '@/components/PreparerVisite'
 import { findEtablissement } from '@/lib/activites'
 import { allEtabSlugs, etabNomFromSlug } from '@/lib/etabSlugs'
+import { pageSepaqParcOuReserve } from '@/lib/sepaq'
 import { getAlternates } from '@/lib/i18n'
 import servicesData from '@/data/services.json'
 
@@ -56,12 +57,13 @@ export default async function EtabPage({ params }) {
   const nom = etabNomFromSlug(slug)
   if (!nom) notFound()
   const info = findEtablissement(nom)
-  const place = info?.ville ?? info?.region ?? 'Québec'
-  const labels = [...new Set([info?.type, ...(info?.labels ?? [])].filter(Boolean))]
-  const site = ''
-
   // Infos de contact depuis services.json (lookup par nom exact)
   const svc = servicesData[nom] ?? null
+  // Ville de la fiche : champ « ville » de services.json s'il existe, sinon ville du lieu parent le plus proche
+  const villeFiche = svc?.ville ?? info?.ville ?? null
+  const place = villeFiche ?? info?.region ?? 'Québec'
+  const labels = [...new Set([info?.type, ...(info?.labels ?? [])].filter(Boolean))]
+  const site = ''
   const vis = svc?.visibilite ?? {}
   const adresse = (vis.adresse !== false && svc?.adresse) ? svc.adresse : null
   const telephone = (vis.telephone !== false && svc?.telephone) ? svc.telephone : null
@@ -79,7 +81,7 @@ export default async function EtabPage({ params }) {
   const maps = mapsUrl(nom, place)
 
   // Cadre « Préparer votre visite » (même composant que les pages /sites/)
-  const villeCadre = villeUnique(info?.ville)
+  const villeCadre = villeUnique(villeFiche)
   const { lat, lng } = villeCadre ? coordsVille(villeCadre) : { lat: null, lng: null }
   // Suivi : visite-<type>-etab-<slug>, raccourci pour rester sous 64 caractères (sid CJ)
   const slugSuivi = `etab-${slug}`.slice(0, 50).replace(/-+$/, '')
@@ -139,6 +141,7 @@ export default async function EtabPage({ params }) {
             region={info?.region}
             lang={lang}
             hotelHref={bookingVilleResultatsUrl(villeCadre, lang)}
+            activitesHref={pageSepaqParcOuReserve(siteWeb)}
           />
         ) : (
           <PreparerVisite lang={lang} toutQuebec />

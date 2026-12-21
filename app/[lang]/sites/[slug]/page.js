@@ -9,6 +9,7 @@ import MapModal from '@/components/MapModal'
 import ShareLieuButton from '@/components/ShareLieuButton'
 import AddToRoadTripButton from '@/components/AddToRoadTripButton'
 import PreparerVisite from '@/components/PreparerVisite'
+import { pageSepaqParcOuReserve } from '@/lib/sepaq'
 import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
@@ -248,7 +249,7 @@ export default async function AttractionPage({ params }) {
           {summary}
         </p>
 
-        <PreparerVisite slug={slug} ville={ville} lat={loc.latitude} lng={loc.longitude} region={loc.region_touristique} lang={lang} />
+        <PreparerVisite slug={slug} ville={ville} lat={loc.latitude} lng={loc.longitude} region={loc.region_touristique} lang={lang} activitesHref={pageSepaqParcOuReserve(contact?.site_web)} />
 
         {/* Boutons d'action : partage + road trip */}
         <div className="mb-8 flex flex-wrap gap-3 items-center">

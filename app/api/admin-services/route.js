@@ -9,7 +9,7 @@ const SERVICES_PATH = join(process.cwd(), 'data', 'services.json')
 const CHAMPS = [
   'description_fr', 'description_en', 'featured', 'priorite',
   'page', 'page_contenu_fr', 'page_contenu_en',
-  'url', 'site_web', 'photo', 'adresse', 'telephone', 'courriel',
+  'url', 'site_web', 'photo', 'adresse', 'telephone', 'courriel', 'ville',
 ]
 
 async function lireRegistre() {
