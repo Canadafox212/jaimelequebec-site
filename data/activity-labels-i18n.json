@@ -263,14 +263,6 @@
     "zh": "狩猎",
     "hi": "शिकार"
   },
-  "Concert, specta": {
-    "es": "Concierto, espectáculo",
-    "de": "Konzert, Show",
-    "pt": "Concerto, espetáculo",
-    "ru": "Концерт, шоу",
-    "zh": "音乐会、演出",
-    "hi": "कंसर्ट, शो"
-  },
   "Concert, spectacle": {
     "es": "Concierto, espectáculo",
     "de": "Konzert, Show",
@@ -278,14 +270,6 @@
     "ru": "Концерт, шоу",
     "zh": "音乐会、演出",
     "hi": "कंसर्ट, शो"
-  },
-  "Concou": {
-    "es": "Concurso",
-    "de": "Wettbewerb",
-    "pt": "Concurso",
-    "ru": "Конкурс",
-    "zh": "比赛",
-    "hi": "प्रतियोगिता"
   },
   "Concours / tournoi": {
     "es": "Concurso / torneo",
@@ -334,14 +318,6 @@
     "ru": "Беговые соревнования",
     "zh": "跑步比赛",
     "hi": "दौड़ प्रतियोगिता"
-  },
-  "Croisière / excursion en": {
-    "es": "Crucero / excursión",
-    "de": "Kreuzfahrt / Ausflug",
-    "pt": "Cruzeiro / excursão",
-    "ru": "Круиз / экскурсия",
-    "zh": "巡游 / 短途旅行",
-    "hi": "क्रूज / भ्रमण"
   },
   "Croisière / excursion en bateau": {
     "es": "Crucero / excursión en barco",
@@ -399,14 +375,6 @@
     "zh": "工业企业",
     "hi": "औद्योगिक उद्यम"
   },
-  "Escalade de gla": {
-    "es": "Escalada en hielo",
-    "de": "Eisklettern",
-    "pt": "Escalada em gelo",
-    "ru": "Ледолазание",
-    "zh": "冰攀",
-    "hi": "बर्फ चढ़ाई"
-  },
   "Escalade de glace": {
     "es": "Escalada en hielo",
     "de": "Eisklettern",
@@ -414,14 +382,6 @@
     "ru": "Ледолазание",
     "zh": "冰攀",
     "hi": "बर्फ चढ़ाई"
-  },
-  "Escalade de roch": {
-    "es": "Escalada en roca",
-    "de": "Felsklettern",
-    "pt": "Escalada em rocha",
-    "ru": "Скалолазание",
-    "zh": "岩石攀登",
-    "hi": "चट्टान चढ़ाई"
   },
   "Escalade de rocher": {
     "es": "Escalada en roca",
@@ -438,14 +398,6 @@
     "ru": "Лазание по искусственной стене",
     "zh": "人工墙攀登",
     "hi": "कृत्रिम दीवार पर चढ़ाई"
-  },
-  "Expositi": {
-    "es": "Exposición",
-    "de": "Ausstellung",
-    "pt": "Exposição",
-    "ru": "Выставка",
-    "zh": "展览",
-    "hi": "प्रदर्शनी"
   },
   "Exposition": {
     "es": "Exposición",
@@ -494,14 +446,6 @@
     "ru": "Водная горка",
     "zh": "水滑梯",
     "hi": "पानी की स्लाइड"
-  },
-  "Glissade s": {
-    "es": "Tobogán",
-    "de": "Rutsche",
-    "pt": "Escorregador",
-    "ru": "Горка",
-    "zh": "滑梯",
-    "hi": "स्लाइड"
   },
   "Glissade sur neige": {
     "es": "Deslizamiento en nieve",
@@ -559,102 +503,6 @@
     "zh": "生存训练",
     "hi": "जीवित रहने का प्रशिक्षण"
   },
-  "Inte": {
-    "es": "Inter",
-    "de": "Inter",
-    "pt": "Inter",
-    "ru": "Интер",
-    "zh": "交互",
-    "hi": "अंतर"
-  },
-  "Inter": {
-    "es": "Inter",
-    "de": "Inter",
-    "pt": "Inter",
-    "ru": "Интер",
-    "zh": "交互",
-    "hi": "अंतर"
-  },
-  "Interprétatio": {
-    "es": "Interpretación",
-    "de": "Interpretation",
-    "pt": "Interpretação",
-    "ru": "Интерпретация",
-    "zh": "解释",
-    "hi": "व्याख्या"
-  },
-  "Interprétation / obse": {
-    "es": "Interpretación / observ",
-    "de": "Interpretation / Beob",
-    "pt": "Interpretação / obs",
-    "ru": "Интерпретация / наб",
-    "zh": "解释 / 观察",
-    "hi": "व्याख्या / अवलोकन"
-  },
-  "Interprétation / obser": {
-    "es": "Interpretación / observ",
-    "de": "Interpretation / Beobachtung",
-    "pt": "Interpretação / observação",
-    "ru": "Интерпретация / наблюдение",
-    "zh": "解释 / 观察",
-    "hi": "व्याख्या / अवलोकन"
-  },
-  "Interprétation / observ": {
-    "es": "Interpretación / observación",
-    "de": "Interpretation / Beobachtung",
-    "pt": "Interpretação / observação",
-    "ru": "Интерпретация / наблюдение",
-    "zh": "解释 / 观察",
-    "hi": "व्याख्या / अवलोकन"
-  },
-  "Interprétation / observa": {
-    "es": "Interpretación / observación",
-    "de": "Interpretation / Beobachtung",
-    "pt": "Interpretação / observação",
-    "ru": "Интерпретация / наблюдение",
-    "zh": "解释 / 观察",
-    "hi": "व्याख्या / अवलोकन"
-  },
-  "Interprétation / observati": {
-    "es": "Interpretación / observación",
-    "de": "Interpretation / Beobachtung",
-    "pt": "Interpretação / observação",
-    "ru": "Интерпретация / наблюдение",
-    "zh": "解释 / 观察",
-    "hi": "व्याख्या / अवलोकन"
-  },
-  "Interprétation / observation": {
-    "es": "Interpretación / observación",
-    "de": "Interpretation / Beobachtung",
-    "pt": "Interpretação / observação",
-    "ru": "Интерпретация / наблюдение",
-    "zh": "解释 / 观察",
-    "hi": "व्याख्या / अवलोकन"
-  },
-  "Interprétation / observation de": {
-    "es": "Interpretación / observación de",
-    "de": "Interpretation / Beobachtung von",
-    "pt": "Interpretação / observação de",
-    "ru": "Интерпретация / наблюдение",
-    "zh": "解释 / 观察",
-    "hi": "व्याख्या / अवलोकन"
-  },
-  "Interprétation / observation de la": {
-    "es": "Interpretación / observación de la",
-    "de": "Interpretation / Naturbeobachtung",
-    "pt": "Interpretação / observação de",
-    "ru": "Интерпретация / наблюдение природы",
-    "zh": "解释 / 自然观察",
-    "hi": "व्याख्या / प्रकृति अवलोकन"
-  },
-  "Interprétation / observation de la natur": {
-    "es": "Interpretación / observación natural",
-    "de": "Interpretation / Naturbeobachtung",
-    "pt": "Interpretação / observação natural",
-    "ru": "Интерпретация / наблюдение природы",
-    "zh": "解释 / 自然观察",
-    "hi": "व्याख्या / प्रकृति अवलोकन"
-  },
   "Interprétation / observation de la nature": {
     "es": "Interpretación / observación de la naturaleza",
     "de": "Interpretation / Naturbeobachtung",
@@ -662,14 +510,6 @@
     "ru": "Интерпретация / наблюдение природы",
     "zh": "解释 / 自然观察",
     "hi": "व्याख्या / प्रकृति अवलोकन"
-  },
-  "Interprétation de": {
-    "es": "Interpretación de",
-    "de": "Interpretation von",
-    "pt": "Interpretação de",
-    "ru": "Интерпретация",
-    "zh": "解释",
-    "hi": "व्याख्या"
   },
   "Interprétation de la culture autochtone": {
     "es": "Interpretación de la cultura indígena",
@@ -879,14 +719,6 @@
     "zh": "摩托艇",
     "hi": "जेट स्की"
   },
-  "Motonei": {
-    "es": "Moto de nieve",
-    "de": "Schneemobil",
-    "pt": "Moto de neve",
-    "ru": "Снегоход",
-    "zh": "雪地摩托",
-    "hi": "स्नोमोबाइल"
-  },
   "Motoneige": {
     "es": "Moto de nieve",
     "de": "Schneemobil",
@@ -911,15 +743,7 @@
     "zh": "游泳",
     "hi": "तैराकी"
   },
-  "Observation astr": {
-    "es": "Observación astronómica",
-    "de": "Astronomische Beobachtung",
-    "pt": "Observação astronômica",
-    "ru": "Астрономическое наблюдение",
-    "zh": "天文观测",
-    "hi": "खगोल अवलोकन"
-  },
-  "Observation astronomi": {
+  "Observation astronomique": {
     "es": "Observación astronómica",
     "de": "Astronomische Beobachtung",
     "pt": "Observação astronômica",
@@ -1143,22 +967,6 @@
     "zh": "拉力赛",
     "hi": "रैली"
   },
-  "Randonnée pé": {
-    "es": "Senderismo",
-    "de": "Wanderung",
-    "pt": "Trilha",
-    "ru": "Пешие прогулки",
-    "zh": "登山",
-    "hi": "ट्रेकिंग"
-  },
-  "Randonnée pédestr": {
-    "es": "Senderismo",
-    "de": "Wanderung",
-    "pt": "Caminhada",
-    "ru": "Пешие прогулки",
-    "zh": "徒步旅行",
-    "hi": "पैदल यात्रा"
-  },
   "Randonnée pédestre": {
     "es": "Senderismo",
     "de": "Wanderung",
@@ -1311,14 +1119,6 @@
     "zh": "冲浪",
     "hi": "सर्फिंग"
   },
-  "Ten": {
-    "es": "Tenis",
-    "de": "Tennis",
-    "pt": "Tênis",
-    "ru": "Теннис",
-    "zh": "网球",
-    "hi": "टेनिस"
-  },
   "Tennis": {
     "es": "Tenis",
     "de": "Tennis",
@@ -1335,14 +1135,6 @@
     "zh": "蹦床",
     "hi": "ट्रैम्पोलिन"
   },
-  "Traîneau à ch": {
-    "es": "Trineo con caballos",
-    "de": "Pferdenschlitten",
-    "pt": "Trenó com cavalos",
-    "ru": "Конные сани",
-    "zh": "马拉雪橇",
-    "hi": "घोड़े की बगड़ी"
-  },
   "Traîneau à chiens": {
     "es": "Trineo con perros",
     "de": "Hundeschlitten",
@@ -1350,14 +1142,6 @@
     "ru": "Собачьи упряжки",
     "zh": "狗拉雪橇",
     "hi": "डॉग स्लेजिंग"
-  },
-  "Trottinette des": {
-    "es": "Patinete",
-    "de": "Roller",
-    "pt": "Patinete",
-    "ru": "Самокат",
-    "zh": "滑板车",
-    "hi": "स्कूटर"
   },
   "Trottinette des neiges": {
     "es": "Patinete de nieve",
@@ -1383,14 +1167,6 @@
     "zh": "铁索攀岩",
     "hi": "विया फेराटा"
   },
-  "Visite auton": {
-    "es": "Visita autónoma",
-    "de": "Selbstgeführte Tour",
-    "pt": "Visita autônoma",
-    "ru": "Самостоятельный тур",
-    "zh": "自助导览",
-    "hi": "स्व-निर्देशित भ्रमण"
-  },
   "Visite autonome": {
     "es": "Visita autónoma",
     "de": "Selbstgeführte Tour",
@@ -1398,14 +1174,6 @@
     "ru": "Самостоятельный тур",
     "zh": "自助导览",
     "hi": "स्व-निर्देशित भ्रमण"
-  },
-  "Visite gu": {
-    "es": "Visita guiada",
-    "de": "Geführte Tour",
-    "pt": "Visita guiada",
-    "ru": "Экскурсия",
-    "zh": "导游之旅",
-    "hi": "गाइडेड टूर"
   },
   "Visite guidée": {
     "es": "Visita guiada",
@@ -1431,14 +1199,6 @@
     "zh": "沙滩排球",
     "hi": "बीच वॉलीबॉल"
   },
-  "Vél": {
-    "es": "Bicicleta",
-    "de": "Fahrrad",
-    "pt": "Bicicleta",
-    "ru": "Велосипед",
-    "zh": "自行车",
-    "hi": "साइकिल"
-  },
   "Vélo": {
     "es": "Ciclismo",
     "de": "Radfahren",
@@ -1446,22 +1206,6 @@
     "ru": "Велоспорт",
     "zh": "骑行",
     "hi": "साइकिल चलाना"
-  },
-  "Vélo de": {
-    "es": "Ciclismo de",
-    "de": "Radfahren",
-    "pt": "Ciclismo de",
-    "ru": "Велоспорт",
-    "zh": "骑行",
-    "hi": "साइकिल चलाना"
-  },
-  "Vélo de montagn": {
-    "es": "Mountain bike",
-    "de": "Mountainbiken",
-    "pt": "Mountain bike",
-    "ru": "Маунтинбайк",
-    "zh": "山地自行车",
-    "hi": "माउंटेन बाइकिंग"
   },
   "Vélo de montagne": {
     "es": "Mountain bike",

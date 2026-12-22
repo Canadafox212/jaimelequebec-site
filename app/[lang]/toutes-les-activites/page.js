@@ -102,7 +102,7 @@ const LABEL_MAP = {
   'motoneige': 'Motoneige',
   'mycologie': 'Mycologie',
   'natation': 'Natation',
-  'observation-astronomi': 'Observation astronomique',
+  'observation-astronomique': 'Observation astronomique',
   'parachutisme': 'Parachutisme',
   'parcours-aerien': 'Parcours aérien',
   'patinage-a-roues-alignees': 'Patinage à roues alignées',
@@ -154,7 +154,7 @@ const LABEL_MAP = {
 }
 
 // Valeur exacte de la sous-catégorie (filtre ?sous= de /activites/tout), telle qu'elle est dans l'index.
-// Certaines valeurs sont tronquées dans attractions.json : elles sont reprises telles quelles.
+// Les anciennes vignettes à nom coupé pointent vers le nom complet.
 const SOUS_MAP = {
   "4x4": "4x4",
   "animation-pour-enfants": "Animation pour enfants",
@@ -186,7 +186,7 @@ const SOUS_MAP = {
   "course-de-vehicules-motorises": "Course de véhicules motorisés",
   "course-demonstration-hippique": "Course / démonstration hippique",
   "croisiere-excursion-en-bateau": "Croisière / excursion en bateau",
-  "croisiere-excursion-en": "Croisière / excursion en",
+  "croisiere-excursion-en": "Croisière / excursion en bateau",
   "danse": "Danse",
   "degustation": "Dégustation",
   "descente-en-rappel": "Descente en rappel",
@@ -209,11 +209,11 @@ const SOUS_MAP = {
   "illumination": "Illumination",
   "initiation-a-la-survie-en-foret": "Initiation à la survie en forêt",
   "interpretation-de-la-culture-autochtone": "Interprétation de la culture autochtone",
-  "interpretation-de": "Interprétation de",
+  "interpretation-de": "Interprétation de la culture autochtone",
   "interpretation-observation-de-la-nature": "Interprétation / observation de la nature",
   "interpretation-observation-de-la": "Interprétation / observation de la nature",
   "interpretation-observation-de": "Interprétation / observation de la nature",
-  "interpretation-observation": "Interprétation / observation",
+  "interpretation-observation": "Interprétation / observation de la nature",
   "jeu-d-evasion": "Jeu d'évasion",
   "jeu-de-laser": "Jeu de laser",
   "jeu-de-role": "Jeu de rôle",
@@ -239,7 +239,7 @@ const SOUS_MAP = {
   "motoneige": "Motoneige",
   "mycologie": "Mycologie",
   "natation": "Natation",
-  "observation-astronomi": "Observation astronomi",
+  "observation-astronomique": "Observation astronomique",
   "parachutisme": "Parachutisme",
   "parcours-aerien": "Parcours aérien",
   "patinage-a-roues-alignees": "Patinage à roues alignées",
@@ -290,6 +290,17 @@ const SOUS_MAP = {
   "yoga": "Yoga",
 }
 
+// Vignettes en double (ancien nom coupé) : masquées, leur jumelle mène à la même liste.
+const MASQUER = new Set([
+  'croisiere-excursion-en',
+  'interpretation-de',
+  'interpretation-observation',
+  'interpretation-observation-de',
+  'interpretation-observation-de-la',
+  'trottinette-des',
+  'velo-de',
+])
+
 function getBase(filename) {
   return filename.replace(/\.(png|jpg|webp|jpeg)$/, '')
 }
@@ -305,7 +316,7 @@ export default async function ToutesActivitesPage({ params }) {
 
   const dir = join(process.cwd(), 'public', 'images', 'activites')
   const files = readdirSync(dir)
-    .filter(f => /\.(png|jpg|webp|jpeg)$/.test(f))
+    .filter(f => /\.(png|jpg|webp|jpeg)$/.test(f) && !MASQUER.has(getBase(f)))
     .sort((a, b) => {
       const la = getLabel(a)
       const lb = getLabel(b)
