@@ -266,18 +266,12 @@
     "description_hi": "कनाडा के इतिहास में डूब जाएं अब्राहम प्लेन्स में, जो क्यूबेक के दिल में 98 हेक्टेयर की एक विशाल शहरी पार्क है। यह प्रतीकात्मक स्थान 1759-1760 के महान युद्धों का दृश्य था जो हमारे राष्ट्र को आकार देते हैं।"
   },
   "La Seigneurie de l'Île d'Orléans": {
-    "site_web": "https://www.laseigneurie.com",
-    "adresse": "1123 5e Avenue, G0A4S0 Saint-Gabriel-de-Valcartier",
-    "telephone": "418 844-3166",
-    "courriel": "laseigneurie@gmx.com",
-    "description_fr": "La Seigneurie de l'Île d'Orléans est une auberge de charme qui vous accueille dans un cadre pittoresque où tradition et confort se rencontrent. Cet établissement offre une expérience authentique au cœur de la belle région de Charlevoix, idéal pour découvrir la richesse culturelle et gastronomique québécoise. Venez vous détendre dans une atmosphère accueillante et profiter de la magie insulaire.",
-    "description_en": "La Seigneurie de l'Île d'Orléans is a charming inn that welcomes you in a picturesque setting where tradition and comfort meet. This establishment offers an authentic experience in the heart of the beautiful Charlevoix region, ideal for discovering Quebec's rich cultural and gastronomic heritage. Come and relax in a warm atmosphere while experiencing the magic of island living.",
-    "description_es": "La Seigneurie de l'Île d'Orléans es una posada encantadora que te acoge en un entorno pintoresco donde la tradición y el confort se encuentran. Este establecimiento ofrece una experiencia auténtica en el corazón de la hermosa región de Charlevoix.",
-    "description_de": "La Seigneurie de l'Île d'Orléans ist ein charmantes Gasthaus, das dich in einem malerischen Umfeld empfängt, wo Tradition und Komfort aufeinandertreffen. Diese Unterkunft bietet ein authentisches Erlebnis im Herzen der wunderschönen Region Charlevoix.",
-    "description_pt": "La Seigneurie de l'Île d'Orléans é uma pousada encantadora que o acolhe em um cenário pitoresco onde a tradição e o conforto se encontram. Este estabelecimento oferece uma experiência autêntica no coração da bela região de Charlevoix.",
-    "description_ru": "La Seigneurie de l'Île d'Orléans - очаровательная гостиница, которая приветствует вас в живописной обстановке, где традиция встречается с комфортом. Это учреждение предлагает подлинный опыт в сердце прекрасного региона Шарлевуа.",
-    "description_zh": "莱尼翁岛领地是一家迷人的客栈，在风景如画的环境中欢迎您，传统与舒适在这里相遇。该酒店在美丽的夏洛瓦地区中心提供真实的体验。",
-    "description_hi": "ला सेनियुरी डे लाईल डी ऑर्लियंस एक आकर्षक सराय है जो एक सुरम्य परिवेश में आपका स्वागत करता है जहां परंपरा और आराम मिलते हैं। यह प्रतिष्ठान सुंदर चार्लेवुक्स क्षेत्र के दिल में एक प्रामाणिक अनुभव प्रदान करता है।"
+    "site_web": "https://siolavande.com",
+    "adresse": "3658, chemin Royal, G0A 3S0 Saint-François-de-l'Île-d'Orléans",
+    "telephone": "418 829-0476",
+    "description_fr": "La Seigneurie de l'Île d'Orléans, à Saint-François-de-l'Île-d'Orléans, est un domaine historique avec un vignoble et des champs de lavande. On y visite plusieurs jardins thématiques (des cinq sens, des ombres, zen, japonais et amérindien) et des sentiers en forêt avec vue sur le fleuve.",
+    "description_en": "La Seigneurie de l'Île d'Orléans, in Saint-François-de-l'Île-d'Orléans, is a historic estate with a vineyard and lavender fields. Visitors can explore several themed gardens (five senses, shadows, Zen, Japanese and Indigenous) and forest trails overlooking the St. Lawrence River.",
+    "ville": "Saint-François-de-l'Île-d'Orléans"
   },
   "Golf Le Grand Vallon": {
     "site_web": "http://legrandvallon.com",
@@ -294,18 +288,12 @@
     "description_hi": "गोल्फ ले ग्रैंड वैलन में आपका स्वागत है, एक विश्राम स्थल जहां गोल्फ प्रेमी क्यूबेक के दिल में अपना स्वर्ग पाते हैं। यह प्रतिष्ठित संस्था सुंदर रखे गए मैदानों पर असाधारण खेल अनुभव प्रदान करता है।"
   },
   "Village Vacances Valcartier / Parc aquatique extérieur": {
-    "site_web": "https://villagevacances.ca/restauration",
-    "adresse": "99, ch. St-Étienne, G0V 1N0 Petit-Saguenay",
-    "telephone": "418 272-3193",
-    "courriel": "vvps@vacancesviva.com",
-    "description_fr": "Village Vacances Valcartier est une destination famille idéale où détente et gastronomie se rencontrent. Le restaurant Le Vacancier propose une cuisine régionale généreuse en buffet, complétée par La Shop café au cœur du village, parfait pour un café ou des souvenirs. Entre repas savoureux et ambiance chaleureuse, c'est l'endroit rêvé pour créer des souvenirs en famille au Québec.",
-    "description_en": "Village Vacances Valcartier is an ideal family destination where relaxation and gastronomy meet. Restaurant Le Vacancier offers generous regional cuisine with buffet service, complemented by La Shop café in the heart of the village, perfect for a quick bite or souvenirs. With delicious meals and warm atmosphere, it's the perfect spot to create lasting family memories in Quebec.",
-    "description_es": "Village Vacances Valcartier es un destino familiar ideal donde la relajación y la gastronomía se encuentran. El restaurante Le Vacancier ofrece cocina regional generosa en forma de buffet, complementada por La Shop café en el corazón del pueblo.",
-    "description_de": "Village Vacances Valcartier ist ein ideales Familienziel, wo Entspannung und Gastronomie aufeinandertreffen. Das Restaurant Le Vacancier bietet großzügige regionale Küche im Buffet-Stil, ergänzt durch das La Shop Café im Herzen des Dorfes.",
-    "description_pt": "Village Vacances Valcartier é um destino familiar ideal onde relaxamento e gastronomia se encontram. O restaurante Le Vacancier oferece cozinha regional generosa em forma de buffet, complementado pelo La Shop café no coração da aldeia.",
-    "description_ru": "Village Vacances Valcartier - идеальное семейное направление, где отдых встречается с гастрономией. Ресторан Le Vacancier предлагает щедрую региональную кухню в виде буфета, дополненного кафе La Shop в центре деревни.",
-    "description_zh": "村庄假期瓦尔卡蒂埃是一个理想的家庭目的地，休闲和美食在这里相遇。勒瓦坎西埃餐厅提供丰盛的区域美食自助餐，由村中心的拉店咖啡馆补充。",
-    "description_hi": "विलेज वेकेशन्स वैलकार्टियर एक आदर्श पारिवारिक गंतव्य है जहां विश्राम और गैस्ट्रोनॉमी मिलते हैं। ले वेकेंसियर रेस्तरां बुफे के रूप में उदार क्षेत्रीय खाना प्रदान करता है, जो गांव के दिल में ला शॉप कैफे से पूरक है।"
+    "site_web": "https://www.valcartier.com/fr/activites/parc-aquatique-exterieur/",
+    "adresse": "2280, boulevard Valcartier, G0A 4S0 Saint-Gabriel-de-Valcartier",
+    "telephone": "418 844-2200",
+    "courriel": "info@valcartier.com",
+    "description_fr": "Le parc aquatique extérieur de Village Vacances Valcartier, à Saint-Gabriel-de-Valcartier près de Québec, compte plus de 35 glissades chauffées, plus de 100 jeux d'eau, deux rivières thématiques et une piscine à vagues.",
+    "description_en": "The outdoor water park at Village Vacances Valcartier, in Saint-Gabriel-de-Valcartier near Québec City, has more than 35 heated slides, over 100 water games, two themed rivers and a wave pool."
   },
   "Centre Castor - Base militaire de Valcartier": {
     "site_web": "http://www.centrecastor.com",
@@ -335,18 +323,12 @@
     "description_hi": "एम्पायर 47 एक जीवंत आउटडोर केंद्र है जहां परिवार और एथलीट असाधारण ट्रेल्स की खोज के लिए इकट्ठा होते हैं। गर्मियों में माउंटेन बाइकिंग और हाइकिंग प्रभावशाली है, जबकि सर्दियों में ढलानें फैटबाइक स्वर्ग में बदल जाती हैं।"
   },
   " Village Vacances Valcartier / Glissade sur neige": {
-    "site_web": "https://villagevacances.ca/restauration",
-    "adresse": "99, ch. St-Étienne, G0V 1N0 Petit-Saguenay",
-    "telephone": "418 272-3193",
-    "courriel": "vvps@vacancesviva.com",
-    "description_fr": "Au cœur du Village Vacances Valcartier, découvrez une expérience culinaire conviviale où la gastronomie régionale se conjugue au plaisir en famille. Du copieux petit-déjeuner buffet aux repas du soir élaborés par nos chefs, en passant par La Shop Café pour vos petits creux, chaque moment devient une pause savoureuse. Un lieu où tradition culinaire et détente se rencontrent pour enrichir vos vacances.",
-    "description_en": "At the heart of Village Vacances Valcartier, experience warm and welcoming dining where regional flavors meet family joy. From hearty buffet breakfasts to carefully crafted dinners prepared by our chefs, plus La Shop Café for casual bites, every meal becomes a delicious pause. A place where culinary tradition and relaxation come together to enhance your vacation.",
-    "description_es": "En el corazón de Village Vacances Valcartier, descubre una experiencia culinaria acogedora donde la gastronomía regional se combina con el placer en familia. Desde el abundante desayuno buffet hasta las cenas elaboradas por nuestros chefs, pasando por La Shop Café, cada momento es una pausa sabrosa donde la tradición culinaria y la relajación enriquecen tus vacaciones.",
-    "description_de": "Im Herzen des Village Vacances Valcartier erwartet Sie ein gemütliches kulinarisches Erlebnis, wo regionale Gastronomie auf Familienvergnügen trifft. Vom reichhaltigen Frühstücksbuffet bis zu aufwendigen Abendessen unserer Köche und La Shop Café werden jeden Moment zu einer köstlichen Pause, wo kulinarische Tradition und Entspannung Ihren Urlaub bereichern.",
-    "description_pt": "No coração de Village Vacances Valcartier, descubra uma experiência culinária acolhedora onde a gastronomia regional se une ao prazer em família. Do copioso café da manhã buffet às refeições noturnas elaboradas por nossos chefs, passando pela La Shop Café, cada momento é uma pausa saborosa onde tradição e relaxamento enriquecem suas férias.",
-    "description_ru": "В сердце деревни отдыха Valcartier откройте для себя гостеприимный кулинарный опыт, где региональная гастрономия сочетается с семейным удовольствием. От обильного завтрака-буфета до ужинов, приготовленных нашими шефами, и кафе La Shop, каждый момент становится вкусной паузой, где кулинарная традиция и отдых обогащают ваш отпуск.",
-    "description_zh": "在Valcartier度假村中心，发现一个温馨的烹饪体验，地区美食与家庭乐趣相结合。从丰盛的自助早餐到我们厨师精心准备的晚餐，再到La Shop咖啡厅，每一刻都是美味的休息，烹饪传统与放松相遇，丰富您的假期。",
-    "description_hi": "Village Vacances Valcartier के केंद्र में, एक आरामदायक पाककला अनुभव की खोज करें जहां क्षेत्रीय व्यंजन पारिवारिक आनंद के साथ मिलते हैं। प्रचुर बुफे नाश्ते से लेकर हमारे शेफ द्वारा तैयार किए गए रात के खाने और ला शॉप कैफे तक, प्रत्येक पल एक स्वादिष्ट ठहराव है जहां पाककला परंपरा और विश्राम आपकी छुट्टी को समृद्ध करते हैं।"
+    "site_web": "https://www.valcartier.com",
+    "adresse": "2280, boulevard Valcartier, G0A 4S0 Saint-Gabriel-de-Valcartier",
+    "telephone": "418 844-2200",
+    "courriel": "info@valcartier.com",
+    "description_fr": "En hiver, Village Vacances Valcartier, à Saint-Gabriel-de-Valcartier près de Québec, propose des glissades sur neige.",
+    "description_en": "In winter, Village Vacances Valcartier, in Saint-Gabriel-de-Valcartier near Québec City, offers snow slides."
   },
   "Plage du camping Le Genévrier": {
     "site_web": "http://www.genevrier.com",
@@ -375,10 +357,10 @@
     "description_hi": "कटाबतिक आपको कयाकिंग में चार्लेवुक्स के शानदार परिदृश्यों की खोज करने के लिए आमंत्रित करता है! गोउफ्रे नदी को अपनी गति से नीचे जाएं, चाहे परिवार के साथ हो या रोमांच की तलाश में। तीन विविध पाठ्यक्रम और शामिल शटल सेवा के साथ, यह अद्वितीय अनुभव जंगली प्रकृति और बाहरी विश्राम को जोड़ता है।"
   },
   "Le Massif de Charlevoix / Ski alpin et planche à neige": {
-    "site_web": "https://www.lemassif.com/fr/restos/camp-boule-buvette-de-montagne",
-    "adresse": "76 chemin du Camp Boule, G0A 2L0 Petite-Rivière-Saint-François",
-    "telephone": "418 632-4801",
-    "courriel": "info@campboule.ca",
+    "site_web": "https://www.lemassif.com/fr",
+    "adresse": "185, chemin du Massif, G0A 2L0 Petite-Rivière-Saint-François",
+    "telephone": "418 632-5876",
+    "courriel": "info@lemassif.com",
     "description_fr": "Niché entre fleuve et montagne dans une réserve de biosphère UNESCO, Le Massif de Charlevoix est une destination quatre saisons où l'aventure rencontre la détente. Ce projet visionnaire offre des expériences authentiques alliant ski alpin, planche à neige, gastronomie locale raffinée et hébergement de montagne. Un véritable havre de ressourcement où la nature, la créativité et le développement durable façonnent chaque moment inoubliable.",
     "description_en": "Nestled between river and mountain in a UNESCO Biosphere Reserve, Le Massif de Charlevoix is a year-round destination where adventure meets relaxation. This visionary project delivers authentic experiences blending alpine skiing, snowboarding, fine local cuisine, and mountain accommodations. A true haven for rejuvenation where nature, creativity, and sustainable development shape every unforgettable moment.",
     "description_es": "Ubicado entre río y montaña en una reserva de la biosfera UNESCO, Le Massif de Charlevoix es un destino de cuatro estaciones donde la aventura se encuentra con la relajación. Este proyecto visionario ofrece esquí alpino, snowboard, gastronomía local refinada y alojamiento de montaña en un verdadero paraíso de renovación.",
@@ -389,10 +371,10 @@
     "description_hi": "यूनेस्को बायोस्फीयर रिजर्व में नदी और पहाड़ के बीच स्थित, ले मासिफ डी चार्लेवुक्स एक चार ऋतु की गंतव्य है जहां रोमांच विश्राम से मिलते हैं। यह दूरदर्शी परियोजना अल्पाइन स्कीइंग, स्नोबोर्डिंग, परिष्कृत स्थानीय गैस्ट्रोनॉमी और पर्वत आवास को एक सच्ची नवीनीकरण स्वर्ग में प्रदान करता है।"
   },
   "Le Massif de Charlevoix": {
-    "site_web": "https://www.lemassif.com/fr/restos/camp-boule-buvette-de-montagne",
-    "adresse": "76 chemin du Camp Boule, G0A 2L0 Petite-Rivière-Saint-François",
-    "telephone": "418 632-4801",
-    "courriel": "info@campboule.ca",
+    "site_web": "https://www.lemassif.com/fr",
+    "adresse": "185, chemin du Massif, G0A 2L0 Petite-Rivière-Saint-François",
+    "telephone": "418 632-5876",
+    "courriel": "info@lemassif.com",
     "description_fr": "Niché entre le fleuve Saint-Laurent et les montagnes de Charlevoix, le Massif est une destination quatre saisons où l'aventure et la détente se conjuguent harmonieusement. Cet établissement d'exception offre des activités variées, une gastronomie locale savoureuse et un hébergement de prestige, tout en respectant l'environnement. Venez vivre une expérience authentique et mémorable dans l'une des plus belles régions du Québec.",
     "description_en": "Nestled between the Saint Lawrence River and the Charlevoix mountains, Massif is a year-round destination where adventure and relaxation blend seamlessly. This exceptional property offers diverse activities, delicious local cuisine, and upscale accommodations, all while respecting the environment. Come experience an authentic and unforgettable getaway in one of Quebec's most stunning regions.",
     "description_es": "Ubicado entre el río San Lorenzo y las montañas de Charlevoix, el Massif es un destino de cuatro estaciones donde la aventura y la relajación se combinan armoniosamente. Este establecimiento excepcional ofrece actividades variadas, gastronomía local sabrosa y alojamiento de prestigio, respetando el medio ambiente.",
@@ -561,10 +543,9 @@
     "description_hi": "चार्लेवॉइक्स के बर्फीले परिदृश्य में कुत्तों की स्लेज का प्रामाणिक अनुभव लें। Chenil du Sportif आपको उत्साही कुत्तों के साथ क्यूबेक की जंगली प्रकृति का पता लगाने के लिए आमंत्रित करता है।"
   },
   "Les sentiers pédestres de Percé": {
-    "site_web": "https://lessentiers.net",
-    "adresse": "2001, rue Jean-Pierre, J5Z 0C3 Repentigny",
-    "telephone": "450 841-3264",
-    "courriel": "info@recreonaturerepentigny.com",
+    "site_web": "https://perce.info/repertoire/geoparc-mondial-unesco-de-perce/",
+    "adresse": "142, route 132 Ouest, G0C 2L0 Percé",
+    "telephone": "418 782-5448",
     "description_fr": "Explorez les magnifiques sentiers pédestres de Percé, une destination incontournable pour les amateurs de nature et de randonnée. Immergez-vous dans des paysages spectaculaires où falaises majestueuses et vues côtières à couper le souffle vous attendent à chaque pas. Parfait pour une escapade en famille ou entre amis, ces sentiers offrent une expérience authentique de la Gaspésie.",
     "description_en": "Discover the stunning hiking trails of Percé, a must-visit destination for nature lovers and outdoor enthusiasts. Immerse yourself in spectacular landscapes where majestic cliffs and breathtaking coastal views await you at every turn. Perfect for a family getaway or time with friends, these trails offer an authentic Gaspésian experience.",
     "description_es": "Explora los magníficos senderos de Percé, un destino imprescindible para amantes de la naturaleza y el senderismo. Sumérgete en paisajes espectaculares con acantilados majestuosos y vistas costeras que quitan el aliento.",
@@ -575,10 +556,10 @@
     "description_hi": "पर्से के भव्य पैदल रास्तों की खोज करें, जो प्रकृति और ट्रेकिंग प्रेमियों के लिए अवश्य जाने योग्य गंतव्य है। भव्य चट्टानों और आश्चर्यजनक तटीय दृश्यों के साथ शानदार परिदृश्यों में डूब जाएं।"
   },
   "Microbrasserie Pit Caribou": {
-    "site_web": "https://www.microbrasserie.com",
-    "adresse": "2, rue Racine, G3Z 2P8 Baie-Saint-Paul",
-    "telephone": "418 240-2332",
-    "courriel": "direction@saint-pub.com"
+    "site_web": "https://pitcaribou.com/nos-pubs/lanse-a-beaufils/",
+    "adresse": "27, rue de l'Anse (L'Anse-à-Beaufils), G0C 1G0 Percé",
+    "telephone": "418 782-1444",
+    "courriel": "info@pitcaribou.com"
   },
   "Nordet": {
     "site_web": "http://www.nordet.ca",
@@ -625,7 +606,7 @@
   "Mont-Béchervaise / Glissade sur neige": {
     "site_web": "http://www.montbechervaise.ca",
     "adresse": "50, rue Éden, G4X1Z2 Gaspé",
-    "telephone": "514 254-4244",
+    "telephone": "418 368-2000",
     "courriel": "info@montbechervaise.ca",
     "description_fr": "Niché près du Parc National de Forillon, le Mont-Béchervaise est une destination de ski et de glissade offrant des vues spectaculaires sur l'océan. Profitez de pistes variées et d'activités de tubes en famille, particulièrement en printemps avec des tarifs avantageux. Une expérience montagnarde inoubliable où nature et détente se rencontrent.",
     "description_en": "Located near Forillon National Park, Mont-Béchervaise is a skiing and snow tubing destination offering spectacular ocean views. Enjoy varied slopes and family-friendly tubing activities, especially in spring with special discounted rates. An unforgettable mountain experience where nature and relaxation come together.",
@@ -639,7 +620,7 @@
   "Centre de Ski Mont-Béchervaise": {
     "site_web": "http://www.montbechervaise.ca",
     "adresse": "50, rue Éden, G4X1Z2 Gaspé",
-    "telephone": "514 254-4244",
+    "telephone": "418 368-2000",
     "courriel": "info@montbechervaise.ca",
     "description_fr": "Niché près du Parc National de Forillon, le Mont-Béchervaise est une station de ski offrant une expérience unique avec vue panoramique sur l'océan. Au printemps, profitez de tarifs avantageux et de journées de glisse prolongées. Entre ski, tubes et sentiers pédestres, cette montagne conviviale invite petits et grands à découvrir la beauté sauvage de la Gaspésie.",
     "description_en": "Nestled near Forillon National Park, Mont-Béchervaise is a ski resort offering a unique experience with breathtaking ocean views. Spring brings special rates and extended ski days for the whole family. Between skiing, snow tubing, and hiking trails, this welcoming mountain invites visitors of all ages to discover the wild beauty of the Gaspésie region.",
@@ -913,10 +894,11 @@
     "description_hi": "कामुरास्का बट्चुर इकोलॉजी सोसाइटी इस उल्लेखनीय तटीय क्षेत्र की प्राकृतिक संपदा की खोज के लिए एक अनिवार्य गंतव्य है। यह संगठन आपको अद्वितीय पारिस्थितिकी तंत्र का अन्वेषण करने के लिए आमंत्रित करता है जहाँ भूमि और समुद्र मुग्ध करने वाले सामंजस्य में मिलते हैं।"
   },
   "Tête d'Allumette Microbrasserie": {
-    "site_web": "https://www.microbrasserie.com",
-    "adresse": "2, rue Racine, G3Z 2P8 Baie-Saint-Paul",
-    "telephone": "418 240-2332",
-    "courriel": "direction@saint-pub.com"
+    "site_web": "http://tetedallumette.com",
+    "adresse": "265, route 132 Ouest, G0L 2H0 Saint-André-de-Kamouraska",
+    "telephone": "418 493-2222",
+    "courriel": "info@tetedallumette.com",
+    "ville": "Saint-André-de-Kamouraska"
   },
   "Zone Aventure Plein Air": {
     "site_web": "https://zoneaventure.com",
@@ -939,10 +921,7 @@
     "description_hi": "Aux Fous Brassant में, एक प्रामाणिक माइक्रोब्रेवरी की खोज करें जहां बियर बनाने की कला का जुनून पूरी तरह जीवंत है। गर्मजोशी और आरामदायक माहौल में, सृजनशील कारीगर बियर की खोज करें, जिन्हें देखभाल और स्थानीय कौशल के साथ तैयार किया गया है।"
   },
   "Parc des Chutes": {
-    "site_web": "http://www.parcdeschutes.com",
-    "adresse": "60, champ du Vallon, J0K 3A0 Sainte-Mélanie",
-    "telephone": "450 883-6060",
-    "courriel": "info@parcdeschutes.com",
+    "adresse": "rue de la Chute, Rivière-du-Loup",
     "description_fr": "Le Parc des Chutes est une destination incontournable pour les amateurs de nature et d'aventure en plein air. Situé au cœur du Québec, ce parc enchanteur offre des paysages spectaculaires dominés par des chutes d'eau majestueuses. Que vous veniez pour randonner, pique-niquer ou simplement contempler la beauté sauvage de la région, vous découvrirez un havre de paix où la nature règne en maître.",
     "description_en": "Parc des Chutes is a must-visit destination for nature lovers and outdoor adventure enthusiasts. Located in the heart of Quebec, this enchanting park features spectacular landscapes dominated by majestic waterfalls. Whether you come to hike, picnic, or simply admire the wild beauty of the region, you'll discover a peaceful haven where nature reigns supreme.",
     "description_es": "El Parque de las Cataratas es un destino imprescindible para los amantes de la naturaleza y la aventura al aire libre. Situado en el corazón de Quebec, este parque encantador ofrece paisajes espectaculares dominados por majestuosas cataratas.",
@@ -1035,26 +1014,27 @@
   },
   "Station du Mont Edouard": {
     "site_web": "https://www.montedouard.com",
-    "adresse": "67, rue Dallaire, L, G0V 1J0 Québec",
-    "telephone": "1.418.272.2927",
+    "adresse": "67, rue Dallaire, G0V 1J0 L'Anse-Saint-Jean",
+    "telephone": "418 272-2927",
     "courriel": "info@montedouard.com"
   },
   "Station du Mont Edouard / Ski alpin et planche à neige": {
     "site_web": "https://www.montedouard.com",
-    "adresse": "67, rue Dallaire, L, G0V 1J0 Québec",
-    "telephone": "1.418.272.2927",
+    "adresse": "67, rue Dallaire, G0V 1J0 L'Anse-Saint-Jean",
+    "telephone": "418 272-2927",
     "courriel": "info@montedouard.com"
   },
   "Horizon Évasion": {
-    "site_web": "https://evasio.ca",
-    "adresse": "6400 Boulevard Taschereau, J4W 3J2 Brossard",
-    "telephone": "418 687-1250"
+    "site_web": "https://horizonevasion.com/index.php/fr/",
+    "adresse": "444, chemin Périgny, G0V 1J0 L'Anse-Saint-Jean",
+    "telephone": "581 306-2997",
+    "ville": "L'Anse-Saint-Jean"
   },
   "Entre Chien et Loup - Chiens de traîneau": {
-    "site_web": "http://chiensdetraineau.com",
-    "adresse": "1 Chemin du Lac-François, J0W 1G0 Kiamika",
-    "telephone": "819 499-3330",
-    "courriel": "info@chiensdetraineau.com"
+    "site_web": "http://www.entrechienetloup.ca",
+    "adresse": "190, chemin Périgny, G0V 1J0 L'Anse-Saint-Jean",
+    "telephone": "418 272-1540",
+    "ville": "L'Anse-Saint-Jean"
   },
   "Plage du Camping Alma - La Colonie": {
     "site_web": "http://www.campingalma.com",
@@ -1282,10 +1262,10 @@
     "courriel": "villageboreal@ville.stfelicien.qc.ca"
   },
   "Microbrasserie La Chouape": {
-    "site_web": "https://www.microbrasserie.com",
-    "adresse": "2, rue Racine, G3Z 2P8 Baie-Saint-Paul",
-    "telephone": "418 240-2332",
-    "courriel": "direction@saint-pub.com"
+    "site_web": "http://www.lachouape.com",
+    "adresse": "1134, boulevard Sacré-Cœur, G8K 2R2 Saint-Félicien",
+    "telephone": "418 613-0622",
+    "courriel": "info@lachouape.com"
   },
   "Zoo sauvage de Saint-Félicien": {
     "site_web": "https://zoosauvage.org",
@@ -1476,10 +1456,9 @@
     "description_hi": "मॉन्ट-ऑरफोर्ड गोल्फ क्लब आपको क्यूबेक के सबसे सुंदर पैनोरामिक गोल्फ कोर्स में से एक की खोज के लिए आमंत्रित करता है, जो पूर्वी कैंटन के शानदार परिदृश्य के केंद्र में स्थित है। 9 से 18 होल के कोर्स और सभी उम्र के लिए लचीली पैकेजों के साथ, यह एक अविस्मरणीय खेल भ्रमण के लिए आदर्श स्थान है।"
   },
   "Parc national du Mont-Orford / Randonnée pédestre, réseau": {
-    "site_web": "https://www.montorford.com/fr-ca/accueil",
-    "adresse": "4380, ch. du Parc, J1X7N9 Orford",
-    "telephone": "819 843-6548",
-    "courriel": "info@orford.com",
+    "site_web": "https://www.sepaq.com/pq/mor/",
+    "adresse": "3321, chemin du Parc, J1X 7A2 Orford",
+    "telephone": "819 843-9855",
     "description_fr": "Découvrez le Parc national du Mont-Orford, une destination incontournable pour les amateurs de randonnée pédestre. Ce havre naturel vous invite à explorer ses nombreux sentiers et belvédères offrant des vues panoramiques spectaculaires au sommet. Que vous soyez seul, en famille ou entre amis, profitez d'une expérience immersive au cœur de la nature québécoise.",
     "description_en": "Explore Mont-Orford National Park, an unmissable destination for hiking enthusiasts. This natural haven invites you to discover its scenic trails and breathtaking lookouts with panoramic views from the summit. Whether you're solo, with family, or with friends, enjoy an immersive experience in the heart of Quebec's wilderness.",
     "description_es": "Descubra el Parque Nacional Mont-Orford, un destino imprescindible para los amantes del senderismo. Este paraíso natural lo invita a explorar numerosos senderos y miradores que ofrecen vistas panorámicas espectaculares desde la cumbre, perfecto para una experiencia inmersiva en la naturaleza quebequense.",
@@ -1490,38 +1469,23 @@
     "description_hi": "Mont-Orford राष्ट्रीय पार्क की खोज करें, लंबी पैदल यात्रा प्रेमियों के लिए एक आवश्यक गंतव्य। यह प्राकृतिक स्वर्ग आपको कई ट्रेल्स और दृश्यबिंदुओं की खोज के लिए आमंत्रित करता है जो शीर्ष से शानदार पनोरामा दृश्य प्रदान करते हैं, क्यूबेक की प्रकृति में एक आकर्षक अनुभव के लिए परफेक्ट।"
   },
   "Parc national du Mont-Orford / Ski de fond et raquette": {
-    "site_web": "https://www.montorford.com/fr-ca/accueil",
-    "adresse": "4380, ch. du Parc, J1X7N9 Orford",
-    "telephone": "819 843-6548",
-    "courriel": "info@orford.com",
-    "description_fr": "Le Parc national du Mont-Orford est une destination idéale pour les amateurs de plein air en quête de tranquillité. Entre ski de fond, raquette et golf panoramique, ce joyau des Laurentides offre des expériences variées pour tous les saisons. Que vous cherchiez l'aventure en hiver ou la détente estivale, venez profiter de paysages spectaculaires et d'activités mémorables en famille ou entre amis.",
-    "description_en": "Mont-Orford National Park is the perfect destination for outdoor enthusiasts seeking peace and natural beauty. With cross-country skiing, snowshoeing, and panoramic golf courses, this Laurentian gem offers diverse experiences year-round. Whether you're seeking winter adventure or summer relaxation, discover spectacular views and memorable activities with family or friends.",
-    "description_es": "El Parque Nacional Mont-Orford es un destino ideal para amantes del aire libre en busca de tranquilidad. Entre esquí de fondo, raquetas y golf panorámico, esta joya de los Laurentides ofrece experiencias variadas para todas las estaciones, perfecta para aventuras invernales o entretenimiento estival en familia o con amigos.",
-    "description_de": "Der Nationalpark Mont-Orford ist ein ideales Ziel für Outdoor-Enthusiasten auf der Suche nach Ruhe. Mit Langlauf, Schneeschuhwandern und Panoramagolf bietet dieses Laurentiden-Juwel vielfältige Erlebnisse für alle Jahreszeiten, perfekt für Winterabenteuer oder Sommerfreizeit mit Familie oder Freunden.",
-    "description_pt": "O Parque Nacional Mont-Orford é um destino ideal para amantes de atividades ao ar livre em busca de tranquilidade. Entre esqui de fundo, raquetes e golfe panorâmico, esta joia das Laurêntidas oferece experiências variadas para todas as estações, perfeita para aventuras invernais ou entretenimento estival em família ou com amigos.",
-    "description_ru": "Национальный парк Монт-Орфорд - идеальное направление для любителей активного отдыха в поисках спокойствия. С беговыми лыжами, снегоступами и панорамным гольфом это лаврентийское чудо предлагает разнообразные впечатления для всех сезонов, идеальное место для зимних приключений или летнего развлечения с семьей или друзьями.",
-    "description_zh": "Mont-Orford国家公园是寻求宁静的户外爱好者的理想目的地。在越野滑雪、雪鞋行走和全景高尔夫之间，这颗Laurentides宝石为所有季节提供各种体验，是冬季冒险或与家人或朋友夏季娱乐的完美之地。",
-    "description_hi": "Mont-Orford राष्ट्रीय पार्क शांति की तलाश में बाहरी गतिविधि प्रेमियों के लिए एक आदर्श गंतव्य है। क्रॉस-कंट्री स्कीइंग, स्नोशोइंग और पनोरामा गोल्फ के बीच, यह Laurentides रत्न सभी मौसमों के लिए विविध अनुभव प्रदान करता है, परिवार या दोस्तों के साथ सर्दियों के साहसिक या ग्रीष्मकालीन मनोरंजन के लिए एकदम सही।"
+    "site_web": "https://www.sepaq.com/pq/mor/",
+    "adresse": "3321, chemin du Parc, J1X 7A2 Orford",
+    "telephone": "819 843-9855",
+    "description_fr": "En hiver, le parc national du Mont-Orford, dans les Cantons-de-l'Est, offre des sentiers de ski de fond et de raquette.",
+    "description_en": "In winter, Parc national du Mont-Orford, in the Eastern Townships, offers cross-country ski and snowshoe trails."
   },
   "Parc national du Mont-Orford": {
-    "site_web": "https://www.montorford.com/fr-ca/accueil",
-    "adresse": "4380, ch. du Parc, J1X7N9 Orford",
-    "telephone": "819 843-6548",
-    "courriel": "info@orford.com",
-    "description_fr": "Le Parc national du Mont-Orford est une destination incontournable pour les amateurs de plein air et de golf. Perché au cœur des Cantons-de-l'Est, ce joyau naturel offre des panoramas spectaculaires depuis ses belvédères, ainsi qu'un parcours de golf réputé parmi les plus beaux du Québec. Que vous soyez golfeur passionné ou simplement en quête de nature et de détente, le Mont-Orford saura vous enchanter avec ses paysages grandioses et ses activités variées.",
-    "description_en": "Mont-Orford National Park is a must-visit destination for outdoor enthusiasts and golf lovers alike. Nestled in the heart of the Eastern Townships, this natural gem features spectacular panoramic viewpoints from its summits and one of Quebec's most beautiful golf courses. Whether you're a passionate golfer or simply seeking nature and relaxation, Mont-Orford will captivate you with its breathtaking landscapes and diverse activities.",
-    "description_es": "El Parque Nacional del Mont-Orford es un destino imprescindible para aficionados al aire libre y golf. En el corazón de los Cantones del Este, ofrece panoramas espectaculares desde sus miradores y un reputado campo de golf, perfecto para golfistas apasionados o buscadores de naturaleza y relajación.",
-    "description_de": "Der Nationalpark Mont-Orford ist ein Muss-Ziel für Outdoor- und Golfliebhaber. Im Herzen der Östlichen Kantone bietet er spektakuläre Ausblicke von seinen Aussichtspunkten und einen renommierten Golfplatz für Golfer und Naturliebhaber.",
-    "description_pt": "O Parque Nacional do Mont-Orford é um destino imprescindível para entusiastas de ar livre e golfe. No coração dos Cantões do Leste, oferece panoramas espetaculares de seus mirantes e um renomado campo de golfe, perfeito para golfistas apaixonados ou buscadores de natureza.",
-    "description_ru": "Национальный парк Mont-Orford - необходимое место для любителей активного отдыха и гольфа. В сердце Восточных кантонов он предлагает спектакулярные панорамы и известное гольф-поле для энтузиастов и любителей природы.",
-    "description_zh": "蒙特-奥福德国家公园是户外和高尔夫爱好者的必去目的地。位于东部地区的中心，提供从观景台看壮观景观和一个著名的高尔夫球场。",
-    "description_hi": "मॉन्ट-ऑर्फोर्ड राष्ट्रीय उद्यान बाहरी और गोल्फ प्रेमियों के लिए एक आवश्यक गंतव्य है। पूर्वी क्षेत्र के केंद्र में, यह अवलोकन बिंदुओं से शानदार दृश्य और एक प्रसिद्ध गोल्फ कोर्स प्रदान करता है।"
+    "site_web": "https://www.sepaq.com/pq/mor/",
+    "adresse": "3321, chemin du Parc, J1X 7A2 Orford",
+    "telephone": "819 843-9855",
+    "description_fr": "Le parc national du Mont-Orford, géré par la Sépaq, se trouve à Orford, au cœur des Cantons-de-l'Est. Ses sentiers et ses belvédères offrent des vues sur la région.",
+    "description_en": "Parc national du Mont-Orford, managed by Sépaq, is in Orford, in the heart of the Eastern Townships. Its trails and lookouts offer views over the region."
   },
   "Plage du lac Stukely (Parc national du Mont-Orford)": {
-    "site_web": "https://www.montorford.com/fr-ca/accueil",
-    "adresse": "4380, ch. du Parc, J1X7N9 Orford",
-    "telephone": "819 843-6548",
-    "courriel": "info@orford.com",
+    "site_web": "https://www.sepaq.com/pq/mor/",
+    "adresse": "3321, chemin du Parc, J1X 7A2 Orford",
+    "telephone": "819 843-9855",
     "description_fr": "Découvrez la Plage du lac Stukely, un havre de détente au cœur du Parc national du Mont-Orford. Entre baignade rafraîchissante, paysages naturels époustouflants et activités en plein air, ce lieu enchanteur invite les visiteurs à se reconnecter avec la nature. Que vous veniez en famille, en couple ou entre amis, cette destination offre une expérience inoubliable au sein de l'une des plus belles régions de la province.",
     "description_en": "Discover Plage du lac Stukely, a haven of relaxation nestled in the heart of Mont-Orford National Park. Between refreshing swimming, breathtaking natural landscapes, and outdoor activities, this enchanting destination invites visitors to reconnect with nature. Whether you visit with family, your loved one, or friends, this location offers an unforgettable experience in one of the province's most beautiful regions.",
     "description_es": "Descubre la Playa del Lago Stukely, un refugio de relajación en el corazón del Parque Nacional del Mont-Orford. Con natación refrescante, paisajes naturales asombrosos y actividades al aire libre, este lugar encantador invita a reconectarse con la naturaleza, perfecto para familias, parejas o amigos.",
@@ -1686,7 +1650,7 @@
   "Parc des Sommets Bromont / Randonnée pédestre, réseau": {
     "site_web": "https://parcdessommets.com",
     "adresse": "44, chemin des Carrières, J2L 1J6 Bromont",
-    "telephone": "514 283-7906",
+    "telephone": "450 534-0000",
     "courriel": "info@parcdessommets.com",
     "description_fr": "Le Parc des Sommets à Bromont est un paradis pour les amateurs de plein air, offrant un magnifique réseau de sentiers pédestres et de vélo de montagne entretenus avec passion par une communauté dévouée. Depuis plus de 20 ans, l'organisme à but non lucratif Les Amis des Sentiers façonne ce lieu en privilégiant la durabilité et la préservation de la nature. Venez explorer ces chemins bien aménagés qui invitent à la découverte et à l'aventure en cœur de nature.",
     "description_en": "Bromont's Parc des Sommets is a haven for outdoor enthusiasts, featuring an exceptional network of hiking and mountain biking trails maintained with passion by a dedicated community. For over 20 years, the non-profit organization Les Amis des Sentiers has been shaping this destination with a focus on sustainability and nature preservation. Come explore beautifully maintained paths that invite discovery and adventure in the heart of nature.",
@@ -1700,7 +1664,7 @@
   "Parc des Sommets - Ceinture de randonnée C1 - Réseau de la Montagne": {
     "site_web": "https://parcdessommets.com",
     "adresse": "44, chemin des Carrières, J2L 1J6 Bromont",
-    "telephone": "514 283-7906",
+    "telephone": "450 534-0000",
     "courriel": "info@parcdessommets.com",
     "description_fr": "Le Parc des Sommets est un incontournable pour les amateurs de plein air à Bromont. Géré avec passion par un organisme à but non lucratif depuis 2021, ce parc offre un réseau de sentiers de randonnée magnifiquement aménagés et entretenus. Venez explorer la nature québécoise dans un cadre écoresponsable, où chaque visite soutient la préservation de ces espaces naturels exceptionnels.",
     "description_en": "Parc des Sommets is a must-visit destination for outdoor enthusiasts in Bromont. Managed with passion by a non-profit organization since 2021, this park features a beautifully maintained network of hiking trails. Come explore Quebec's natural beauty in an environmentally responsible setting, where every visit supports the preservation of these exceptional natural spaces.",
@@ -1720,7 +1684,7 @@
   "Parc des Sommets - Réseau du mont Oak": {
     "site_web": "https://parcdessommets.com",
     "adresse": "44, chemin des Carrières, J2L 1J6 Bromont",
-    "telephone": "514 283-7906",
+    "telephone": "450 534-0000",
     "courriel": "info@parcdessommets.com",
     "description_fr": "Le Parc des Sommets est un refuge nature où les passionnés de plein air découvrent un réseau de sentiers magnifiquement entretenus. Géré par un organisme communautaire dédié depuis 2021, ce parc offre des expériences authentiques de randonnée et de vélo de montagne dans un cadre préservé. Venez explorer des paysages spectaculaires tout en soutenant une vision de tourisme durable et responsable.",
     "description_en": "Parc des Sommets is a nature sanctuary where outdoor enthusiasts discover a beautifully maintained trail network. Managed by a dedicated community organization since 2021, this park offers authentic hiking and mountain biking experiences in a pristine setting. Come explore spectacular landscapes while supporting a vision of sustainable and responsible tourism.",
@@ -1760,10 +1724,9 @@
     "description_hi": "ब्रोमॉन्ट एक चार मौसम की गंतव्य है जहां साहस आपकी प्रतीक्षा करता है! सर्दियों में उत्तरी अमेरिका की सबसे बड़ी प्रकाशित स्की डोमेन की खोज करें जिसमें 123 विविध ट्रेक हैं। गर्मियों में एक शानदार जल पार्क में डुबकी लगाएं जिसमें वेव पूल और प्रभावशाली स्लाइड हैं। मई से अक्टूबर तक, माउंटेन बाइक प्रशंसकों को कनाडा के पूर्व में सबसे व्यापक नेटवर्क के साथ अपना स्वर्ग मिलेगा।"
   },
   "Centre National de Cyclisme de Bromont": {
-    "site_web": "https://www.bromont.net/loisirs-et-culture/plages-municipales",
-    "adresse": "Lac Bromont, rue Frontenac, Bromont",
-    "telephone": "450 534-2006",
-    "courriel": "tourisme@bromont.com",
+    "site_web": "https://centrenationalbromont.com",
+    "adresse": "400, rue Shefford, J2L 3E7 Bromont",
+    "telephone": "450 534-3333",
     "description_fr": "Le Centre National de Cyclisme de Bromont est une destination incontournable pour les amateurs de vélo de tous niveaux. Cet établissement de prestige offre des installations de classe mondiale, des pistes variées et des programmes d'entraînement professionnels. Que vous soyez cycliste passionné ou novice curieux, venez découvrir l'excellence du sport cycliste dans un environnement dynamique et inspirant.",
     "description_en": "The Bromont National Cycling Centre is an unmissable destination for cycling enthusiasts of all levels. This prestigious facility features world-class installations, diverse tracks, and professional training programs. Whether you're a passionate cyclist or a curious beginner, discover the excellence of cycling sport in a dynamic and inspiring environment.",
     "description_es": "El Centro Nacional de Ciclismo de Bromont es un destino imprescindible para los amantes del ciclismo de todos los niveles. Este prestigioso establecimiento ofrece instalaciones de clase mundial, pistas variadas y programas de entrenamiento profesionales.",
@@ -1793,10 +1756,9 @@
     "description_hi": "ब्रोमोंट एक चार मौसम का गंतव्य है जो पहाड़ को एक खेल के मैदान में बदल देता है। सर्दियों में, यह उत्तरी अमेरिका का सबसे बड़ा प्रकाशित स्की क्षेत्र है। गर्मियों में, यह एक शानदार जल पार्क और पूर्वी कनाडा के सबसे व्यापक माउंटेन बाइकिंग नेटवर्क के साथ पुनर्निर्मित होता है।"
   },
   "Les sentiers de la réserve naturelle de Waterloo, réseaux de sentiers": {
-    "site_web": "https://lessentiers.net",
-    "adresse": "2001, rue Jean-Pierre, J5Z 0C3 Repentigny",
-    "telephone": "450 841-3264",
-    "courriel": "info@recreonaturerepentigny.com",
+    "site_web": "https://ville.waterloo.qc.ca/reserve-naturelle/",
+    "adresse": "375, chemin de l'Horizon, J0E 2N0 Waterloo",
+    "telephone": "450 539-2282",
     "description_fr": "Explorez les sentiers pittoresques de la réserve naturelle de Waterloo, un véritable havre de paix pour les amoureux de la nature. Ce réseau de chemins bien entretenus vous invite à découvrir des paysages variés et la richesse de la biodiversité locale. Parfait pour une randonnée en famille ou une escapade ressourçante en plein air.",
     "description_en": "Discover the scenic trails of Waterloo Nature Reserve, a true haven for nature lovers. This network of well-maintained paths invites you to explore diverse landscapes and discover the local biodiversity. Perfect for a family hike or a rejuvenating outdoor getaway.",
     "description_es": "Explore los senderos pintorescos de la reserva natural de Waterloo, un verdadero refugio para los amantes de la naturaleza. Esta red de caminos bien mantenidos lo invita a descubrir paisajes variados y la riqueza de la biodiversidad local.",
@@ -1804,7 +1766,8 @@
     "description_pt": "Explore as trilhas pitorescas da reserva natural de Waterloo, um verdadeiro refúgio para os amantes da natureza. Esta rede de caminhos bem mantidos o convida a descobrir paisagens variadas e a riqueza da biodiversidade local.",
     "description_ru": "Исследуйте живописные пешеходные маршруты природного заповедника Ватерлоо, истинный рай для любителей природы. Эта хорошо ухоженная сеть тропинок приглашает вас открыть для себя разнообразные пейзажи и богатство местной биоразнообразия.",
     "description_zh": "探索滑铁卢自然保护区的风景秀丽的步道，这是自然爱好者的真正避难所。这个维护良好的步道网络邀请您发现多样化的景观和当地生物多样性的财富。",
-    "description_hi": "वाटरलू प्राकृतिक संरक्षण के सुंदर ट्रेल्स की खोज करें, प्रकृति प्रेमियों के लिए एक सच्ची शरणस्थली। यह अच्छी तरह से बनाए गए रास्तों का नेटवर्क आपको विविध परिदृश्य और स्थानीय जैव विविधता की समृद्धि की खोज करने के लिए आमंत्रित करता है।"
+    "description_hi": "वाटरलू प्राकृतिक संरक्षण के सुंदर ट्रेल्स की खोज करें, प्रकृति प्रेमियों के लिए एक सच्ची शरणस्थली। यह अच्छी तरह से बनाए गए रास्तों का नेटवर्क आपको विविध परिदृश्य और स्थानीय जैव विविधता की समृद्धि की खोज करने के लिए आमंत्रित करता है।",
+    "ville": "Waterloo"
   },
   "Plage municipale (Lac Bromont)": {
     "site_web": "https://www.bromont.net/loisirs-et-culture/plages-municipales",
@@ -1834,10 +1797,9 @@
     "description_hi": "वाटरलू पंपट्रैक साइकिल, स्केटबोर्ड और स्कूटर प्रेमियों के लिए डिजाइन की गई एक नवीन स्किड पार्क है। यह लहरदार गोलाकार ट्रैक सभी स्तरों के लिए रोमांचक अनुभव प्रदान करता है।"
   },
   "Parc Écoforestier de Johnville": {
-    "site_web": "http://parceco.ca",
-    "adresse": "5000, ch. du Lac du Caribou, J0T 1J2 Mont-Blanc",
-    "telephone": "819 326-9072",
-    "courriel": "info@parceco.ca"
+    "site_web": "https://naturecantonsdelest.ca",
+    "adresse": "3999, chemin North, J0B 1M0 Cookshire-Eaton",
+    "telephone": "819 566-5600"
   },
   "Nature Cantons-de-l'Est - Parc écoforestier de Johnville ": {
     "site_web": "https://naturecantonsdelest.ca/nce/parc-johnville",
@@ -1908,10 +1870,9 @@
     "courriel": "info@leclub.cc"
   },
   "Club de golf Fairmont Le Château Montebello": {
-    "site_web": "http://montebello.ca/fr/tourisme/marina-camping",
-    "adresse": "101 Rue Laurier, J0V1L0 Montebello",
-    "telephone": "819 921-6225",
-    "courriel": "marina@montebello.ca"
+    "site_web": "https://www.fairmont.com/fr/hotels/montebello/fairmont-le-chateau-montebello/golf.html",
+    "adresse": "300, chemin du Chalet, J0V 1L0 Montebello",
+    "telephone": "819 423-4653"
   },
   "Montebello Vélo de Montagne": {
     "site_web": "http://montebellovelo.com",
@@ -1940,17 +1901,11 @@
     "description_zh": "沉浸在欧米茄公园的野生自然中，这是欧塔瓦地区一个2200英亩的保护区，您可以在12公里的车程中观赏麋鹿、熊、野牛和狼。通过森林中心的小屋和OmegaBon餐厅等独特的住宿，公园融合了野生动物发现、保护和家庭奇观。",
     "description_hi": "ओमेगा पार्क के जंगली प्रकृति में डूबें, ओटावा का एक 2200 एकड़ अभयारण्य जहां आप 12 किमी की ड्राइव पर हिरण, भालू, बिसन और भेड़िये देख सकते हैं। वन के केंद्र में केबिन और ओमेगाबॉन रेस्तरां जैसी अद्वितीय आवास के साथ, पार्क वन्यजीव खोज, संरक्षण और पारिवारिक आश्चर्य को जोड़ता है।"
   },
-  "Chiens de traîneau Gatineau": {
-    "site_web": "http://chiensdetraineau.com",
-    "adresse": "1 Chemin du Lac-François, J0W 1G0 Kiamika",
-    "telephone": "819 499-3330",
-    "courriel": "info@chiensdetraineau.com"
-  },
+  "Chiens de traîneau Gatineau": {},
   "Spa Fairmont Le Château Montebello": {
-    "site_web": "http://montebello.ca/fr/tourisme/marina-camping",
-    "adresse": "101 Rue Laurier, J0V1L0 Montebello",
-    "telephone": "819 921-6225",
-    "courriel": "marina@montebello.ca"
+    "site_web": "https://www.fairmont.com/fr/hotels/montebello/fairmont-le-chateau-montebello/wellness/spa.html",
+    "adresse": "392, rue Notre-Dame, J0V 1L0 Montebello",
+    "telephone": "819 423-3099"
   },
   "Kenauk Nature": {
     "site_web": "https://kenauk.com/fr",
@@ -2048,10 +2003,9 @@
     "courriel": "info@exsituexperience.com"
   },
   "Maïkan Aventure": {
-    "site_web": "https://www.maikana.org",
-    "adresse": "64 Rue Richelieu, J3B 6X3 Saint-Jean-sur-Richelieu",
-    "telephone": "438 889-0550",
-    "courriel": "info@maikana.org"
+    "site_web": "http://www.maikan.ca",
+    "adresse": "2206, boulevard des Chenaux, G9A 1A1 Trois-Rivières",
+    "telephone": "819 694-7010"
   },
   "L'Île Saint-Quentin": {
     "site_web": "http://www.ilesaintquentin.com",
@@ -2082,10 +2036,10 @@
     "description_hi": "एनर्जी सीएमबी त्रिस-रिवियार्स के दिल में एक साल भर खुला प्रकृति नखलिस्तान है, क्रॉस-कंट्री स्कीइंग और माउंटेन बाइकिंग के लिए। यह गैर-लाभकारी संगठन परिवारों के लिए अच्छी तरह से रखे गए ट्रेल्स प्रदान करता है।"
   },
   "Parc écologique Godefroy": {
-    "site_web": "http://parceco.ca",
-    "adresse": "5000, ch. du Lac du Caribou, J0T 1J2 Mont-Blanc",
-    "telephone": "819 326-9072",
-    "courriel": "info@parceco.ca"
+    "site_web": "https://tourismebecancour.com/profiter/sports-et-plein-air/parc-ecologique-godefroy",
+    "adresse": "17105, boulevard Bécancour, G9H 1A3 Bécancour",
+    "telephone": "819 233-4636",
+    "ville": "Bécancour"
   },
   "Café création céramique": {
     "site_web": "https://www.cafecreationceramique.com",
@@ -2188,10 +2142,9 @@
     "description_hi": "Lanaudière के हृदय में एक शानदार पर्यावरण जिम्मेदार ट्रेल नेटवर्क की खोज करें। राडन कैंटन्स टूर आउटडोर प्रेमियों को क्रॉस-कंट्री स्कीइंग, माउंटेन बाइकिंग, स्नोशू और हाइकिंग के माध्यम से इसकी उदार भूमि का अन्वेषण करने के लिए आमंत्रित करता है।"
   },
   "Patin, glissade et raquette - Lac Rawdon et parc des Chutes Dorwin": {
-    "site_web": "http://www.parcdeschutes.com",
-    "adresse": "60, champ du Vallon, J0K 3A0 Sainte-Mélanie",
-    "telephone": "450 883-6060",
-    "courriel": "info@parcdeschutes.com",
+    "site_web": "http://www.rawdon.ca",
+    "adresse": "3304, 8e Avenue, J0K 1S0 Rawdon",
+    "telephone": "450 834-2596",
     "description_fr": "Découvrez une destination hivernale enchantante au cœur de Rawdon! Ce lieu idyllique combine le plaisir du patinage sur le lac gelé, des glissades palpitantes et des randonnées en raquettes à travers les sentiers pittoresques du parc des Chutes Dorwin. Parfait pour les familles et les amateurs de nature, cet endroit magique offre une expérience authentique des joies de l'hiver québécois.",
     "description_en": "Experience the magic of winter at this charming Rawdon destination! Combining ice skating on the frozen lake, thrilling sliding activities, and scenic snowshoeing trails through Dorwin Falls Park, it's an ideal spot for families and nature enthusiasts. Create unforgettable memories while enjoying the authentic pleasures of a true Quebec winter experience.",
     "description_es": "Descubra un destino invernal encantador en el corazón de Rawdon que combina patinaje en el lago congelado, emocionantes deslizamientos y caminatas con raquetas a través de los pintorescos senderos del parque Chutes Dorwin, perfecto para familias.",
@@ -2419,52 +2372,48 @@
     "courriel": "isac@tremblant.ca"
   },
   "Skyline Luge Mont-Tremblant": {
-    "site_web": "https://www.tremblant.ca/fr-ca/quoi-faire/activites/parc-plage",
-    "adresse": "Chemin de la Chapelle, J8E 1T1 Mont-Tremblant",
-    "telephone": "819 681-4800",
-    "courriel": "isac@tremblant.ca"
+    "site_web": "https://tremblant.skylineluge.com"
   },
   "Parc national du Mont-Tremblant": {
-    "site_web": "https://www.tremblant.ca/fr-ca/quoi-faire/activites/parc-plage",
-    "adresse": "Chemin de la Chapelle, J8E 1T1 Mont-Tremblant",
-    "telephone": "819 681-4800",
-    "courriel": "isac@tremblant.ca"
+    "site_web": "https://www.sepaq.com/pq/mot/",
+    "telephone": "819 688-2281"
   },
   "Casino de Mont-Tremblant": {
-    "site_web": "https://www.tremblant.ca/fr-ca/quoi-faire/activites/parc-plage",
-    "adresse": "Chemin de la Chapelle, J8E 1T1 Mont-Tremblant",
-    "telephone": "819 681-4800",
-    "courriel": "isac@tremblant.ca"
+    "site_web": "https://casinos.lotoquebec.com/fr/monttremblant/accueil",
+    "adresse": "300, chemin des Pléiades, J8E 0A7 Mont-Tremblant",
+    "telephone": "819 429-4150",
+    "ville": "Mont-Tremblant"
   },
   "Sommet Saint-Sauveur / Ski alpin et planche à neige": {
-    "site_web": "https://www.sommets.com/fr/parc-aquatique-saint-sauveur",
+    "site_web": "https://www.sommets.com/fr/decouvrir-les-sommets/sommet-saint-sauveur-hiver/",
     "adresse": "350, av. St-Denis, J0R1R3 Saint-Sauveur",
-    "telephone": "418 665-0095",
+    "telephone": "450 227-4671",
     "courriel": "infos@sommets.com"
   },
   "Station touristique Sommet Saint-Sauveur": {
     "site_web": "https://www.sommets.com/fr/parc-aquatique-saint-sauveur",
     "adresse": "350, av. St-Denis, J0R1R3 Saint-Sauveur",
-    "telephone": "418 665-0095",
+    "telephone": "450 227-4671",
     "courriel": "infos@sommets.com"
   },
   "Parc aquatique du Sommet Saint-Sauveur": {
     "site_web": "https://www.sommets.com/fr/parc-aquatique-saint-sauveur",
     "adresse": "350, av. St-Denis, J0R1R3 Saint-Sauveur",
-    "telephone": "418 665-0095",
+    "telephone": "450 227-4671",
     "courriel": "infos@sommets.com"
   },
   "Glissades sur tube du Sommet Saint-Sauveur": {
     "site_web": "https://www.sommets.com/fr/parc-aquatique-saint-sauveur",
     "adresse": "350, av. St-Denis, J0R1R3 Saint-Sauveur",
-    "telephone": "418 665-0095",
+    "telephone": "450 227-4671",
     "courriel": "infos@sommets.com"
   },
   "Sommet Saint-Sauveur - Versant Avila": {
     "site_web": "https://www.sommets.com/fr/parc-aquatique-saint-sauveur",
-    "adresse": "350, av. St-Denis, J0R1R3 Saint-Sauveur",
-    "telephone": "418 665-0095",
-    "courriel": "infos@sommets.com"
+    "adresse": "500, chemin Avila, J0R 1K0 Piedmont",
+    "telephone": "450 227-4671",
+    "courriel": "infos@sommets.com",
+    "ville": "Piedmont"
   },
   "Ski Vallée Bleue - La Station familiale": {
     "site_web": "http://www.valleebleue.com",
@@ -2688,18 +2637,11 @@
     "description_hi": "Nord Laboratoire Culinaire Chambly में पानी के किनारे एक नवाचारी पाक स्थान है, जहाँ शेफ Raphaël Podlasiewicz और उनकी टीम क्यूबेक की भूमि के खजानों को सम्मानित करते हुए उत्तरी प्रेरणा वाली खाना पकाने की रचना करते हैं। सावधानीपूर्वक तैयार की गई डेगुस्टेशन मेनू के माध्यम से प्रामाणिक और आश्चर्यजनक स्वादों की एक सिम्फनी की खोज करें।"
   },
   "Club de golf La Seigneurie St-Hilaire": {
-    "site_web": "https://www.laseigneurie.com",
-    "adresse": "1123 5e Avenue, G0A4S0 Saint-Gabriel-de-Valcartier",
-    "telephone": "418 844-3166",
-    "courriel": "laseigneurie@gmx.com",
-    "description_fr": "Le Club de golf La Seigneurie St-Hilaire est une destination privilégiée pour les amateurs de golf en quête d'une expérience authentique en Mauricie. Niché dans un cadre naturel enchanteur, ce club combine sport, détente et hospitalité chaleureuse. Que vous soyez golfeur confirmé ou débutant, vous y découvrirez un havre de paix idéal pour parfaire votre swing tout en profitant de la beauté des paysages québécois.",
-    "description_en": "Club de golf La Seigneurie St-Hilaire is a premier destination for golf enthusiasts seeking an authentic experience in the Mauricie region. Nestled in a breathtaking natural setting, this club seamlessly blends sport, relaxation, and warm hospitality. Whether you're an experienced golfer or just starting out, you'll find a peaceful haven where you can refine your skills while enjoying the stunning beauty of Quebec's landscapes.",
-    "description_es": "El Club de golf La Seigneurie St-Hilaire es un destino privilegiado para golfistas que buscan una experiencia auténtica en Mauricia. Ubicado en un marco natural encantador, combina deporte, relajación y hospitalidad cálida.",
-    "description_de": "Der Golfclub La Seigneurie St-Hilaire ist ein bevorzugtes Ziel für Golfer in Mauricie mit natürlicher Umgebung und warmer Gastfreundschaft. Ideal für Anfänger und erfahrene Golfer.",
-    "description_pt": "O Clube de golfe La Seigneurie St-Hilaire é um destino privilegiado para golfistas na Mauricie com uma belíssima paisagem natural. Combina esporte, relaxação e hospitalidade calorosa.",
-    "description_ru": "Гольф-клуб La Seigneurie St-Hilaire — привилегированное место для гольфистов в Мauricie с естественными красивыми видами. Сочетает спорт, отдых и теплое гостеприимство.",
-    "description_zh": "La Seigneurie St-Hilaire高尔夫俱乐部是Mauricie的首选高尔夫目的地，拥有迷人的自然环境。结合运动、放松和热情款待。",
-    "description_hi": "La Seigneurie St-Hilaire गोल्फ क्लब Mauricie में गोल्फकारों के लिए एक विशिष्ट गंतव्य है जिसमें प्राकृतिक सौंदर्य है। खेल, विश्राम और गर्मजोशी से भरे स्वागत को जोड़ता है।"
+    "site_web": "https://golflaseigneurie.ca",
+    "adresse": "241, rue du Golf, Mont-Saint-Hilaire",
+    "telephone": "450 446-0666",
+    "description_fr": "Le Club de golf La Seigneurie est un club de golf de Mont-Saint-Hilaire, en Montérégie.",
+    "description_en": "Club de golf La Seigneurie is a golf club in Mont-Saint-Hilaire, in the Montérégie region."
   },
   "Marina Vieux Beloeil": {
     "site_web": "https://www.marinavieuxbeloeil.com",
@@ -2836,16 +2778,12 @@
     "description_hi": "सेंट-जीन-पोर्ट-जोली नॉटिकल पार्क में आपका स्वागत है, सेंट लॉरेंस नदी के दक्षिणी तट पर एक सुरम्य बंदरगाह। शानदार दृश्यों, मनमोहक सूर्यास्त और प्रामाणिक माहौल का आनंद लें।"
   },
   "Microbrasserie Ras L'Bock": {
-    "site_web": "https://www.microbrasserie.com",
-    "adresse": "2, rue Racine, G3Z 2P8 Baie-Saint-Paul",
-    "telephone": "418 240-2332",
-    "courriel": "direction@saint-pub.com"
+    "site_web": "http://www.raslbock.com",
+    "adresse": "250, rue du Quai, G0R 3G0 Saint-Jean-Port-Joli",
+    "telephone": "418 371-0998"
   },
   "Les Sentiers d'Ixworth": {
-    "site_web": "https://lessentiers.net",
-    "adresse": "2001, rue Jean-Pierre, J5Z 0C3 Repentigny",
-    "telephone": "450 841-3264",
-    "courriel": "info@recreonaturerepentigny.com",
+    "adresse": "95, chemin d'Ixworth, Saint-Onésime-d'Ixworth",
     "description_fr": "Les Sentiers d'Ixworth vous invite à explorer la nature québécoise dans toute sa splendeur. Cet établissement offre une expérience authentique de randonnée et de plein air, parfait pour les amateurs de paysages forestiers et de tranquillité. Venez vous reconnecter avec la nature dans un cadre préservé et accueillant.",
     "description_en": "Les Sentiers d'Ixworth invites you to discover the beauty of Quebec's natural landscapes. This establishment offers an authentic hiking and outdoor experience, ideal for nature enthusiasts and those seeking peaceful forest scenery. Come reconnect with nature in a pristine and welcoming setting.",
     "description_es": "Los Senderos de Ixworth le invitan a explorar la naturaleza quebequense en toda su esplendor. Ofrecemos una experiencia auténtica de senderismo y aire libre, perfecta para amantes de paisajes forestales y tranquilidad en un entorno preservado.",
@@ -2853,7 +2791,8 @@
     "description_pt": "As Trilhas de Ixworth convida você a explorar a natureza quebequense em toda sua esplendor. Oferecemos uma experiência autêntica de trilha e ar livre, perfeita para amadores de paisagens florestais e tranquilidade.",
     "description_ru": "Тропы Иксворта приглашают вас исследовать quebecскую природу во всей ее красе. Испытайте аутентичный пеший туризм и природу в сохраненной и гостеприимной обстановке.",
     "description_zh": "Ixworth小径邀请您探索魁北克自然的全部辉煌。体验森林景观和宁静中的真实登山和户外体验。",
-    "description_hi": "Ixworth की पगडंडियां आपको क्यूबेक की प्रकृति की पूर्ण भव्यता को तलाशने के लिए आमंत्रित करती हैं। वन परिदृश्य और शांति प्रेमियों के लिए प्रामाणिक ट्रैकिंग अनुभव का आनंद लें।"
+    "description_hi": "Ixworth की पगडंडियां आपको क्यूबेक की प्रकृति की पूर्ण भव्यता को तलाशने के लिए आमंत्रित करती हैं। वन परिदृश्य और शांति प्रेमियों के लिए प्रामाणिक ट्रैकिंग अनुभव का आनंद लें।",
+    "ville": "Saint-Onésime-d'Ixworth"
   },
   "Cindyhook Sports Aventures": {
     "site_web": "https://www.cindyhook.com",
@@ -2888,10 +2827,9 @@
     "courriel": "hebergement@massifdusud.net"
   },
   "Parc des Chutes d'Armagh": {
-    "site_web": "http://www.parcdeschutes.com",
-    "adresse": "60, champ du Vallon, J0K 3A0 Sainte-Mélanie",
-    "telephone": "450 883-6060",
-    "courriel": "info@parcdeschutes.com",
+    "site_web": "http://www.parcdeschutesarmagh.ca",
+    "adresse": "305, route 281 Sud, G0R 1A0 Armagh",
+    "telephone": "418 466-2874",
     "description_fr": "Découvrez le Parc des Chutes d'Armagh, une destination naturelle captivante où la beauté brute du paysage québécois prend tout son éclat. Ce parc invite les visiteurs à explorer des chutes spectaculaires et des sentiers pittoresques immergés dans une forêt verdoyante. Parfait pour les amateurs de nature et d'aventure en quête d'une échappée authentique.",
     "description_en": "Explore Armagh Falls Park, a captivating natural destination where Quebec's raw landscape beauty truly shines. This park invites visitors to discover spectacular waterfalls and scenic trails nestled within a lush forest. Perfect for nature lovers and adventure seekers looking for an authentic escape.",
     "description_es": "Descubre el Parque de las Cataratas de Armagh, un destino natural cautivador donde la belleza bruta del paisaje quebequense cobra vida. El parque invita a los visitantes a explorar cataratas espectaculares y senderos pintorescos en un bosque exuberante.",
@@ -2899,13 +2837,11 @@
     "description_pt": "Descubra o Parque das Cataratas de Armagh, um destino natural cativante onde a beleza bruta da paisagem quebequense brilha. O parque convida os visitantes a explorar cataratas espetaculares e trilhas pitorescas em uma floresta exuberante.",
     "description_ru": "Откройте для себя парк Armagh Falls, захватывающее природное направление, где суровая красота пейзажа Квебека сияет во всей красе. Парк приглашает посетителей исследовать спектакулярные водопады и живописные тропы в пышном лесу.",
     "description_zh": "探索阿马赫瀑布公园，这是一个迷人的自然目的地，魁北克景观的原始美丽在这里闪闪发光。公园邀请游客探索壮观的瀑布和郁郁葱葱森林中风景如画的小径。",
-    "description_hi": "आर्मा फॉल्स पार्क की खोज करें, एक मनमोहक प्राकृतिक गंतव्य जहां क्यूबेक के परिदृश्य की कच्ची सुंदरता चमकती है। पार्क आगंतुकों को शानदार जलप्रपात और घने जंगल में सुंदर पगडंडियों का अन्वेषण करने के लिए आमंत्रित करता है।"
+    "description_hi": "आर्मा फॉल्स पार्क की खोज करें, एक मनमोहक प्राकृतिक गंतव्य जहां क्यूबेक के परिदृश्य की कच्ची सुंदरता चमकती है। पार्क आगंतुकों को शानदार जलप्रपात और घने जंगल में सुंदर पगडंडियों का अन्वेषण करने के लिए आमंत्रित करता है।",
+    "ville": "Armagh"
   },
   "Les Sentiers de Standon": {
-    "site_web": "https://lessentiers.net",
-    "adresse": "2001, rue Jean-Pierre, J5Z 0C3 Repentigny",
-    "telephone": "450 841-3264",
-    "courriel": "info@recreonaturerepentigny.com",
+    "adresse": "100-D, rue Saint-Pierre, G0R 4L0 Saint-Léon-de-Standon",
     "description_fr": "Les Sentiers de Standon vous invitent à explorer la nature québécoise dans toute sa splendeur. Ce havre de paix offre des sentiers bien balisés idéals pour les randonneurs de tous niveaux, permettant de découvrir des paysages forestiers enchanteurs et une faune locale riche. Parfait pour une escapade en famille ou entre amis, cet établissement combine aventure et détente en plein cœur de la nature.",
     "description_en": "Les Sentiers de Standon welcomes you to discover the beauty of Quebec's wilderness. This peaceful haven features well-marked trails suitable for hikers of all levels, showcasing enchanting forests and diverse local wildlife. Perfect for a family getaway or time with friends, this establishment offers the ideal blend of outdoor adventure and relaxation in nature's heart.",
     "description_es": "Los Senderos de Standon te invitan a explorar la naturaleza quebequense en toda su gloria. Este refugio ofrece senderos bien señalizados ideales para senderistas de todos los niveles, permitiendo descubrir paisajes forestales encantadores y rica fauna local.",
@@ -2913,7 +2849,8 @@
     "description_pt": "As Trilhas de Standon o convidam a explorar a natureza quebequense em toda sua glória. Este refúgio oferece trilhas bem sinalizadas ideais para caminhantes de todos os níveis, permitindo descobrir paisagens florestais encantadoras e rica fauna local.",
     "description_ru": "Тропы Станdon приглашают вас исследовать природу Квебека во всей её красе. Этот оазис предлагает хорошо обозначенные тропы, идеальные для туристов всех уровней, с очаровательными лесными пейзажами и богатой местной фауной.",
     "description_zh": "斯坦登小径邀请您探索魁北克自然的全部荣耀。这个避难所提供设备完善的步道，适合各种水平的登山者，展现迷人的森林景观和丰富的本地动物群。",
-    "description_hi": "स्टैंडन ट्रेल्स आपको क्यूबेक की प्रकृति की पूर्ण महिमा का पता लगाने के लिए आमंत्रित करते हैं। यह आश्रय स्थल सभी स्तरों के हाइकर्स के लिए आदर्श अच्छी तरह से चिह्नित पगडंडियां प्रदान करता है, जो मनोरम वन परिदृश्य और समृद्ध स्थानीय वन्यजीव प्रदान करता है।"
+    "description_hi": "स्टैंडन ट्रेल्स आपको क्यूबेक की प्रकृति की पूर्ण महिमा का पता लगाने के लिए आमंत्रित करते हैं। यह आश्रय स्थल सभी स्तरों के हाइकर्स के लिए आदर्श अच्छी तरह से चिह्नित पगडंडियां प्रदान करता है, जो मनोरम वन परिदृश्य और समृद्ध स्थानीय वन्यजीव प्रदान करता है।",
+    "ville": "Saint-Léon-de-Standon"
   },
   "Parc régional des Appalaches": {
     "site_web": "http://www.parcappalaches.com",
@@ -2923,10 +2860,9 @@
     "description_en": "Parc régional des Appalaches has several sectors and about 140 km of hiking trails, with lakes, rivers and mountain lookouts. Open year-round, it can be explored on foot, by kayak or on snowshoes. The welcome centre is in Sainte-Lucie-de-Beauregard."
   },
   "Les Sentiers de l'inconnu": {
-    "site_web": "https://lessentiers.net",
-    "adresse": "2001, rue Jean-Pierre, J5Z 0C3 Repentigny",
-    "telephone": "450 841-3264",
-    "courriel": "info@recreonaturerepentigny.com",
+    "site_web": "https://www.sentiersdelinconnu.com",
+    "adresse": "220, route 283, G0R 2H0 Notre-Dame-du-Rosaire",
+    "telephone": "418 941-2203",
     "description_fr": "Les Sentiers de l'inconnu vous invite à explorer des chemins fascinants à travers la nature québécoise. Cet établissement offre une expérience immersive où découverte et aventure se rencontrent à chaque pas. Parfait pour les amoureux de plein air en quête de mystère et d'évasion.",
     "description_en": "Les Sentiers de l'inconnu invites you to explore fascinating trails through Quebec's natural landscape. This establishment offers an immersive experience where discovery and adventure await around every corner. Perfect for outdoor enthusiasts seeking mystery and escape.",
     "description_es": "Los Senderos de lo Desconocido te invitan a explorar caminos fascinantes a través de la naturaleza quebequense. Este establecimiento ofrece una experiencia inmersiva donde el descubrimiento y la aventura se encuentran en cada paso.",
@@ -2934,7 +2870,8 @@
     "description_pt": "Os Caminhos do Desconhecido o convidam a explorar caminhos fascinantes pela natureza quebequense. Este estabelecimento oferece uma experiência imersiva onde descoberta e aventura se encontram a cada passo.",
     "description_ru": "Тропы Неизвестного приглашают вас исследовать увлекательные пути через природу Квебека. Это учреждение предлагает иммерсивный опыт, где открытие и приключение встречаются на каждом шагу.",
     "description_zh": "未知小径邀请您探索魁北克自然中的迷人道路。该设施提供沉浸式体验，让发现和冒险在每一步相遇。",
-    "description_hi": "अनजान रास्ते आपको क्यूबेक की प्रकृति के माध्यम से आकर्षक रास्तों का पता लगाने के लिए आमंत्रित करते हैं। यह प्रतिष्ठान एक immersive अनुभव प्रदान करता है जहां खोज और साहसिक हर कदम पर मिलते हैं।"
+    "description_hi": "अनजान रास्ते आपको क्यूबेक की प्रकृति के माध्यम से आकर्षक रास्तों का पता लगाने के लिए आमंत्रित करते हैं। यह प्रतिष्ठान एक immersive अनुभव प्रदान करता है जहां खोज और साहसिक हर कदम पर मिलते हैं।",
+    "ville": "Notre-Dame-du-Rosaire"
   },
   "Club de golf Sainte-Marie": {
     "site_web": "http://www.golfsaintemarie.com",
@@ -2998,9 +2935,9 @@
     "description_hi": "Espace 81 ड्रमंडविल में मनोरंजन प्रेमियों के लिए एक परम खेल स्थान है! यह मनोरंजन केंद्र कई आकर्षक गतिविधियां प्रदान करता है: लेजर टैग, बोलिंग, मानव फुटबॉल और बहुत कुछ।"
   },
   "L'Issue Jeu d'évasion": {
-    "site_web": "https://evasio.ca",
-    "adresse": "6400 Boulevard Taschereau, J4W 3J2 Brossard",
-    "telephone": "418 687-1250"
+    "site_web": "https://lissue.ca",
+    "adresse": "189, rue Hériot, J2C 1J9 Drummondville",
+    "telephone": "819 472-1890"
   },
   "La Sainte Paix": {
     "site_web": "https://lasaintepaix.ca",
@@ -3137,10 +3074,10 @@
     "courriel": "clubnautiquedelabatture@sogetel.net"
   },
   "Parc écomaritime de l'Anse-du-Port - Passerelles de Nicolet et Centre d'interprétation": {
-    "site_web": "http://parceco.ca",
-    "adresse": "5000, ch. du Lac du Caribou, J0T 1J2 Mont-Blanc",
-    "telephone": "819 326-9072",
-    "courriel": "info@parceco.ca"
+    "site_web": "https://nicolet.ca/fr/repertoire/1666/parc-ecomaritime-de-l-anse-du-port-passerelle",
+    "adresse": "chemin du Fleuve Ouest, J3T 1E5 Nicolet",
+    "telephone": "819 293-6901",
+    "ville": "Nicolet"
   },
   "Aquaparc H2O": {
     "site_web": "https://aquaparch2o.com",
@@ -3391,18 +3328,11 @@
     "description_hi": "मलार्टिक की बेलवेडेरे पार्क शानदार दृश्यों के प्रेमियों के लिए अनिवार्य है। ऊंचाई पर स्थित, यह एबिटिबी-टेमिस्कामिंग क्षेत्र के अतुलनीय दृश्य प्रदान करती है और परिवार के साथ आराम करने और अविस्मरणीय यादें बनाने के लिए परिपूर्ण है।"
   },
   "Visite de la Mine Canadian Malartic": {
-    "site_web": "http://www.malartic.quebec/developpement-et-tourisme/camping-regional-de-malartic",
-    "adresse": "101 Chemin du Camping, J0Y1Z0 Malartic",
-    "telephone": "819 757-4237",
-    "courriel": "camping@ville.malartic.qc.ca",
-    "description_fr": "Plongez au cœur de l'histoire minière québécoise en visitant la Mine Canadian Malartic, un site captivant qui dévoile les secrets de l'exploitation aurifère. Découvrez les techniques d'extraction, explorez les galeries souterraines et immergez-vous dans le quotidien des mineurs. Une expérience éducative et fascinante pour tous les âges!",
-    "description_en": "Dive into Quebec's mining heritage at Canadian Malartic Mine, a captivating site that reveals the secrets of gold extraction. Discover mining techniques, explore underground galleries, and immerse yourself in the daily life of miners. An educational and fascinating experience for all ages!",
-    "description_es": "Sumérjase en la historia minera de Quebec visitando la Mina Canadian Malartic, un sitio cautivador que revela los secretos de la explotación aurífera. Descubra técnicas de extracción, explore galerías subterráneas e inmérjase en la vida cotidiana de los mineros en una experiencia educativa y fascinante.",
-    "description_de": "Tauchen Sie in die Bergbaugeschichte Québecs ein und besuchen Sie die Canadian Malartic Mine, einen fesselnden Ort, der die Geheimnisse des Goldabbaus enthüllt. Entdecken Sie Extraktionstechniken, erkunden Sie unterirdische Galerien und erleben Sie den Alltag der Bergleute.",
-    "description_pt": "Mergulhe na história mineira de Quebec visitando a Mina Canadian Malartic, um local cativante que revela os segredos da exploração aurífera. Descubra técnicas de extração, explore galerias subterrâneas e mergulhe no dia a dia dos mineiros em uma experiência educativa e fascinante.",
-    "description_ru": "Погрузитесь в историю горнодобычи Квебека, посетив шахту Canadian Malartic, увлекательное место, раскрывающее секреты золотодобычи. Откройте для себя методы добычи, исследуйте подземные галереи и погрузитесь в повседневную жизнь шахтеров.",
-    "description_zh": "访问加拿大马拉蒂矿，沉浸在魁北克的采矿历史中，发现金矿开采的秘密。了解开采技术，探索地下画廊，体验矿工的日常生活，获得教育性和迷人的体验。",
-    "description_hi": "कनाडियन मलार्टिक खान की यात्रा करके क्यूबेक के खनन इतिहास में डूबें, जो सोने के खनन के रहस्य को उजागर करता है। निष्कर्षण तकनीकें खोजें, भूमिगत दीर्घाओं का अन्वेषण करें और खनिकों के दैनिक जीवन का अनुभव करें।"
+    "site_web": "https://www.museemalartic.qc.ca",
+    "adresse": "650, rue de la Paix, J0Y 1Z0 Malartic",
+    "telephone": "819 757-4677",
+    "description_fr": "La visite de la mine Canadian Malartic, à Malartic en Abitibi-Témiscamingue, est proposée par le Musée minéralogique de Malartic. Elle fait découvrir l'exploitation de cette mine d'or.",
+    "description_en": "The Canadian Malartic mine tour, in Malartic (Abitibi-Témiscamingue), is offered by the Malartic Mineralogical Museum. It shows how this gold mine is operated."
   },
   "Club de golf Malartic": {
     "site_web": "http://www.golfmalartic.com",
@@ -3433,9 +3363,9 @@
     "description_hi": "अमेरिस्पा शेरेटन लावल एक कल्याण मरूद्यान है जहां आप उच्च गुणवत्ता की पेशेवर देखभाल से पुनर्जीवित हो सकते हैं। एक परिष्कृत और शांत वातावरण में, मसाज थेरेपी और सौंदर्य विशेषज्ञों की एक टीम अंतरराष्ट्रीय स्तर पर मान्यता प्राप्त विलासवान उत्पादों के साथ एक अविस्मरणीय विश्राम अनुभव प्रदान करती है।"
   },
   "Immersia Jeux d'évasion (Laval)": {
-    "site_web": "https://evasio.ca",
-    "adresse": "6400 Boulevard Taschereau, J4W 3J2 Brossard",
-    "telephone": "418 687-1250"
+    "site_web": "https://immersia.ca/laval",
+    "adresse": "3065, rue Peugeot, H7L 5C4 Laval",
+    "telephone": "450 687-3888"
   },
   "ReKcrea Sainte-Catherine": {
     "site_web": "https://rekcrea.com",
