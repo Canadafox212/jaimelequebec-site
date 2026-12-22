@@ -1,4 +1,4 @@
-import { bookingSearchUrl, bookingRegionUrl, discovercarsUrl, locationAutoLien, viatorUrl, withSid } from '@/lib/affiliates'
+import { bookingSearchUrl, bookingRegionUrl, discovercarsUrl, locationAutoLien, skipUrl, viatorUrl, withSid } from '@/lib/affiliates'
 import LienAutoDates from '@/components/LienAutoDates'
 
 // Illustrations SVG (couleurs du site : bleu #003087, marine #001a4d, rouge #D42B2B)
@@ -61,14 +61,28 @@ function IllustrationAuto() {
   )
 }
 
+function IllustrationRepas() {
+  return (
+    <svg {...SVG_PROPS}>
+      <rect width="64" height="64" rx="12" fill="#E8EEF8" />
+      <path d="M16 24 H48 L45 52 H19 Z" fill="#003087" />
+      <path d="M25 24 V19 a7 7 0 0 1 14 0 V24" fill="none" stroke="#001a4d" strokeWidth="3" strokeLinecap="round" />
+      <path d="M22 36 H42" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.9" />
+      <circle cx="32" cy="44" r="4" fill="#D42B2B" />
+      <path d="M8 56 H56" stroke="#001a4d" strokeWidth="2.5" strokeLinecap="round" opacity="0.35" />
+    </svg>
+  )
+}
+
 // Encadré « Préparer votre visite » : 3 boutons affiliés en haut de fiche.
 // Chaque bouton porte data-emplacement (lu par AffiliateTracker).
 // Props optionnelles (pages région) : titre, sousTitre, code, hotelHref, viatorTexte, autoHref.
 // Sans elles, rendu et liens des fiches inchangés.
 // Fiches /etab/ : hotelHref remplace aussi le lien Booking par ville (recherche Booking, valable pour toute localité).
 // toutQuebec (page /sites, sans région) : 4 boutons valables pour tout le Québec, emplacements « sites-boutons-… ».
+// repasLivre (fiches de lieux /sites seulement) : bouton Skip « Repas livré » si Skip livre dans la ville.
 // activitesHref (fiches de parcs et réserves Sépaq) : le bouton Activités mène à cette page (non affiliée) au lieu de Viator.
-export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, hotelPageHref, viatorTexte, autoHref, toutQuebec, activitesHref }) {
+export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, hotelPageHref, viatorTexte, autoHref, toutQuebec, activitesHref, repasLivre }) {
   const isFr = lang === 'fr'
   const norm = (s) => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
   const estRegion = code != null
@@ -144,6 +158,19 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
     },
   ]
 
+  // Fiches de lieux seulement : bouton Skip si Skip livre dans la ville (sinon rien)
+  const lienSkip = repasLivre && !estRegion && !toutQuebec ? skipUrl(ville, lang, emp('skip'), slug) : null
+  if (lienSkip) {
+    boutons.push({
+      emplacement: emp('skip'),
+      Icon: IllustrationRepas,
+      label: isFr ? 'Repas livré' : 'Food delivery',
+      mention: 'via Skip',
+      href: lienSkip,
+    })
+  }
+  const quatreSurFiche = !estRegion && !toutQuebec && boutons.length === 4
+
   return (
     <section className="mb-8 rounded-2xl border border-slate-200 bg-white px-5 py-5 shadow-sm">
       <p className="text-xs font-bold uppercase tracking-widest text-quebec-blue">
@@ -152,7 +179,7 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
       <p className="mt-0.5 mb-4 text-sm text-slate-500">
         {sousTitre ?? (toutQuebec ? (isFr ? 'Au Québec' : 'In Québec') : (isFr ? `à ${ville}` : `in ${ville}`))}
       </p>
-      <div className={estRegion || toutQuebec ? 'grid grid-cols-2 sm:grid-cols-4 gap-3' : 'grid grid-cols-1 sm:grid-cols-3 gap-3'}>
+      <div className={estRegion || toutQuebec ? 'grid grid-cols-2 sm:grid-cols-4 gap-3' : quatreSurFiche ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3' : 'grid grid-cols-1 sm:grid-cols-3 gap-3'}>
         {boutons.map((b) => { const Lien = b.expedia ? LienAutoDates : 'a'; return (
           <Lien
             key={b.emplacement}
@@ -167,7 +194,10 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
             className={`group flex ${estRegion || toutQuebec ? 'flex-col sm:flex-row text-center sm:text-left' : ''} items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 text-base font-semibold text-quebec-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-quebec-blue hover:shadow-md`}
           >
             <b.Icon />
-            <span className="flex-1">{b.label}</span>
+            <span className="flex-1">
+              {b.label}
+              {b.mention && <span className="block text-xs font-normal text-slate-400">{b.mention}</span>}
+            </span>
             <span aria-hidden="true" className="hidden sm:inline pr-1 text-slate-300 transition-colors group-hover:text-quebec-blue">↗</span>
           </Lien>
         ) })}
