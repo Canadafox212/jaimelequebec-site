@@ -1784,8 +1784,8 @@
     "description_hi": "ब्रोमॉन्ट झील का नगरपालिका समुद्र तट उन परिवारों के लिए एक आदर्श गंतव्य है जो विश्राम और पानी के मजे की तलाश कर रहे हैं। एक शानदार प्राकृतिक ढांचे में ताज़ा स्नान का आनंद लें, जो मनोरम परिदृश्य से घिरा हुआ है।"
   },
   "Pumptrack de Waterloo": {
-    "site_web": "https://ville.waterloo.qc.ca/reserve-naturelle",
-    "adresse": "375 Chemin de l'Horizon, J0E 2N0 Waterloo",
+    "site_web": "https://tourismewaterloo.qc.ca/attrait/pumptrack/",
+    "adresse": "350, avenue du Parc, J0E 2N0 Waterloo",
     "telephone": "450 539-2282",
     "description_fr": "Le Pumptrack de Waterloo est un parc de glisse innovant conçu pour les amateurs de vélo, de skateboard et de trottinette. Cette piste ondulante et circulaire offre des sensations palpitantes à tous les niveaux de compétence, du débutant au confirmé. Un lieu dynamique et convivial où s'amuser en famille ou entre amis, parfait pour vivre des moments d'adrénaline et de plaisir en plein air.",
     "description_en": "Waterloo's Pumptrack is an innovative action sports park designed for cycling, skateboarding, and scooter enthusiasts. This rolling, circular track delivers thrilling sensations for all skill levels, from beginners to advanced riders. A vibrant and welcoming destination where you can have fun with family or friends, perfect for experiencing adrenaline-pumping moments and outdoor enjoyment.",
@@ -1794,7 +1794,8 @@
     "description_pt": "O Pumptrack de Waterloo é um parque de deslizamento inovador projetado para amantes de bicicleta, skate e patinete. Esta pista ondulante e circular oferece sensações emocionantes para todos os níveis, em um lugar dinâmico e acolhedor para aproveitar em família ou com amigos.",
     "description_ru": "Пумптрек Ватерлоо — это инновационный скейт-парк для любителей велосипедов, скейтбордов и самокатов. Эта волнистая круглая трасса предлагает адреналин для всех уровней подготовки в динамичной и дружелюбной атмосфере.",
     "description_zh": "沃特卢泵道是为自行车、滑板和滑板车爱好者设计的创新滑行公园。这条波浪形循环赛道为所有技能水平提供刺激的体验，是与家人或朋友享受乐趣的理想动感场所。",
-    "description_hi": "वाटरलू पंपट्रैक साइकिल, स्केटबोर्ड और स्कूटर प्रेमियों के लिए डिजाइन की गई एक नवीन स्किड पार्क है। यह लहरदार गोलाकार ट्रैक सभी स्तरों के लिए रोमांचक अनुभव प्रदान करता है।"
+    "description_hi": "वाटरलू पंपट्रैक साइकिल, स्केटबोर्ड और स्कूटर प्रेमियों के लिए डिजाइन की गई एक नवीन स्किड पार्क है। यह लहरदार गोलाकार ट्रैक सभी स्तरों के लिए रोमांचक अनुभव प्रदान करता है।",
+    "ville": "Waterloo"
   },
   "Parc Écoforestier de Johnville": {
     "site_web": "https://naturecantonsdelest.ca",
