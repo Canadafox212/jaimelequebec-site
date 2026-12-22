@@ -249,7 +249,7 @@ export default async function AttractionPage({ params }) {
           {summary}
         </p>
 
-        <PreparerVisite slug={slug} ville={ville} lat={loc.latitude} lng={loc.longitude} region={loc.region_touristique} lang={lang} activitesHref={pageSepaqParcOuReserve(contact?.site_web)} />
+        <PreparerVisite slug={slug} ville={ville} lat={loc.latitude} lng={loc.longitude} region={loc.region_touristique} lang={lang} activitesHref={pageSepaqParcOuReserve(contact?.site_web)} repasLivre />
 
         {/* Boutons d'action : partage + road trip */}
         <div className="mb-8 flex flex-wrap gap-3 items-center">
