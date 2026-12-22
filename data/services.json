@@ -229,10 +229,9 @@
       "site_web": true,
       "courriel": false
     },
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
+    "site_web": "https://parcsregionaux.org",
+    "adresse": "101, rue Théophile-Gauthier, J0K 2B0 Saint-Côme",
+    "telephone": "1 866 266-2730",
     "description_es": "El Parque Regional de la Chute-à-Bull es un destino ideal para combinar senderismo, naturaleza y descubrimiento del patrimonio local. Sus senderos peatonales de aproximadamente 7 km son accesibles a todos y revelan elementos de la historia de la tala de troncos, una réplica del puente cubierto local y una cascada de 18 metros. En invierno, los raqueteros pueden admirar la cascada congelada en un paisaje mágico. El parque también ofrece cuatro refugios para estancias prolongadas y conecta con el Sendero Nacional.",
     "description_de": "Das Naturschutzgebiet Chute-à-Bull ist ein ideales Ziel zur Kombination von Wandern, Natur und Erkundung des lokalen Kulturerbes. Seine etwa 7 km langen Fußwege sind für alle zugänglich und zeigen Holzschlag-Geschichte, eine Nachbildung der örtlichen überdachten Brücke und einen 18-Meter-Wasserfall. Im Winter können Schneeschuhgeher den gefrorenen Wasserfall in einer magischen Landschaft bewundern. Der Park bietet auch vier Schutzhütten und verbindet sich mit dem Nationalweg.",
     "description_pt": "O Parque Regional de la Chute-à-Bull é um destino ideal para combinar caminhadas, natureza e descoberta do patrimônio local. Seus percursos de pedestres de aproximadamente 7 km são acessíveis a todos e revelam elementos da história do corte de troncos, uma réplica da ponte coberta local e uma queda d'água de 18 metros. No inverno, os praticantes de raquetes podem admirar a cachoeira congelada em uma paisagem mágica. O parque também oferece quatro abrigos para estadias prolongadas e se conecta com a Trilha Nacional.",
@@ -812,18 +811,13 @@
     "courriel": "p.paysa@globetrotter.net"
   },
   "Parc régional de la rivière Mitis": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Le Parc régional de la rivière Mitis est une destination idéale pour les amateurs de nature et d'aventure en plein air. Avec ses deux secteurs accueillants à Val-David et Val-Morin, ce parc offre des activités variées pour toute la famille. Venez explorer ses sentiers, profiter de ses paysages magnifiques et vous ressourcer loin du quotidien.",
-    "description_en": "The Parc régional de la rivière Mitis is an ideal destination for nature lovers and outdoor adventure enthusiasts. With its two welcoming sectors in Val-David and Val-Morin, this park offers varied activities for the whole family. Come explore its trails, enjoy its stunning landscapes, and recharge away from the daily grind.",
-    "description_es": "El Parque Regional de la Riviera Mitis es un destino ideal para amantes de la naturaleza y aventura al aire libre. Con dos sectores acogedores en Val-David y Val-Morin, este parque ofrece actividades variadas para toda la familia.",
-    "description_de": "Der Regionalpark Mitis River ist ein ideales Ziel für Natur- und Outdoor-Abenteuer-Liebhaber. Mit zwei einladenden Sektoren in Val-David und Val-Morin bietet dieser Park verschiedene Aktivitäten für die ganze Familie.",
-    "description_pt": "O Parque Regional do Rio Mitis é um destino ideal para amantes da natureza e aventura ao ar livre. Com dois setores acolhedores em Val-David e Val-Morin, este parque oferece atividades variadas para toda a família.",
-    "description_ru": "Региональный парк реки Митис - идеальное место для любителей природы и приключений на открытом воздухе. С двумя приветливыми секторами в Вал-Давид и Вал-Морин этот парк предлагает разнообразные мероприятия для всей семьи.",
-    "description_zh": "米蒂斯河区域公园是自然爱好者和户外冒险爱好者的理想目的地。在瓦尔-大卫和瓦尔-莫林有两个热情的区域，这个公园为全家提供多种活动。",
-    "description_hi": "मिटिस रिवर क्षेत्रीय पार्क प्रकृति और बाहरी रोमांच प्रेमियों के लिए एक आदर्श गंतव्य है। वाल-डेविड और वाल-मोरिन में दो स्वागत वाले क्षेत्रों के साथ, यह पार्क पूरे परिवार के लिए विभिन्न गतिविधियां प्रदान करता है।"
+    "site_web": "https://www.parcregionalrivieremitis.org",
+    "adresse": "900, route de la Mer, G0J 2L0 Sainte-Flavie",
+    "telephone": "418 775-7987",
+    "courriel": "info@parcregionalrivieremitis.org",
+    "description_fr": "Le parc régional de la rivière Mitis couvre plus de 300 km², des monts Notre-Dame jusqu'au fleuve Saint-Laurent. On y trouve des sentiers, de l'observation de la faune, de la pêche et du camping. L'accueil est à Sainte-Flavie.",
+    "description_en": "Parc régional de la rivière Mitis covers more than 300 km², from the Notre-Dame Mountains down to the St. Lawrence River. It offers trails, wildlife watching, fishing and camping. The welcome centre is in Sainte-Flavie.",
+    "ville": "Sainte-Flavie"
   },
   "Jardins de Métis": {
     "site_web": "https://jardinsdemetis.com/en/eat",
@@ -2153,18 +2147,12 @@
     "description_hi": "Joliette और Saint-Roch-de-l'Achigan में दो अत्याधुनिक वर्चुअल गोल्फ सेंटर की खोज करें। 8 immersive स्क्रीन और पेशेवर प्रशिक्षण केंद्र के साथ।"
   },
   "Randonnée pédestre - Parc régional des Sept-Chutes": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Découvrez le Parc régional des Sept-Chutes, un havre de nature idéal pour les amateurs de randonnée pédestre. Avec ses deux secteurs accueillants à Val-David et Val-Morin, ce parc offre des sentiers variés à travers des paysages enchanteurs des Laurentides. Que vous soyez débutant ou expérimenté, venez explorer ses forêts verdoyantes et profiter d'une expérience authentique en plein air.",
-    "description_en": "Explore the Regional Park of Sept-Chutes, a natural sanctuary perfect for hiking enthusiasts. With two welcoming sectors in Val-David and Val-Morin, this park features diverse trails through the enchanting landscapes of the Laurentians. Whether you're a beginner or experienced hiker, come discover its lush forests and enjoy an authentic outdoor experience.",
-    "description_es": "Descubre el Parque regional des Sept-Chutes, un refugio para amantes del senderismo con dos sectores en Val-David y Val-Morin. Ofrece senderos variados a través de paisajes encantadores de los Laurentides, ideales para principiantes y experimentados.",
-    "description_de": "Entdecke den Regionalpark Sept-Chutes mit Wanderwegen in Val-David und Val-Morin. Bietet abwechslungsreiche Pfade durch die wunderschöne Landschaft der Laurentiden für alle Niveaus.",
-    "description_pt": "Descubra o Parque regional des Sept-Chutes com trilhas em Val-David e Val-Morin. Oferece caminhos variados através de paisagens encantadoras dos Laurentidas para todos os níveis.",
-    "description_ru": "Откройте региональный парк Sept-Chutes с тропами в Val-David и Val-Morin. Предлагает разнообразные маршруты через красивые пейзажи Лаврентиды для всех уровней.",
-    "description_zh": "探索Sept-Chutes地区公园，在Val-David和Val-Morin设有步道。提供通过Laurentides迷人景观的各种路线，适合所有水平。",
-    "description_hi": "Sept-Chutes क्षेत्रीय पार्क की खोज करें जिसमें Val-David और Val-Morin में ट्रेल्स हैं। Laurentides की मनोरम परिदृश्य के माध्यम से सभी स्तरों के लिए विभिन्न मार्ग प्रदान करता है।"
+    "site_web": "https://parcsregionaux.org",
+    "adresse": "4031, chemin Brassard Sud (route 131), J0K 3N0 Saint-Zénon",
+    "telephone": "450 884-0484",
+    "description_fr": "Le parc régional des Sept-Chutes, à Saint-Zénon en Lanaudière, offre des sentiers pédestres aux paysages variés et des points de vue parmi les plus beaux de la Matawinie. Il est ouvert toute l'année, avec la raquette en hiver et le kayak récréatif.",
+    "description_en": "Parc régional des Sept-Chutes, in Saint-Zénon (Lanaudière), offers hiking trails through varied landscapes and some of the finest viewpoints in the Matawinie area. It is open year-round, with snowshoeing in winter and recreational kayaking.",
+    "ville": "Saint-Zénon"
   },
   "Arbraska Rawdon": {
     "site_web": "http://arbraska.com/parc/chauveau",
@@ -2392,32 +2380,19 @@
     "description_hi": "Au Canot Volant एक 18 साल से अधिक समय से स्थापित साहसिक कंपनी है जो सुंदर L'Assomption नदी पर कनो और कयाकिंग अभियान में विशेषज्ञता रखती है। यह सभी उम्र और स्तरों के लिए अनुकूलित पैकेज प्रदान करता है जहां सुरक्षा और गुणवत्ता प्रत्येक अनुभव के केंद्र में है।"
   },
   "Parc régional du Lac Taureau / Croisière sur le Lac Taureau et Lac Archambault": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Découvrez la magie des lacs Taureau et Archambault lors d'une croisière inoubliable dans les Laurentides. Le Parc régional du Lac Taureau vous invite à explorer ses eaux cristallines et ses paysages naturels spectaculaires. Une expérience parfaite pour se reconnecter avec la nature et créer des souvenirs durables en famille ou entre amis.",
-    "description_en": "Experience the magic of Lakes Taureau and Archambault on an unforgettable cruise through the Laurentians. Regional Park Lake Taureau welcomes you to explore crystal-clear waters and spectacular natural landscapes. A perfect experience to reconnect with nature and create lasting memories with family and friends.",
-    "description_es": "Descubra la magia de los lagos Taureau y Archambault en un crucero inolvidable en los Laurentides. El Parque Regional del Lago Taureau invita a explorar sus aguas cristalinas y paisajes naturales espectaculares.",
-    "description_de": "Entdecken Sie die Magie der Seen Taureau und Archambault auf einer unvergesslichen Kreuzfahrt in den Laurentides. Der Regionalpark Lac Taureau lädt Sie ein, seine kristallklaren Gewässer und spektakulären Naturlandschaften zu erkunden.",
-    "description_pt": "Descubra a magia dos lagos Taureau e Archambault em um cruzeiro inesquecível nas Laurentides. O Parque Regional do Lago Taureau convida você a explorar suas águas cristalinas e paisagens naturais espetaculares.",
-    "description_ru": "Откройте магию озер Торо и Аршамбо в незабываемом круизе по Лаврентидам. Региональный парк озера Торо приглашает вас исследовать его кристально чистые воды и спектакулярные природные ландшафты.",
-    "description_zh": "在劳伦琴地区的难忘游轮之旅中发现托罗湖和阿尔尚博湖的魔力。托罗湖区域公园邀请您探索其清澈的水域和壮观的自然景观。",
-    "description_hi": "लॉरेंटियन्स में एक अविस्मरणीय क्रूज़ पर ताउरो और आर्चाम्बॉल्ट झीलों की जादू की खोज करें। टाउरो झील क्षेत्रीय पार्क आपको इसके क्रिस्टल स्पष्ट जल और दर्शनीय प्राकृतिक परिदृश्य की खोज करने के लिए आमंत्रित करता है।"
+    "site_web": "https://parcsregionaux.org",
+    "adresse": "8000, chemin Manawan, J0K 3B0 Saint-Michel-des-Saints",
+    "telephone": "450 834-7750",
+    "description_fr": "Le parc régional du Lac Taureau, à Saint-Michel-des-Saints en Lanaudière, entoure un grand réservoir parsemé d'îles et de plages de sable. On peut y faire une croisière à bord du bateau-mouche Saindon, qui propose trois croisières thématiques.",
+    "description_en": "Parc régional du Lac Taureau, in Saint-Michel-des-Saints (Lanaudière), surrounds a large reservoir dotted with islands and sandy beaches. Visitors can take a cruise aboard the Saindon tour boat, which offers three themed cruises.",
+    "ville": "Saint-Michel-des-Saints"
   },
   "Raquette - Parc régional de la Chute-à-Bull": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Raquette est votre porte d'entrée pour explorer le magnifique Parc régional de la Chute-à-Bull. Avec ses deux secteurs à Val-David et Val-Morin, cet établissement offre un accès privilégié à la nature laurentienne, idéal pour les randonneurs et amateurs de plein air. Venez découvrir des paysages spectaculaires et respirer l'air pur des Laurentides.",
-    "description_en": "Raquette is your gateway to discovering the stunning Parc régional de la Chute-à-Bull. With two locations in Val-David and Val-Morin, this establishment provides easy access to the Laurentian wilderness, perfect for hikers and outdoor enthusiasts. Come experience breathtaking landscapes and embrace the fresh mountain air of the Laurentians.",
-    "description_es": "Raquette es su puerta de entrada para explorar el magnífico Parque Regional de Chute-à-Bull. Con dos sectores en Val-David y Val-Morin, ofrece acceso privilegiado a la naturaleza de Laurentides, ideal para senderistas y aficionados al aire libre.",
-    "description_de": "Raquette ist Ihr Eingangstor zur Erkundung des herrlichen Regionalparks Chute-à-Bull. Mit zwei Sektoren in Val-David und Val-Morin bietet es privilegierten Zugang zur Laurentian-Natur, ideal für Wanderer und Outdoor-Enthusiasten.",
-    "description_pt": "Raquette é sua porta de entrada para explorar o magnífico Parque Regional de Chute-à-Bull. Com dois setores em Val-David e Val-Morin, oferece acesso privilegiado à natureza de Laurentides, ideal para caminhantes e entusiastas do ar livre.",
-    "description_ru": "Raquette — ваш вход для исследования великолепного регионального парка Chute-à-Bull. С двумя секторами в Val-David и Val-Morin он предлагает привилегированный доступ к природе Лаврентид, идеально подходит для пешеходов и любителей активного отдыха.",
-    "description_zh": "Raquette是您探索宏伟的Chute-à-Bull区域公园的门户。在Val-David和Val-Morin拥有两个部门，提供对劳伦琴自然的特权访问，非常适合登山者和户外爱好者。",
-    "description_hi": "रैकेट आपका शानदार Chute-à-Bull क्षेत्रीय पार्क की खोज के लिए प्रवेश द्वार है। Val-David और Val-Morin में दो सेक्टरों के साथ, यह लॉरेंटियन प्रकृति तक विशेषाधिकार पहुंच प्रदान करता है, पैदल यात्रियों और बाहरी उत्साही के लिए आदर्श।"
+    "site_web": "https://parcsregionaux.org",
+    "adresse": "101, rue Théophile-Gauthier, J0K 2B0 Saint-Côme",
+    "telephone": "1 866 266-2730",
+    "description_fr": "En hiver, les sentiers du parc régional de la Chute-à-Bull, à Saint-Côme en Lanaudière, se parcourent en raquette jusqu'à une chute d'environ 18 mètres, figée par le froid. Le parc est ouvert toute l'année et compte un belvédère.",
+    "description_en": "In winter, the trails of Parc régional de la Chute-à-Bull, in Saint-Côme (Lanaudière), can be explored on snowshoes, leading to a waterfall about 18 metres high, frozen by the cold. The park is open year-round and has a lookout."
   },
   "Environnement Faucon (Tremblant)": {
     "site_web": "https://www.tremblant.ca/fr-ca/quoi-faire/activites/parc-plage",
@@ -2532,18 +2507,11 @@
     "courriel": "info@belleneige.com"
   },
   "Parc régional de la Rivière-du-Nord": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Le Parc régional de la Rivière-du-Nord est une destination idéale pour les amoureux de la nature et des activités de plein air. Réparti sur deux secteurs accueillants à Val-David et Val-Morin, ce parc offre une vaste gamme d'expériences en montagne : randonnée pédestre, vélo, observation de la faune et détente en forêt. C'est le lieu parfait pour s'évader du quotidien et découvrir la beauté sauvage des Laurentides.",
-    "description_en": "The Parc régional de la Rivière-du-Nord is an ideal destination for nature lovers and outdoor enthusiasts. Spread across two welcoming sectors in Val-David and Val-Morin, this park offers a wide range of mountain experiences: hiking, biking, wildlife observation, and forest relaxation. It's the perfect place to escape the everyday and discover the wild beauty of the Laurentians.",
-    "description_es": "El Parque Regional de Rivière-du-Nord es un destino ideal para amantes de la naturaleza y actividades al aire libre. Distribuido en dos sectores en Val-David y Val-Morin, ofrece una amplia gama de experiencias en montaña: senderismo, ciclismo, observación de fauna y relajación en bosque.",
-    "description_de": "Der Regionalpark Rivière-du-Nord ist ein ideales Ziel für Naturliebhaber und Outdoor-Aktivitäten. Mit zwei Sektoren in Val-David und Val-Morin bietet er ein breites Spektrum an Bergerlebnissen: Wandern, Radfahren, Wildtierbeobachtung und Waldentspannung.",
-    "description_pt": "O Parque Regional de Rivière-du-Nord é um destino ideal para amantes da natureza e atividades ao ar livre. Distribuído em dois setores em Val-David e Val-Morin, oferece uma ampla gama de experiências em montanha: caminhadas, ciclismo, observação de fauna e relaxamento em floresta.",
-    "description_ru": "Региональный парк Rivière-du-Nord — идеальное направление для любителей природы и активного отдыха. С двумя секторами в Val-David и Val-Morin он предлагает широкий спектр горных впечатлений: пешие прогулки, велоспорт, наблюдение за дикой природой и лесной отдых.",
-    "description_zh": "Rivière-du-Nord区域公园是自然爱好者和户外活动的理想目的地。分布在Val-David和Val-Morin的两个部门，提供广泛的山地体验：登山、骑自行车、野生动物观察和森林放松。",
-    "description_hi": "Rivière-du-Nord क्षेत्रीय पार्क प्रकृति प्रेमियों और आउटडोर गतिविधियों के लिए एक आदर्श गंतव्य है। Val-David और Val-Morin में दो सेक्टरों में वितरित, यह व्यापक पर्वत अनुभव प्रदान करता है: लंबी पैदल यात्रा, बाइकिंग, वन्यजीव अवलोकन और वन विश्राम।"
+    "site_web": "http://parcrivieredunord.ca",
+    "adresse": "750, chemin de la Rivière-du-Nord, J7Y 5G2 Saint-Jérôme",
+    "telephone": "450 431-1676",
+    "description_fr": "Le parc régional de la Rivière-du-Nord, à Saint-Jérôme dans les Laurentides, est reconnu pour son paysage culturel patrimonial. Ouvert en toutes saisons, il offre des sentiers d'interprétation qui mènent aux chutes Wilson et aux vestiges d'une ancienne usine de pâte.",
+    "description_en": "Parc régional de la Rivière-du-Nord, in Saint-Jérôme (Laurentians), is known for its heritage cultural landscape. Open in every season, it has interpretation trails leading to Wilson Falls and the remains of a former pulp mill."
   },
   "Centre d'amusement Mégamaze (St-Jérôme)": {
     "site_web": "https://www.megamaze.com/megamaze-blainville",
@@ -2598,18 +2566,11 @@
     "description_hi": "80 साल से अधिक समय से, Ski Chantecler लॉरेंशिएन्स में एक अनिवार्य स्थान है जहाँ बड़े और छोटे इसके स्वागत पूर्ण ढलानों पर स्की करते हैं। आधुनिक सुविधाओं और शुरुआती स्कीयर के लिए आदर्श प्रसिद्ध जादुई कालीन के साथ, स्टेशन एक आरामदायक सर्दियों का अनुभव प्रदान करता है।"
   },
   "Parc régional Sainte-Agathe-des-Monts": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Le Parc régional Sainte-Agathe-des-Monts est une destination incontournable pour les amoureux de la nature. Avec ses deux secteurs accueillants à Val-David et Val-Morin, le parc offre des expériences inoubliables au cœur des Laurentides. Que vous cherchiez la détente, l'aventure en plein air ou simplement une pause ressourçante loin du quotidien, ce parc saura séduire tous les visiteurs.",
-    "description_en": "The Sainte-Agathe-des-Monts Regional Park is a must-visit destination for nature lovers. With two welcoming sectors in Val-David and Val-Morin, the park offers unforgettable experiences in the heart of the Laurentians. Whether you're seeking relaxation, outdoor adventure, or simply a rejuvenating escape from everyday life, this park will captivate all visitors.",
-    "description_es": "El Parque Regional Sainte-Agathe-des-Monts es un destino imprescindible para los amantes de la naturaleza. Con sus dos sectores acogedores en Val-David y Val-Morin, el parque ofrece experiencias inolvidables en el corazón de los Laurentides.",
-    "description_de": "Der Regionalpark Sainte-Agathe-des-Monts ist ein Muss für Naturliebhaber. Mit seinen zwei freundlichen Sektoren in Val-David und Val-Morin bietet der Park unvergessliche Erlebnisse im Herzen der Laurentiden.",
-    "description_pt": "O Parque Regional Sainte-Agathe-des-Monts é um destino imprescindível para os amantes da natureza. Com seus dois setores acolhedores em Val-David e Val-Morin, o parque oferece experiências inesquecíveis no coração dos Laurentides.",
-    "description_ru": "Региональный парк Сент-Агат-де-Мон - это обязательное место назначения для любителей природы. С двумя дружелюбными секторами в Валь-Давиде и Валь-Морене парк предлагает незабываемые впечатления в сердце Лаврентид.",
-    "description_zh": "圣阿加特蒙特地区公园是自然爱好者的必去目的地。拥有位于Val-David和Val-Morin两个热情的景区，该公园在劳伦琴地区的中心提供难忘的体验。",
-    "description_hi": "Parc régional Sainte-Agathe-des-Monts प्रकृति प्रेमियों के लिए एक अनिवार्य गंतव्य है। Val-David और Val-Morin में इसके दो स्वागत पूर्ण क्षेत्रों के साथ, पार्क लॉरेंशिएन्स के दिल में अविस्मरणीय अनुभव प्रदान करता है।"
+    "site_web": "https://parcregionalsadm.com",
+    "adresse": "2, chemin du Lac-des-Sables, J8C 2Z7 Sainte-Agathe-des-Monts",
+    "telephone": "819 324-0482",
+    "description_fr": "Le parc régional Sainte-Agathe-des-Monts, dans les Laurentides, est ouvert toute l'année. On y pratique la randonnée, les sports nautiques, le ski de fond et la raquette, et on peut y dormir en camping ou en prêt-à-camper.",
+    "description_en": "Parc régional Sainte-Agathe-des-Monts, in the Laurentians, is open year-round. Visitors come for hiking, water sports, cross-country skiing and snowshoeing, and can stay overnight at its campground or in ready-to-camp units."
   },
   "Tyroparc": {
     "site_web": "http://www.tyroparc.com/fr",
@@ -2955,18 +2916,11 @@
     "description_hi": "स्टैंडन ट्रेल्स आपको क्यूबेक की प्रकृति की पूर्ण महिमा का पता लगाने के लिए आमंत्रित करते हैं। यह आश्रय स्थल सभी स्तरों के हाइकर्स के लिए आदर्श अच्छी तरह से चिह्नित पगडंडियां प्रदान करता है, जो मनोरम वन परिदृश्य और समृद्ध स्थानीय वन्यजीव प्रदान करता है।"
   },
   "Parc régional des Appalaches": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Le Parc régional des Appalaches est une destination nature incontournable pour les amateurs de plein air. Avec ses deux secteurs distincts à Val-David et Val-Morin, il offre des sentiers de randonnée magnifiques, des paysages forestiers enchanteurs et des activités variées selon les saisons. Venez découvrir la beauté sauvage des Laurentides et créer des souvenirs inoubliables en famille ou entre amis.",
-    "description_en": "The Parc régional des Appalaches is a must-visit outdoor destination for nature enthusiasts. With two distinct sectors in Val-David and Val-Morin, it offers stunning hiking trails, enchanting forest landscapes, and varied seasonal activities. Come explore the wild beauty of the Laurentians and create unforgettable memories with family and friends.",
-    "description_es": "El Parque Regional de los Apalaches es un destino natural imprescindible para los amantes del aire libre. Con dos sectores distintos en Val-David y Val-Morin, ofrece hermosos senderos de senderismo, paisajes forestales encantadores y actividades variadas según las estaciones.",
-    "description_de": "Der Appalachian Regional Park ist ein unverzichtbares Naturziel für Outdoor-Enthusiasten. Mit zwei unterschiedlichen Sektoren in Val-David und Val-Morin bietet er wunderbare Wanderwege, bezaubernde Waldlandschaften und vielfältige saisonale Aktivitäten.",
-    "description_pt": "O Parque Regional dos Apalaches é um destino natural imprescindível para os amantes do ar livre. Com dois setores distintos em Val-David e Val-Morin, oferece belas trilhas de caminhada, paisagens florestais encantadoras e atividades variadas conforme as estações.",
-    "description_ru": "Региональный парк Аппалачей - это необходимое природное направление для любителей активного отдыха. С двумя отдельными секторами в Вал-Дэвид и Вал-Морин, он предлагает прекрасные пешеходные тропы, очаровательные лесные пейзажи и разнообразные сезонные развлечения.",
-    "description_zh": "阿巴拉契亚地区公园是户外爱好者必去的自然目的地。它在瓦尔-大卫和瓦尔-莫林有两个不同的区域，提供美丽的登山步道、迷人的森林景观和随季节变化的各种活动。",
-    "description_hi": "अप्पलाचियन क्षेत्रीय पार्क आउटडोर प्रेमियों के लिए एक आवश्यक प्राकृतिक गंतव्य है। वाल-डेविड और वाल-मोरिन में दो अलग-अलग क्षेत्रों के साथ, यह सुंदर लंबी पैदल यात्रा की पगडंडियां, मनोरम वन परिदृश्य और मौसमी गतिविधियाँ प्रदान करता है।"
+    "site_web": "http://www.parcappalaches.com",
+    "adresse": "105, rue Principale, G0R 3L0 Sainte-Lucie-de-Beauregard",
+    "telephone": "418 223-3423",
+    "description_fr": "Le parc régional des Appalaches compte plusieurs secteurs et environ 140 km de sentiers de randonnée, avec des lacs, des rivières et des belvédères en montagne. Ouvert toute l'année, il se découvre à pied, en kayak ou en raquette. L'accueil est à Sainte-Lucie-de-Beauregard.",
+    "description_en": "Parc régional des Appalaches has several sectors and about 140 km of hiking trails, with lakes, rivers and mountain lookouts. Open year-round, it can be explored on foot, by kayak or on snowshoes. The welcome centre is in Sainte-Lucie-de-Beauregard."
   },
   "Les Sentiers de l'inconnu": {
     "site_web": "https://lessentiers.net",
@@ -3255,32 +3209,18 @@
     "description_hi": "मॉन्ट एपिक की खोज करें, जो क्यूबेक केंद्र के सेंट-पिएरे-बैप्टिस्ट में स्थित एक गतिशील बाहरी गंतव्य है। यह स्वागत करने वाला स्थान पूरे साल गतिविधियों की पेशकश करता है, विशेष रूप से माउंटेन बाइकिंग पर जोर देता है।"
   },
   "Parc régional des Grandes-Coulées / Ornithologie, mycologie et observation de la flore": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Le Parc régional des Grandes-Coulées est un havre naturel idéal pour les amoureux de la nature et les observateurs avisés. Explorez ses sentiers à travers deux secteurs distincts où vous pourrez observer les oiseaux, découvrir les champignons et admirer une flore riche et diversifiée. Un refuge parfait pour une escapade éducative et ressourçante en plein cœur des Laurentides.",
-    "description_en": "Regional Park of Grandes-Coulées is a natural haven perfect for nature lovers and keen observers. Explore its trails across two distinct sectors where you can spot birds, discover mushrooms, and admire rich and diverse flora. An ideal retreat for an educational and rejuvenating getaway in the heart of the Laurentians.",
-    "description_es": "El Parque Regional de Grandes-Coulées es un refugio natural ideal para amantes de la naturaleza y observadores dedicados. Explore sus senderos donde podrá observar aves, descubrir hongos y admirar una flora rica y diversa en el corazón de los Laurentides.",
-    "description_de": "Der Regionalpark Grandes-Coulées ist ein Naturschutzgebiet ideal für Naturliebhaber und engagierte Beobachter. Erkunden Sie seine Wege, wo Sie Vögel beobachten, Pilze entdecken und eine reichhaltige Flora im Herzen der Laurentiden bewundern können.",
-    "description_pt": "O Parque Regional das Grandes-Coulées é um refúgio natural ideal para amantes da natureza e observadores dedicados. Explore seus trilhos onde poderá observar aves, descobrir cogumelos e admirar uma flora rica e diversa no coração dos Laurentides.",
-    "description_ru": "Региональный парк Гран-Кулез - это природный рай для любителей природы и внимательных наблюдателей. Исследуйте его тропы, где вы сможете наблюдать птиц, открывать грибы и восхищаться богатой флорой в сердце Лаврентид.",
-    "description_zh": "大溪谷地区公园是自然爱好者和敏锐观察者的理想自然避风港。探索其步道，在这里您可以观察鸟类、发现蘑菇并欣赏劳伦琴地区中心丰富多样的植物群。",
-    "description_hi": "ग्रांडेस-कूलीज क्षेत्रीय पार्क प्रकृति प्रेमियों और समर्पित पर्यवेक्षकों के लिए एक आदर्श प्राकृतिक अभयारण्य है। इसके ट्रेल्स की खोज करें जहां आप पक्षियों को देख सकते हैं, मशरूम की खोज कर सकते हैं और लॉरेंटियन्स के दिल में समृद्ध वनस्पतियों की प्रशंसा कर सकते हैं।"
+    "site_web": "https://www.parcdesgrandescoulees.com",
+    "telephone": "819 621-1333",
+    "courriel": "info@parcdesgrandescoulees.com",
+    "description_fr": "Le parc régional des Grandes-Coulées, au Centre-du-Québec, compte deux secteurs : la Forêt ancienne, à Plessisville, et la Grande tourbière de Villeroy. On y observe les oiseaux, les champignons et la flore.",
+    "description_en": "Parc régional des Grandes-Coulées, in Centre-du-Québec, has two sectors: the Old Forest in Plessisville and the Grande tourbière de Villeroy peat bog. Visitors come to watch birds and to observe mushrooms and plant life."
   },
   "Parc régional des Grandes-Coulées / Randonnée dans le secteur de la Forêt ancienne": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Explorez le Parc régional des Grandes-Coulées et découvrez ses sentiers de randonnée à travers la majestueuse Forêt ancienne. Entre Val-David et Val-Morin, ce havre naturel vous invite à vous immerger dans une nature préservée, où chaque pas révèle la richesse écologique des Laurentides. Un refuge idéal pour les amoureux de plein air en quête d'authenticité.",
-    "description_en": "Discover the Regional Park of Grandes-Coulées and explore its hiking trails through the majestic Ancient Forest. Nestled between Val-David and Val-Morin, this natural sanctuary invites you to immerse yourself in pristine wilderness where every step unveils the ecological richness of the Laurentians. An ideal retreat for outdoor enthusiasts seeking authenticity.",
-    "description_es": "Explore el Parque Regional de Grandes-Coulées y descubra sus senderos de senderismo a través del majestuoso Bosque Antiguo. Entre Val-David y Val-Morin, este refugio natural lo invita a sumergirse en la naturaleza preservada de los Laurentides.",
-    "description_de": "Erkunden Sie den Regionalpark Grandes-Coulées und entdecken Sie seine Wanderwege durch den majestätischen Alten Wald. Zwischen Val-David und Val-Morin lädt Sie dieses Naturschutzgebiet ein, sich in die erhaltene Natur der Laurentiden einzutauchen.",
-    "description_pt": "Explore o Parque Regional das Grandes-Coulées e descubra seus trilhos de caminhada através da majestosa Floresta Antiga. Entre Val-David e Val-Morin, este refúgio natural o convida a se imergir na natureza preservada dos Laurentides.",
-    "description_ru": "Исследуйте Региональный парк Гран-Кулез и откройте его тропы для пеших прогулок через величественный Древний лес. Между Валь-Давидом и Валь-Морином этот природный рай приглашает вас погрузиться в сохраненную природу Лаврентид.",
-    "description_zh": "探索大溪谷地区公园，发现穿过雄伟古林的登山步道。在瓦尔-戴维德和瓦尔-莫林之间，这个自然避风港邀请您沉浸在劳伦琴地区保存完好的自然中。",
-    "description_hi": "ग्रांडेस-कूलीज क्षेत्रीय पार्क की खोज करें और प्राचीन वन के माध्यम से इसके लंबी पैदल यात्रा ट्रेल्स की खोज करें। वाल-डेविड और वाल-मोरिन के बीच, यह प्राकृतिक अभयारण्य आपको लॉरेंशियन के संरक्षित प्रकृति में डूबने के लिए आमंत्रित करता है।"
+    "site_web": "https://www.parcdesgrandescoulees.com",
+    "telephone": "819 621-1333",
+    "courriel": "info@parcdesgrandescoulees.com",
+    "description_fr": "Au parc régional des Grandes-Coulées, à Plessisville, le secteur de la Forêt ancienne offre environ 12 km de sentiers de randonnée, de l'hébergement en nature et des activités pour les familles.",
+    "description_en": "At Parc régional des Grandes-Coulées in Plessisville, the Old Forest sector offers about 12 km of hiking trails, nature accommodation and family activities."
   },
   "Club de golf Plessisville": {
     "site_web": "http://www.golfplessisville.com",
@@ -3297,18 +3237,11 @@
     "description_hi": "बोइस-फ्रैंक्स क्षेत्र के दिल में दो अलग-अलग गोल्फ कोर्स की खोज करें, प्रत्येक अपना अनूठा आकर्षण और चुनौतियां प्रदान करता है। चाहे आप एक अनुभवी गोल्फर हों या एक आरामदायक खेल की तलाश में हों, प्लेसिविल गोल्फ क्लब आपका एक असाधारण प्राकृतिक वातावरण में स्वागत करता है।"
   },
   "Parc régional des Grandes-Coulées / Sortie hivernale en raquette": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Découvrez le Parc régional des Grandes-Coulées, un havre de nature idéal pour vos escapades hivernales en raquette. Avec ses deux secteurs accueillants à Val-David et Val-Morin, ce parc vous invite à explorer des paysages enchanteurs dans une atmosphère paisible et ressourçante. Parfait pour une journée en famille ou entre amis, venez créer des souvenirs inoubliables au cœur de la Laurentie.",
-    "description_en": "Explore the Parc régional des Grandes-Coulées, a nature lover's paradise perfect for winter snowshoeing adventures. With welcoming facilities in both Val-David and Val-Morin, this park invites you to discover enchanting landscapes in a peaceful and rejuvenating setting. Ideal for family outings or time with friends, come create unforgettable memories in the heart of the Laurentians.",
-    "description_es": "Descubre el Parque Regional de Grandes-Coulées, un refugio natural ideal para tus escapadas invernales con raquetas de nieve. Con sus dos sectores acogedores en Val-David y Val-Morin, este parque te invita a explorar paisajes encantadores en una atmósfera tranquila y revitalizante.",
-    "description_de": "Entdecken Sie den Regionalpark Grandes-Coulées, ein Naturschutzgebiet ideal für Ihre Schneeschuh-Winterausflüge. Mit seinen zwei einladenden Sektoren in Val-David und Val-Morin lädt dieser Park Sie ein, bezaubernde Landschaften in einer ruhigen und belebenden Atmosphäre zu erkunden.",
-    "description_pt": "Descubra o Parque Regional das Grandes-Coulées, um refúgio natural ideal para suas escapadas invernais com raquetes de neve. Com seus dois setores acogedores em Val-David e Val-Morin, este parque o convida a explorar paisagens encantadoras em uma atmosfera tranquila e revitalizante.",
-    "description_ru": "Откройте для себя Региональный парк Гран-Кулез, природный рай для ваших зимних снежных прогулок. Со своими двумя гостеприимными секторами в Валь-Давиде и Валь-Морене этот парк приглашает вас исследовать чарующие пейзажи в спокойной и оживляющей атмосфере.",
-    "description_zh": "探索大溪谷地区公园，这是冬季雪鞋登山的理想自然避风港。拥有瓦尔-戴维德和瓦尔-莫林两个温馨的园区，该公园邀请您在宁静和充满活力的氛围中探索迷人的景观。",
-    "description_hi": "ग्रांडेस-कूलीज क्षेत्रीय पार्क की खोज करें, जो सर्दियों में स्नोशू का एक आदर्श प्राकृतिक अभयारण्य है। वाल-डेविड और वाल-मोरिन में दो स्वागत करने वाले सेक्टरों के साथ, यह पार्क आपको एक शांत और पुनरुत्थानकारी वातावरण में आकर्षक परिदृश्यों की खोज के लिए आमंत्रित करता है।"
+    "site_web": "https://www.parcdesgrandescoulees.com",
+    "telephone": "819 621-1333",
+    "courriel": "info@parcdesgrandescoulees.com",
+    "description_fr": "En hiver, le parc régional des Grandes-Coulées, à Plessisville au Centre-du-Québec, se découvre en raquette. Le secteur de la Forêt ancienne compte environ 12 km de sentiers.",
+    "description_en": "In winter, Parc régional des Grandes-Coulées, in Plessisville (Centre-du-Québec), can be explored on snowshoes. The Old Forest sector has about 12 km of trails."
   },
   "Aérosport Les Iles": {
     "site_web": "https://aerosportlesiles.ca",
@@ -3524,18 +3457,12 @@
     "description_hi": "1954 से, कैन डी बोइस कैम्पिंग हेमिंगफोर्ड के दिल में एक प्राधिकृत प्राकृतिक वातावरण में परिवारों का स्वागत करता है। यह शांत आश्रय पारंपरिक झोपड़ियां, मनोरंजक गतिविधियां और पानी के किनारे आराम करने और परिवार की अविस्मरणीय यादें बनाने के लिए आदर्श परिस्थितियां प्रदान करता है।"
   },
   "Parc Régional Saint-Bernard": {
-    "site_web": "http://parcregional.com",
-    "adresse": "1165, ch. du Condor, J0T2N0 Val-David",
-    "telephone": "819 322-6999",
-    "courriel": "parcregional@valdavid.com",
-    "description_fr": "Le Parc Régional Saint-Bernard est une destination nature incontournable des Laurentides, offrant deux secteurs distincts pour explorer la région. Avec ses chalets d'accueil accueillants et ses sentiers pittoresques, le parc invite les visiteurs à découvrir la beauté sauvage du territoire. Que vous soyez amateur de randonnée, de détente en plein air ou de contemplation, c'est l'endroit parfait pour s'évader et se reconnecter avec la nature.",
-    "description_en": "The Saint-Bernard Regional Park is an unmissable natural destination in the Laurentians, featuring two distinct sectors to explore the region. With its welcoming reception chalets and scenic trails, the park invites visitors to discover the wild beauty of the territory. Whether you're a hiking enthusiast, outdoor relaxation lover, or nature admirer, this is the perfect place to escape and reconnect with nature.",
-    "description_es": "El Parque Regional Saint-Bernard es un destino natural imprescindible de los Laurentides, ofreciendo dos sectores distintos para explorar la región. Con cabañas acogedoras y senderos pintorescos, el parque invita a descubrir la belleza salvaje del territorio, ideal para senderismo, detente al aire libre o contemplación.",
-    "description_de": "Der Regionalpark Saint-Bernard ist ein unverzichtbares Naturziel in den Laurentides und bietet zwei unterschiedliche Sektoren zum Erkunden der Region. Mit gastfreundlichen Hütten und malerischen Wanderwegen lädt der Park dazu ein, die wilde Schönheit des Gebiets zu entdecken.",
-    "description_pt": "O Parque Regional Saint-Bernard é um destino natural imprescindível dos Laurentides, oferecendo dois setores distintos para explorar a região. Com cabanas acogedoras e trilhas pitorescas, o parque convida a descobrir a beleza selvagem do território, ideal para caminhadas, detente ao ar livre ou contemplação.",
-    "description_ru": "Региональный парк Сент-Бернар - обязательное место для посещения в Лаврентидах, предлагающее два отдельных сектора для исследования региона. С гостеприимными хижинами и живописными тропами парк приглашает открыть для себя дикую красоту территории, идеальное место для пеших прогулок и отдыха на природе.",
-    "description_zh": "圣伯纳德地区公园是劳伦琴地区必游的自然目的地，提供两个不同的区域来探索该地区。公园拥有热情好客的小屋和风景秀丽的小径，邀请游客发现该地区的原始美景，是登山、户外休闲或冥想的完美地点。",
-    "description_hi": "सेंट-बर्नार्ड क्षेत्रीय पार्क लॉरेंशियन्स में एक आवश्यक प्राकृतिक गंतव्य है, जो क्षेत्र को खोजने के लिए दो अलग क्षेत्र प्रदान करता है। आरामदायक केबिन और सुंदर पगडंडियों के साथ, पार्क क्षेत्र की जंगली सुंदरता खोजने के लिए आमंत्रित करता है, पैदल यात्रा, बाहरी आराम या ध्यान के लिए आदर्श।"
+    "site_web": "https://parcregionalst-bernard.com",
+    "adresse": "219, rang Saint-André (route 217), J0J 1V0 Saint-Bernard-de-Lacolle",
+    "telephone": "450 246-2598",
+    "description_fr": "Le parc régional Saint-Bernard, à Saint-Bernard-de-Lacolle en Montérégie, compte 18 km de sentiers dans un boisé de 210 hectares, fréquenté par plusieurs espèces d'oiseaux. On y pratique le ski de fond, la raquette, la glissade sur tube avec remontée mécanique et le disque-golf.",
+    "description_en": "Parc régional Saint-Bernard, in Saint-Bernard-de-Lacolle (Montérégie), has 18 km of trails through 210 hectares of woodland, home to many bird species. Visitors enjoy cross-country skiing, snowshoeing, tubing with a lift and disc golf.",
+    "ville": "Saint-Bernard-de-Lacolle"
   },
   "Club de golf Hemmingford": {
     "site_web": "https://golfhemmingford.com",
