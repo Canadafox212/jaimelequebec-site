@@ -560,7 +560,7 @@ function LegConnector({ leg, legIndex, legBase, legTotal, cumulKm, stopTypes, op
       {/* Recharges (auto électrique) */}
       {recharges.map((arret, k) => (
         <div key={k} className="text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
-          <p>⚡ {t.ev_charge_at} {arret.km} km {t.ev_charge_after} {fromLabel} · +{fmtTime(rechargeMin)}</p>
+          <p>⚡ {t.ev_charge_at} {arret.km} {t.ev_charge_after} {fromLabel} · +{fmtTime(rechargeMin)}</p>
           {arret.parc && arret.surTrajet && (<>
             <p className="font-bold">{arret.parc.n}</p>
             <p>{arret.parc.a + ', ' + arret.parc.v + ' · ' + arret.parc.kw + ' kW · ' + arret.parc.nb + ' ' + (arret.parc.nb > 1 ? t.ev_stations : t.ev_station)}</p>
