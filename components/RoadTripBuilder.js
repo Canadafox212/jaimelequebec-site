@@ -5,6 +5,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { routeCacheGet, routeCacheSet } from '@/lib/routeCache'
 import { bookingVilleResultatsUrl, withSid, locationAutoLien, viatorUrl } from '@/lib/affiliates'
+import { EV_RECHARGE_MIN, EV_AUTONOMIE_DEFAUT, autonomieUtile, planRecharges, lienCircuitElectrique, lienVersBorne, lienBornesPres } from '@/lib/autonomieVE'
 import LienAutoDates from '@/components/LienAutoDates'
 import { CITIES_QC } from '@/lib/citiesQC'
 
@@ -484,10 +485,10 @@ function StopCard({ stop, index, lang, onRemove, removeLabel, onMoveUp, onMoveDo
 
 // ─── LegConnector ─────────────────────────────────────────────────────────────
 
-function LegConnector({ leg, legIndex, legBase, legTotal, cumulKm, stopTypes, openExtraMenu, setOpenExtraMenu, onAddExtra, onRemoveExtra, onAddFerryPort, season, t }) {
+function LegConnector({ leg, legIndex, legBase, legTotal, cumulKm, stopTypes, openExtraMenu, setOpenExtraMenu, onAddExtra, onRemoveExtra, onAddFerryPort, season, t, recharges = [], rechargeMin = 0, fromLabel, lang, evMode = false }) {
   const menuRef = useRef(null)
   const [ferryOpen, setFerryOpen] = useState(false)
-  const showEVTip = leg.distanceKm && leg.distanceKm > EV_DISTANCE_KM
+  const showEVTip = leg.distanceKm && leg.distanceKm > EV_DISTANCE_KM && !evMode
   const suggestedFerries = (leg.fromLat != null)
     ? getSuggestedFerries(leg.fromLat, leg.fromLng, leg.toLat, leg.toLng, leg.distanceKm, season)
     : []
@@ -529,7 +530,7 @@ function LegConnector({ leg, legIndex, legBase, legTotal, cumulKm, stopTypes, op
             <button onClick={() => onRemoveExtra(legIndex, e.id)} className="hover:text-red-500 ml-0.5">×</button>
           </span>
         ))}
-        {leg.extra.length > 0 && leg.durationMin && (
+        {(leg.extra.length > 0 || recharges.length > 0) && leg.durationMin && (
           <span className="text-xs font-semibold text-quebec-blue bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
             {t.subtotal}: {fmtTime(legTotal)}
           </span>
@@ -555,6 +556,29 @@ function LegConnector({ leg, legIndex, legBase, legTotal, cumulKm, stopTypes, op
       {showEVTip && (
         <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5">{t.ev_tip}</p>
       )}
+
+      {/* Recharges (auto électrique) */}
+      {recharges.map((arret, k) => (
+        <div key={k} className="text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+          <p>⚡ {t.ev_charge_at} {arret.km} {t.ev_charge_after} {fromLabel} · +{fmtTime(rechargeMin)}</p>
+          {arret.parc && arret.surTrajet && (<>
+            <p className="font-bold">{arret.parc.n}</p>
+            <p>{arret.parc.a + ', ' + arret.parc.v + ' · ' + arret.parc.kw + ' kW · ' + arret.parc.nb + ' ' + (arret.parc.nb > 1 ? t.ev_stations : t.ev_station)}</p>
+          </>)}
+          {arret.parc && !arret.surTrajet && (
+            <p>{t.ev_nearest + ' ' + arret.parc.n + ' (' + arret.parc.v + ', ' + arret.parc.kw + ' kW), ' + t.ev_off_route + ' ' + arret.ecartKm + ' km'}</p>
+          )}
+          {!arret.parc && <p>{t.ev_none}</p>}
+          <p className="mt-1 flex flex-wrap gap-x-3">
+            {arret.parc ? (
+              <a href={lienVersBorne(arret.lat, arret.lng)} target="_blank" rel="noopener noreferrer" className="font-semibold underline">{t.ev_directions}</a>
+            ) : arret.lat != null ? (
+              <a href={lienBornesPres(arret.lat, arret.lng, lang)} target="_blank" rel="noopener noreferrer" className="font-semibold underline">{t.ev_nearby_link}</a>
+            ) : null}
+            <a href={lienCircuitElectrique(lang)} target="_blank" rel="noopener noreferrer" className="font-semibold underline">{t.ev_map_short}</a>
+          </p>
+        </div>
+      ))}
 
       {/* Ferry alternatives */}
       {suggestedFerries.length > 0 && (
@@ -716,6 +740,9 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
   const [departure, setDeparture] = useState(null)
   const [showMap, setShowMap]     = useState(true)
   const [copied, setCopied]       = useState(false)
+  const [vehicule, setVehicule]   = useState('essence')
+  const [autonomie, setAutonomie] = useState(EV_AUTONOMIE_DEFAUT)
+  const [parcsBRCC, setParcsBRCC] = useState([])
   const loadedRef      = useRef(false)
   const autoComputeRef = useRef(false)
   const dropRef        = useRef(null)
@@ -747,6 +774,8 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
           }),
           legs: [],
           season: data.se || 'summer',
+          vehicule: data.ev ? 'electrique' : 'essence',
+          autonomie: data.ev || undefined,
         }
       }
     } catch {}
@@ -755,14 +784,24 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
     setLegs(purgeLegs(trip.legs))
     setSeason(trip.season || 'summer')
     setDeparture(trip.departure || null)
+    setVehicule(trip.vehicule === 'electrique' ? 'electrique' : 'essence')
+    setAutonomie(trip.autonomie != null && trip.autonomie !== '' && Number.isFinite(Number(trip.autonomie)) ? Number(trip.autonomie) : EV_AUTONOMIE_DEFAUT)
     loadedRef.current = true
   }, [])
 
   // ── Save ────────────────────────────────────────────────────────────────────
   useEffect(() => {
     if (!loadedRef.current) return
-    saveTrip({ stops, legs, season, departure })
-  }, [stops, legs, season, departure])
+    saveTrip({ stops, legs, season, departure, vehicule, autonomie })
+  }, [stops, legs, season, departure, vehicule, autonomie])
+
+  // ── Bornes rapides du Circuit électrique : chargées seulement en mode électrique ──
+  useEffect(() => {
+    if (vehicule !== 'electrique' || parcsBRCC.length > 0) return
+    let annule = false
+    import('@/data/circuit-electrique-brcc.json').then(m => { if (!annule) setParcsBRCC(m.default || []) }).catch(() => {})
+    return () => { annule = true }
+  }, [vehicule, parcsBRCC.length])
 
   // ── Close attraction dropdown on outside click ──────────────────────────────
   useEffect(() => {
@@ -1075,14 +1114,12 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
     if (!leg.durationMin) return null
     return season === 'winter' ? Math.round(leg.durationMin * WINTER_COEFF) : leg.durationMin
   }
+  function nbRecharges(leg) { return (recharges[leg.id] || []).length }
+  function minutesRecharge(leg) { return nbRecharges(leg) * EV_RECHARGE_MIN[season] }
   function legTotalMin(leg) {
-    return (legBaseMin(leg) ?? 0) + leg.extra.reduce((s, e) => s + (e.minutes || 0), 0)
+    const extras = leg.extra.reduce((s, e) => s + (vehicule === 'electrique' && e.key === 'ev' ? 0 : (e.minutes || 0)), 0)
+    return (legBaseMin(leg) ?? 0) + extras + minutesRecharge(leg)
   }
-
-  const totalKm    = legs.reduce((s, l) => s + (l.distanceKm || 0), 0)
-  const drivingMin = legs.reduce((s, l) => s + (legBaseMin(l) || 0), 0)
-  const ferryMin   = stops.reduce((s, st) => s + (st.ferryCrossingMin || 0), 0)
-  const totalMin   = legs.reduce((s, l) => s + legTotalMin(l), 0) + ferryMin
 
   const displayStops = [
     ...(departure ? [{ slug: '__departure__', title: departure.label.split(',')[0], isCustomDeparture: true, lat: departure.lat, lng: departure.lng }] : []),
@@ -1092,6 +1129,28 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
   function getLeg(fromSlug, toSlug) {
     return legs.find(l => l.fromSlug === fromSlug && l.toSlug === toSlug) ?? null
   }
+
+  // Recharges (auto électrique) : journées = tronçons séparés par une étape avec nuit
+  const utile = vehicule === 'electrique' ? autonomieUtile(autonomie, season) : null
+  const journees = []
+  {
+    let jour = []
+    for (let i = 0; i < displayStops.length - 1; i++) {
+      const nuits = displayStops[i].nights ?? (displayStops[i].overnight ? 1 : 0)
+      if (i > 0 && nuits > 0) { journees.push(jour); jour = [] }
+      const l = getLeg(displayStops[i].slug, displayStops[i + 1].slug)
+      if (l) jour.push(l)
+    }
+    journees.push(jour)
+  }
+  const recharges = planRecharges(journees, utile, parcsBRCC)
+
+  const totalKm    = legs.reduce((s, l) => s + (l.distanceKm || 0), 0)
+  const totalRecharges   = legs.reduce((s, l) => s + nbRecharges(l), 0)
+  const minutesRecharges = legs.reduce((s, l) => s + minutesRecharge(l), 0)
+  const drivingMin = legs.reduce((s, l) => s + (legBaseMin(l) || 0), 0)
+  const ferryMin   = stops.reduce((s, st) => s + (st.ferryCrossingMin || 0), 0)
+  const totalMin   = legs.reduce((s, l) => s + legTotalMin(l), 0) + ferryMin
 
   // Pre-compute cumulative km/time and missing-leg detection
   let _ck = 0, _cm = 0
@@ -1110,6 +1169,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
       d: departure ? { l: departure.label, la: departure.lat, ln: departure.lng } : null,
       s: stops.map(s => ({ sl: s.slug, t: s.title, la: s.lat, ln: s.lng, on: s.nights ?? (s.overnight ? 1 : 0), ex: s.extra || [] })),
       se: season,
+      ...(vehicule === 'electrique' ? { ev: Number(autonomie) || EV_AUTONOMIE_DEFAUT } : {}),
     }
     const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))))
     return `${window.location.origin}/${lang}/planifier?trip=${encoded}`
@@ -1147,6 +1207,10 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
             <button onClick={() => setSeason('summer')} className={`px-4 py-2 transition-colors ${season === 'summer' ? 'bg-amber-400 text-white' : 'bg-white text-gray-600 hover:bg-amber-50'}`}>{t.summer}</button>
             <button onClick={() => setSeason('winter')} className={`px-4 py-2 transition-colors ${season === 'winter' ? 'bg-blue-500 text-white' : 'bg-white text-gray-600 hover:bg-blue-50'}`}>{t.winter}</button>
           </div>
+          <div className="flex rounded-lg border border-gray-200 overflow-hidden text-sm font-medium">
+            <button onClick={() => setVehicule('essence')} className={`px-4 py-2 transition-colors ${vehicule === 'essence' ? 'bg-gray-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}>{t.ev_vehicle_gas}</button>
+            <button onClick={() => setVehicule('electrique')} className={`px-4 py-2 transition-colors ${vehicule === 'electrique' ? 'bg-emerald-500 text-white' : 'bg-white text-gray-600 hover:bg-emerald-50'}`}>{t.ev_vehicle_ev}</button>
+          </div>
           {hasMissingLegs && !computing && (
             <button onClick={retryMissingLegs} className="text-sm text-amber-700 bg-amber-50 border border-amber-300 px-3 py-2 rounded-lg hover:bg-amber-100 transition-colors">↻ Recalculer</button>
           )}
@@ -1175,6 +1239,29 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
 
         {/* Left */}
         <div className="flex-1 min-w-0 space-y-4">
+
+          {vehicule === 'electrique' && (
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm space-y-1 print:hidden">
+              <label className="flex flex-wrap items-center gap-2 font-medium text-emerald-900">
+                {t.ev_range_label}
+                <input
+                  type="number" min={100} max={1000} step={10} value={autonomie}
+                  onChange={e => setAutonomie(e.target.value === '' ? '' : Number(e.target.value))}
+                  className="w-24 border border-emerald-300 rounded-lg px-2 py-1 text-sm bg-white"
+                />
+                km
+              </label>
+              {utile ? (<>
+                <p>{t.ev_range_used} <strong>{utile}</strong> km. {t.ev_range_rule}</p>
+                <p>{t.ev_charge_time} {fmtTime(EV_RECHARGE_MIN[season])}</p>
+              </>) : (
+                <p className="text-amber-700">{t.ev_range_invalid}</p>
+              )}
+              <p>{t.ev_price} <a href="https://www.quebec.ca/transports/transport-electrique/recharge/lieux-couts" target="_blank" rel="noopener noreferrer" className="text-emerald-700 font-semibold hover:underline">{t.ev_price_link}</a></p>
+              <p><a href={lienCircuitElectrique(lang)} target="_blank" rel="noopener noreferrer" className="text-emerald-700 font-semibold hover:underline">{t.ev_map_link}</a></p>
+              <p className="text-xs text-emerald-900 italic">{t.ev_estimate}</p>
+            </div>
+          )}
 
           <DepartureInput value={departure} onSelect={handleDepartureSelect} t={t} />
 
@@ -1218,7 +1305,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
                           legBase={legBaseMin(leg)}
                           legTotal={legTotalMin(leg)}
                           cumulKm={legCumul[i]?.cumulKm}
-                          stopTypes={STOP_TYPES}
+                          stopTypes={vehicule === 'electrique' ? STOP_TYPES.filter(st => st.key !== 'ev') : STOP_TYPES}
                           openExtraMenu={openExtraMenu}
                           setOpenExtraMenu={setExtra}
                           onAddExtra={addExtraStop}
@@ -1226,6 +1313,11 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
                           onAddFerryPort={addFerryPort}
                           season={season}
                           t={t}
+                          recharges={recharges[leg.id] || []}
+                          rechargeMin={EV_RECHARGE_MIN[season]}
+                          fromLabel={stop.isCustomDeparture ? departure?.label?.split(',')[0] : stop.title?.split(' ').slice(0, 2).join(' ')}
+                          lang={lang}
+                          evMode={vehicule === 'electrique'}
                         />
                       ) : (
                         <div className="ml-3 my-1 border-l-2 border-dashed border-gray-300 pl-6 py-3">
@@ -1300,6 +1392,11 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
                           {leg.extra.length > 0 && (
                             <div className="text-xs text-amber-600 mt-0.5">+ {leg.extra.map(e => e.label).join(', ')}</div>
                           )}
+                          {nbRecharges(leg) > 0 && (
+                            <div className="text-xs text-emerald-700 mt-0.5">
+                              + {nbRecharges(leg)} {nbRecharges(leg) > 1 ? t.ev_charges : t.ev_charge} ⚡ {recharges[leg.id].map(a => a.parc?.n).filter(Boolean).join(', ')}
+                            </div>
+                          )}
                         </div>
                       )
                     }
@@ -1356,6 +1453,12 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
                   )}
                   {ferryMin > 0 && (
                     <p className="text-xs text-cyan-600 mt-0.5">dont {fmtTime(ferryMin)} de traversier 🚢</p>
+                  )}
+                  {minutesRecharges > 0 && (
+                    <p className="text-xs text-emerald-700 mt-0.5">{t.ev_total_prefix} {fmtTime(minutesRecharges)} {t.ev_total_suffix} ({totalRecharges} {totalRecharges > 1 ? t.ev_charges : t.ev_charge}) ⚡</p>
+                  )}
+                  {vehicule === 'electrique' && (
+                    <p className="text-xs text-gray-400 mt-0.5">{t.ev_estimate_short}</p>
                   )}
                   <p className="mt-3 text-xs text-gray-400 leading-relaxed">{t.tip}</p>
                 </div>
@@ -1421,6 +1524,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
           <div className="print-meta">
             {season === 'summer' ? '☀️ Été' : '❄️ Hiver'} ·{' '}
             {Math.round(totalKm * 10) / 10} km · {fmtTime(totalMin)}
+            {vehicule === 'electrique' && utile ? ' · ' + t.ev_vehicle_ev + ' (' + utile + ' km ' + t.ev_between + ')' : ''}
           </div>
         </div>
       </div>
@@ -1439,8 +1543,10 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
                   <strong>{stop.isCustomDeparture ? `🏁 ${stop.title}` : stop.title}</strong>
                   {(() => { const n = stop.nights ?? (stop.overnight ? 1 : 0); return n > 0 ? <span className="print-badge">🌙 {n === 1 ? 'Nuit' : `${n} nuits`}</span> : null })()}
                   {stop.isPort && <span className="print-badge">🚢 Traversier</span>}
-                  {leg?.extra?.length > 0 && (
-                    <div className="print-extras">{leg.extra.map(e => e.label).join(' · ')}</div>
+                  {leg && (leg.extra.length > 0 || (recharges[leg.id] || []).length > 0) && (
+                    <div className="print-extras">
+                      {[...leg.extra.map(e => e.label), ...(recharges[leg.id] || []).map(a => '⚡ ' + (a.parc ? a.parc.n : t.ev_none))].join(' · ')}
+                    </div>
                   )}
                 </td>
                 <td className="print-leg">
@@ -1469,6 +1575,7 @@ export default function RoadTripBuilder({ lang, t, attractions }) {
       <div className="print-footer">
         Itinéraire généré sur <strong>jaimelequebec.com</strong> —
         guide touristique indépendant du Québec depuis 2008
+        {vehicule === 'electrique' && <div>{t.ev_estimate}</div>}
       </div>
     </div>
     </>
