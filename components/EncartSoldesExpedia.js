@@ -14,11 +14,13 @@ const TEXTES = {
     titre: "Soldes d'après Noël chez Expedia",
     texte: 'Les membres (inscription gratuite) économisent 25 % ou plus sur certains hébergements.',
     bouton: 'Voir les offres',
+    badge: '-25 % ou +',
   },
   en: {
     titre: 'Expedia after-Christmas sale',
     texte: 'Members (free to join) save 25% or more on select stays.',
     bouton: 'See the deals',
+    badge: '25%+ off',
   },
 }
 
@@ -28,13 +30,16 @@ export default function EncartSoldesExpedia({ href, lang }) {
   if (!actif || !href) return null
   const t = lang === 'fr' ? TEXTES.fr : TEXTES.en
   return (
-    <aside className="mb-8 max-w-2xl rounded-xl border border-gray-200 bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <p className="text-sm text-gray-700">
-        <span className="font-semibold text-gray-900">{t.titre}</span> · {t.texte}
+    <aside className="mb-8 max-w-2xl rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3 flex flex-wrap items-center gap-3 shadow-sm">
+      <span className="flex-shrink-0 rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white whitespace-nowrap">
+        {t.badge}
+      </span>
+      <p className="flex-1 min-w-[12rem] text-sm text-gray-800">
+        <span className="font-bold text-gray-900">{t.titre}</span> · {t.texte}
       </p>
       <LienDates famille="expedia" href={href} target="_blank" rel="sponsored nofollow noopener"
         data-emplacement="hebergements-soldes-expedia"
-        className="inline-flex items-center justify-center text-xs font-bold px-3 py-1.5 rounded-full border border-gray-400 text-gray-700 hover:bg-gray-100 transition-colors">
+        className="inline-flex items-center justify-center text-sm font-bold px-4 py-2 rounded-full bg-quebec-blue hover:bg-blue-800 text-white transition-colors">
         {t.bouton} ↗
       </LienDates>
     </aside>
