@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import AttractionCard from '@/components/AttractionCard'
 import ThemeSeasonView from '@/components/ThemeSeasonView'
 import AvisSection from '@/components/AvisSection'
@@ -40,6 +40,8 @@ export default async function ThemeResults({ params }) {
   const { lang, region, theme } = await params
   const t = dicts[lang]
   if (!t) notFound()
+  // Ancien lien « Hébergement » de l'annuaire : la vraie page est /activites/<région>/hebergements
+  if (theme === 'hebergement' && getRegion(region)) permanentRedirect(`/${lang}/activites/${region}/hebergements`)
   const r = getRegion(region)
   const th = getTheme(theme)
   if (!r || !th) notFound()
