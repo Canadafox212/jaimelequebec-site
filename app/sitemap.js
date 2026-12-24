@@ -3,6 +3,7 @@ import { getRegionsWithCounts } from '@/lib/activites'
 import { getAllArticles } from '@/lib/articles'
 import { LANGS } from '@/lib/i18n'
 import { allEtabSlugs } from '@/lib/etabSlugs'
+import { compterRestaurantsEtBarsRegion } from '@/lib/restaurantsRegion'
 
 import { SITE_URL } from '@/lib/site'
 const BASE = SITE_URL
@@ -54,6 +55,15 @@ export default function sitemap() {
     const path = `/activites/${r.num}`
     for (const lang of LANGS) {
       entries.push({ url: `${BASE}/${lang}${path}`, lastModified: now, changeFrequency: 'weekly', priority: 0.6, alternates: alts(path) })
+    }
+  }
+
+  // Restaurants et bars par région
+  for (const r of regions) {
+    if (compterRestaurantsEtBarsRegion(r.num) === 0) continue
+    const path = `/activites/${r.num}/restaurants`
+    for (const lang of LANGS) {
+      entries.push({ url: `${BASE}/${lang}${path}`, lastModified: now, changeFrequency: 'monthly', priority: 0.5, alternates: alts(path) })
     }
   }
 

@@ -3437,5 +3437,20 @@
   },
   "Parc Beauséjour": {
     "site_web": "https://rimouski.ca/rubrique/parc-beausejour"
+  },
+  "Microbrasserie Tadoussac": {
+    "ville": "Tadoussac",
+    "adresse": "145, rue du Bord-de-l'Eau, Tadoussac (Québec) G0T 2A0",
+    "telephone": "418 980-4900",
+    "site_web": "https://microtadoussac.com",
+    "courriel": "info@microtadoussac.com",
+    "description_fr": "Microbrasserie face au fleuve depuis 2016 : bières brassées sur place avec des ingrédients d'ici (camerise, épinette, argousier, algues), à boire sur place ou à emporter. Pub voisin avec menu et soirées animées.",
+    "description_en": "Riverside microbrewery since 2016: beers brewed on site with local ingredients (haskap, spruce, sea buckthorn, seaweed), to enjoy on site or take away. Pub next door with food and lively evenings.",
+    "description_es": "Microcervecería frente al río desde 2016: cervezas elaboradas allí mismo con ingredientes locales (haskap, abeto, espino amarillo, algas), para tomar en el lugar o llevar. Pub al lado con carta y veladas animadas.",
+    "description_de": "Mikrobrauerei am Sankt-Lorenz-Strom seit 2016: vor Ort gebraute Biere mit lokalen Zutaten (Haskap, Fichte, Sanddorn, Algen), zum Trinken vor Ort oder zum Mitnehmen. Pub nebenan mit Speisen und lebhaften Abenden.",
+    "description_pt": "Microcervejaria em frente ao rio desde 2016: cervejas produzidas no local com ingredientes regionais (haskap, abeto, espinheiro-marítimo, algas), para beber no local ou levar. Pub ao lado com cardápio e noites animadas.",
+    "description_ru": "Мини-пивоварня на берегу реки с 2016 года: пиво варят на месте из местных ингредиентов (жимолость, ель, облепиха, водоросли), можно выпить на месте или взять с собой. Рядом паб с кухней и вечерними мероприятиями.",
+    "description_zh": "自2016年起位于河畔的精酿啤酒厂：使用本地原料（蓝靛果、云杉、沙棘、海藻）现场酿造，可堂饮或外带。旁边的酒吧提供餐食和热闹的夜间活动。",
+    "description_hi": "2016 से नदी किनारे स्थित माइक्रोब्रूअरी: स्थानीय सामग्री (हास्कैप, स्प्रूस, सी बकथॉर्न, समुद्री शैवाल) से यहीं बनी बीयर, वहीं पीने या साथ ले जाने के लिए। पास में खाने और रौनक भरी शामों वाला पब।"
   }
 }
