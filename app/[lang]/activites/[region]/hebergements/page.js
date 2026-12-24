@@ -5,6 +5,7 @@ import { getHebergementsRegion } from '@/lib/hebergementsRegion'
 import BoutonsHebergement from '@/components/BoutonsHebergement'
 import { bookingVilleResultatsUrl, expediaHotelsVilleUrl, withSid } from '@/lib/affiliates'
 import BlocDisponibilites from '@/components/BlocDisponibilites'
+import EncartSoldesExpedia from '@/components/EncartSoldesExpedia'
 import { REGIONS_SAISONNIERES } from '@/lib/hebergementsDates'
 import { LANGS, getAlternates } from '@/lib/i18n'
 
@@ -68,6 +69,12 @@ export default async function HebergementsRegion({ params }) {
           ? `${total} hébergements à proximité des sites de la région, regroupés par ville.`
           : `${total} accommodations near the region's sites, grouped by town.`}
       </p>
+
+      {/* Soldes d'après Noël Expedia : disparaît tout seul après le 4 janvier 2027 */}
+      <EncartSoldesExpedia
+        lang={lang}
+        href={expediaHotelsVilleUrl(groupes[0].ville, `soldes-fetes-r${r.num}`)}
+      />
 
       <div className="flex flex-col gap-10">
         {groupes.map(({ ville, items }) => (
