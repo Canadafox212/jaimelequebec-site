@@ -3,6 +3,7 @@ import AttractionCard from '@/components/AttractionCard'
 import ThemeSeasonView from '@/components/ThemeSeasonView'
 import AvisSection from '@/components/AvisSection'
 import ViatorWidget from '@/components/ViatorWidget'
+import LiensViatorSorties, { REGIONS_BALEINES } from '@/components/LiensViatorSorties'
 import { getRegion, getTheme, getRegionThemeResults, getRegions, getRegionThemeList } from '@/lib/activites'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 
@@ -76,6 +77,12 @@ export default async function ThemeResults({ params }) {
         hasAttractions={attractions.length > 0}
       />
       <div className="max-w-6xl mx-auto px-4 pb-10 space-y-14">
+        <LiensViatorSorties
+          lang={lang}
+          motoneige={theme === 'sports-hiver'}
+          baleines={(theme === 'sports-nautiques' || theme === 'parcs-jardins-faune') && REGIONS_BALEINES.includes(Number(region))}
+          suivi={`r${region}`}
+        />
         <ViatorWidget regionNum={Number(region)} themeId={theme} lang={lang} regionNom={nom} />
         <AvisSection type="activite" cible={theme} lang={lang} />
       </div>

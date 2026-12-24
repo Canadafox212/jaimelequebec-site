@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getEtablissementsIndex } from '@/lib/activites'
 import EtabExplorer from '@/components/EtabExplorer'
+import LiensViatorSorties from '@/components/LiensViatorSorties'
 import { dicts, LANGS } from '@/lib/i18n'
 
 export async function generateStaticParams() {
@@ -25,6 +26,10 @@ export default async function ActivitesTout({ params, searchParams }) {
   const items = getEtablissementsIndex()
   const initialTheme = sp?.theme ?? ''
   const initialSous = typeof sp?.sous === 'string' ? sp.sous : ''
+  // Sous-catégories Motoneige et Croisière (dont l'observation des baleines) : liens Viator ciblés
+  const sousNorm = initialSous.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const motoneige = sousNorm.includes('motoneige')
+  const baleines = sousNorm.includes('croisiere') || sousNorm.includes('faune marine') || sousNorm.includes('baleine')
 
   return (
     <>
@@ -46,6 +51,11 @@ export default async function ActivitesTout({ params, searchParams }) {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 py-10">
+        {(motoneige || baleines) && (
+          <div className="mb-8">
+            <LiensViatorSorties lang={lang} motoneige={motoneige} baleines={baleines} suivi="tout" />
+          </div>
+        )}
         <EtabExplorer items={items} lang={lang} t={t} showRegion showTheme initialTheme={initialTheme} initialSous={initialSous} />
       </div>
     </>
