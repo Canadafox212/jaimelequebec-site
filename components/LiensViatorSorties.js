@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import servicesData from '@/data/services.json'
 import { viatorUrl, viatorPageUrl } from '@/lib/affiliates'
 
 // Liens Viator ciblés (affiliation Viator : 8 % par réservation terminée, cookie 30 jours).
@@ -12,6 +14,10 @@ const VIATOR_TADOUSSAC = 50497
 // Régions où les croisières de Tadoussac sont à portée : Capitale-Nationale, Charlevoix,
 // Bas-Saint-Laurent, Saguenay–Lac-Saint-Jean, Côte-Nord.
 export const REGIONS_BALEINES = [2, 3, 5, 6, 7]
+
+// Entreprise mise en vedette pour les baleines (choix de Fox, 24 décembre 2026) : pas un lien affilié.
+// Textes, photo, site et fiche lus dans data/services.json (modifiables dans l'admin).
+const VEDETTE_BALEINES = 'Tadoussac Autrement'
 
 export default function LiensViatorSorties({ lang, motoneige = false, baleines = false, suivi = 'theme' }) {
   if (!motoneige && !baleines) return null
@@ -32,8 +38,51 @@ export default function LiensViatorSorties({ lang, motoneige = false, baleines =
     })
   }
 
+  const vedette = baleines ? servicesData[VEDETTE_BALEINES] : null
+  const vedetteTexte = vedette ? (vedette[`description_${lang}`] ?? vedette.description_en ?? vedette.description_fr) : null
+
   return (
     <section className="rounded-2xl border border-teal-100 bg-teal-50/60 px-5 py-5">
+      {vedette && (
+        <div className="mb-5 flex flex-col sm:flex-row gap-4 rounded-xl border border-amber-200 bg-white p-4 shadow-sm">
+          {vedette.photo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={vedette.photo}
+              alt={VEDETTE_BALEINES}
+              className="h-32 w-full sm:w-44 shrink-0 rounded-lg object-cover"
+            />
+          )}
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-600">
+              {isFr ? 'En vedette · Baleines' : 'Featured · Whales'}
+            </p>
+            <p className="font-display text-xl font-bold text-quebec-navy">{VEDETTE_BALEINES}</p>
+            {vedetteTexte && <p className="text-sm text-slate-600">{vedetteTexte}</p>}
+            <div className="mt-1 flex flex-wrap gap-3">
+              {vedette.site_web && (
+                <a
+                  href={vedette.site_web}
+                  target="_blank"
+                  rel="noopener"
+                  data-emplacement={`vedette-baleines-site-${suivi}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-quebec-blue px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800"
+                >
+                  {isFr ? 'Réserver une excursion' : 'Book an excursion'} <span aria-hidden="true">→</span>
+                </a>
+              )}
+              {vedette.page && (
+                <Link
+                  href={`/${lang}/etab/${vedette.page}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-quebec-blue px-5 py-2.5 text-sm font-bold text-quebec-blue transition-colors hover:bg-blue-50"
+                >
+                  {isFr ? 'Voir la fiche' : 'See the listing'}
+                </Link>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
       <p className="text-xs font-bold uppercase tracking-widest text-teal-700 mb-3">
         {isFr ? 'Réserver une sortie' : 'Book a tour'}
       </p>
