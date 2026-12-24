@@ -15,6 +15,8 @@ import { getElementsCadre } from '@/lib/cadreDynamique'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { bookingSearchUrl, withSid } from '@/lib/affiliates'
 import BoutonsHebergement from '@/components/BoutonsHebergement'
+import OuMangerBoire from '@/components/OuMangerBoire'
+import { barsDeLaFiche, compterRestaurantsEtBarsRegion } from '@/lib/restaurantsRegion'
 import labelI18n from '@/data/activity-labels-i18n.json'
 import servicesData from '@/data/services.json'
 import animauxData from '@/data/animaux.json'
@@ -81,6 +83,14 @@ export default async function AttractionPage({ params }) {
   const regionNum = regions.find(r => r.nom_fr === loc.region_touristique)?.num ?? null
   const regionUrl = regionNum ? `/${lang}/activites/${regionNum}` : `/${lang}/activites`
   const imageSrc = getAttractionImageSrc(slug)
+
+  // « Où manger et boire » : restaurants de la fiche + bars du thème « Bars et vie nocturne »
+  const restaurantsFiche = attraction.restaurants_proximite ?? []
+  const barsFiche = barsDeLaFiche(attraction)
+  const regionRestosNum = loc.region_num ?? null
+  const regionRestosHref = regionRestosNum != null && compterRestaurantsEtBarsRegion(regionRestosNum) > 0
+    ? `/${lang}/activites/${regionRestosNum}/restaurants`
+    : null
 
   // Badge animaux — chercher si ce slug est dans l'inventaire
   const animauxInfo = animauxData.find(a => a.slug_attraction === slug) ?? null
@@ -395,6 +405,9 @@ export default async function AttractionPage({ params }) {
             </div>
           </section>
         )}
+
+        {/* ── OÙ MANGER ET BOIRE ─────────────────────────────────────────── */}
+        <OuMangerBoire lang={lang} restaurants={restaurantsFiche} bars={barsFiche} villeFiche={loc.ville} regionHref={regionRestosHref} />
 
         {/* ── BOOKING.COM ────────────────────────────────────────────────── */}
         <section className="mb-12 bg-[#003580] rounded-2xl px-6 py-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">

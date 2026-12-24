@@ -18979,6 +18979,12 @@
           "type": "Piste / sentier",
           "dist_km": 15.6,
           "activites": "nan | Randonnée pédestre|Raquette|Ski de fond | nan | nan | nan"
+        },
+        {
+          "nom": "Microbrasserie Tadoussac",
+          "type": "Bar, boîte de nuit",
+          "dist_km": null,
+          "activites": "nan | nan | Dégustation | nan | nan"
         }
       ],
       "hiver": [
@@ -18993,6 +18999,12 @@
           "type": "Sport d'aventure et de plein-air",
           "dist_km": 17,
           "activites": "Kayak de mer|Pêche sur la glace | Canikart|Randonnée pédestre|Raquette|Traîneau à chiens | Croisière / excursion en bateau|Interprétation / observation de la nature | Motoneige|Quad / VTT | nan"
+        },
+        {
+          "nom": "Microbrasserie Tadoussac",
+          "type": "Bar, boîte de nuit",
+          "dist_km": null,
+          "activites": "nan | nan | Dégustation | nan | nan"
         }
       ]
     },

@@ -9,6 +9,8 @@ import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
 import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
 import { compterHebergementsRegion } from '@/lib/hebergementsRegion'
+import { compterRestaurantsEtBarsRegion } from '@/lib/restaurantsRegion'
+import { libellesRestos } from '@/lib/restosLibelles'
 import { locationAutoLien, viatorUrl } from '@/lib/affiliates'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { readFileSync } from 'fs'
@@ -121,6 +123,19 @@ export default async function RegionThemes({ params }) {
         )}
 
         <div id="activites-region" className="scroll-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {/* Restaurants et bars de la région (page /activites/[region]/restaurants) */}
+          {compterRestaurantsEtBarsRegion(r.num) > 0 && (
+            <Link
+              href={`/${lang}/activites/${r.num}/restaurants`}
+              className="group flex items-center gap-3 bg-white rounded-2xl shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 p-4"
+            >
+              <span className="text-2xl shrink-0">🍽️</span>
+              <span className="flex-1 font-semibold text-gray-900 group-hover:text-quebec-blue transition-colors leading-snug">
+                {libellesRestos(lang).carte}
+              </span>
+              <span className="shrink-0 text-xs font-bold text-slate-500 bg-slate-100 rounded-full px-2.5 py-1">{compterRestaurantsEtBarsRegion(r.num)}</span>
+            </Link>
+          )}
           {themes.map(({ theme, count, sous }) => (
             <ThemeCard key={theme.id} lang={lang} region={region} theme={theme} count={count} saison={theme.saison} sous={sous} />
           ))}
