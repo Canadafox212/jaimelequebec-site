@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
     description: isEn
       ? 'Digital register of the 600 documentary sources cited in the book "Comprendre le québécois en voyage" by Philippe Goupil.'
       : 'Registre numérique des 600 sources documentaires citées dans le livre « Comprendre le québécois en voyage » de Philippe Goupil.',
-    alternates: getAlternates('/sources-comprendre-le-quebecois'),
+    alternates: getAlternates('/sources-comprendre-le-quebecois', lang),
   }
 }
 

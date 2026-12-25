@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
     title: lang === 'fr'
       ? `Hébergements : ${nom} — J'aime le Québec`
       : `Where to stay: ${nom} — J'aime le Québec`,
-    alternates: getAlternates(`/activites/${region}/hebergements`),
+    alternates: getAlternates(`/activites/${region}/hebergements`, lang),
   }
 }
 

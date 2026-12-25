@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
   return {
     title: t.metaTitre,
     description: t.metaDescription,
-    alternates: getAlternates(BASE_RUBRIQUE),
+    alternates: getAlternates(BASE_RUBRIQUE, lang),
   }
 }
 

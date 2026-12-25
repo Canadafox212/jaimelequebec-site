@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
     description: lang === 'fr'
       ? 'Découvrez les dernières nouvelles, conseils et inspirations pour visiter le Québec.'
       : 'Discover the latest news, tips and inspiration for visiting Québec.',
-    alternates: getAlternates('/nouvelles'),
+    alternates: getAlternates('/nouvelles', lang),
   }
 }
 

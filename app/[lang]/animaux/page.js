@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
   return {
     title: t.meta_title,
     description: t.meta_desc,
-    alternates: getAlternates('/animaux'),
+    alternates: getAlternates('/animaux', lang),
   }
 }
 

@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${t.decouvrir.hero_title} — Régions, activités et attraits touristiques`,
     description: `${t.decouvrir.stat_attractions} · ${t.decouvrir.stat_regions} · ${t.decouvrir.stat_seasons}`,
-    alternates: getAlternates('/decouvrir'),
+    alternates: getAlternates('/decouvrir', lang),
   }
 }
 

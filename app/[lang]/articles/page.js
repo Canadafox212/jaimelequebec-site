@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   if (!t) notFound()
   return {
     title: `${t.nav.articles} — J'aime le Québec`,
-    alternates: getAlternates('/articles'),
+    alternates: getAlternates('/articles', lang),
   }
 }
 

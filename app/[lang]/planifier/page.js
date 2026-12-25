@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   const t = dicts[lang]?.planifier ?? dicts.fr.planifier
   return {
     title: t.meta_title,
-    alternates: getAlternates('/planifier'),
+    alternates: getAlternates('/planifier', lang),
   }
 }
 

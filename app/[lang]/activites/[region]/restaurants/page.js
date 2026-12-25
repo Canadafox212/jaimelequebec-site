@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
   const nom = r[`nom_${lang}`] ?? r.nom_en ?? r.nom_fr
   return {
     title: `${libellesRestos(lang).pageTitre(nom)} — J'aime le Québec`,
-    alternates: getAlternates(`/activites/${region}/restaurants`),
+    alternates: getAlternates(`/activites/${region}/restaurants`, lang),
   }
 }
 
