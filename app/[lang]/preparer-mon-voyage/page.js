@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import EncadreVoyage from '@/components/EncadreVoyage'
+import FormulaireClub from '@/components/FormulaireClub'
 import { LANGS, getAlternates } from '@/lib/i18n'
 import { bookingSearchUrl, cjExpediaUrl, discovercarsUrl, expediaAutosUrl, withSid, sonomadUrl, EXPEDIA_FORFAIT_MONTREAL } from '@/lib/affiliates'
 import { getAccueilVoyage, BASE_RUBRIQUE } from '@/lib/preparerVoyage'
@@ -112,6 +113,10 @@ export default async function PreparerMonVoyagePage({ params }) {
           ))}
         </ul>
       </section>
+
+      <div className="mb-8">
+        <FormulaireClub lang={lang} compacte />
+      </div>
 
       <section className="mb-8">
         <h2 className="font-display text-xl font-bold text-gray-900 mb-3 pb-2 border-b border-gray-100">{t.surPlaceTitre}</h2>

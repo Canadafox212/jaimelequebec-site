@@ -27,10 +27,32 @@ export default async function MentionsLegalesPage({ params }) {
   const isEn = lang === 'en'
 
   if (isEn) return <EnVersion />
-  return <FrVersion />
+  return <FrVersion lang={lang} />
 }
 
-function FrVersion() {
+// Section Club : en français sur les pages fr, en anglais sur les autres.
+function SectionClub({ lang }) {
+  return lang === 'fr' ? (
+    <Section title="Club et infolettre">
+      <p>
+        Si tu rejoins le Club, ton adresse courriel est conservée par notre prestataire d'envoi Brevo (Sendinblue SAS, France)
+        pour t'envoyer la check-list, l'infolettre et, si tu l'as accepté, les offres de nos partenaires. Ton adresse n'est ni
+        vendue ni prêtée. Chaque courriel contient un lien de désabonnement, et tu peux demander la suppression de ton adresse
+        via la page Contact.
+      </p>
+    </Section>
+  ) : (
+    <Section title="Club and newsletter">
+      <p>
+        If you join the Club, your email address is kept by our email provider Brevo (Sendinblue SAS, France) to send you the
+        checklist, the newsletter and, if you agreed, offers from our partners. Your address is never sold or lent. Every email
+        has an unsubscribe link, and you can ask us to delete your address through the Contact page.
+      </p>
+    </Section>
+  )
+}
+
+function FrVersion({ lang }) {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
       <h1 className="text-3xl font-bold text-quebec-navy mb-1">Mentions légales</h1>
@@ -66,6 +88,8 @@ function FrVersion() {
           Pour exercer ce droit, contactez : <a href="mailto:philippegoupil@jaimelequebec.com" className="text-quebec-blue hover:underline">philippegoupil@jaimelequebec.com</a>.
         </p>
       </Section>
+
+      <SectionClub lang={lang} />
 
       <Section title="Cookies">
         <p>
@@ -155,6 +179,8 @@ function EnVersion() {
           To exercise this right, contact: <a href="mailto:philippegoupil@jaimelequebec.com" className="text-quebec-blue hover:underline">philippegoupil@jaimelequebec.com</a>.
         </p>
       </Section>
+
+      <SectionClub lang="en" />
 
       <Section title="Cookies">
         <p>

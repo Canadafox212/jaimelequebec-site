@@ -54,6 +54,7 @@ export default function Header({ lang, t }) {
   const isPrep     = pathname.startsWith(`/${lang}/preparer-mon-voyage`)
   const isExpr     = pathname.startsWith(`/${lang}/expressions`)
   const isAnimaux  = pathname.startsWith(`/${lang}/animaux`)
+  const isClub     = pathname.startsWith(`/${lang}/club`)
 
   const navLinkClass = (active) =>
     `px-3 py-1.5 rounded-lg transition-colors text-xs font-semibold whitespace-nowrap ${
@@ -102,6 +103,9 @@ export default function Header({ lang, t }) {
           </Link>
           <Link href={`/${lang}/articles`} className={navLinkClass(isArticles)}>
             {t.nav.articles}
+          </Link>
+          <Link href={`/${lang}/club`} className={navLinkClass(isClub)}>
+            Club
           </Link>
         </nav>
 
@@ -219,8 +223,11 @@ export default function Header({ lang, t }) {
             <Link href={`/${lang}/expressions`} onClick={() => setMenuOpen(false)} className={`py-3 px-2 border-b border-gray-100 text-sm font-semibold ${isExpr ? 'text-quebec-blue' : 'text-quebec-navy'}`}>
               {t.nav.expressions ?? 'Expressions québécoises'}
             </Link>
-            <Link href={`/${lang}/animaux`} onClick={() => setMenuOpen(false)} className={`py-3 px-2 text-sm font-semibold ${isAnimaux ? 'text-quebec-blue' : 'text-quebec-navy'}`}>
+            <Link href={`/${lang}/animaux`} onClick={() => setMenuOpen(false)} className={`py-3 px-2 border-b border-gray-100 text-sm font-semibold ${isAnimaux ? 'text-quebec-blue' : 'text-quebec-navy'}`}>
               🐕 {t.nav.animaux ?? 'Voyager avec son chien'}
+            </Link>
+            <Link href={`/${lang}/club`} onClick={() => setMenuOpen(false)} className={`py-3 px-2 text-sm font-semibold ${isClub ? 'text-quebec-blue' : 'text-quebec-navy'}`}>
+              Club
             </Link>
           </nav>
         </div>

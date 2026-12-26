@@ -105,6 +105,11 @@ export default function Footer({ t, lang }) {
                   🐕 {lang === 'fr' ? 'Voyager avec votre chien' : 'Travel with your dog'}
                 </Link>
               </li>
+              <li>
+                <Link href={`/${lang}/club`} className="text-slate-400 hover:text-white transition-colors">
+                  Club
+                </Link>
+              </li>
             </ul>
           </div>
 

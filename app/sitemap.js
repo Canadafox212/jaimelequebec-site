@@ -32,6 +32,7 @@ export default function sitemap() {
     { path: '/preparer-mon-voyage/assurance-voyage', priority: 0.6, freq: 'monthly' },
     { path: '/preparer-mon-voyage/vols-et-aeroports', priority: 0.6, freq: 'monthly' },
     { path: '/preparer-mon-voyage/auto-et-conduite', priority: 0.6, freq: 'monthly' },
+    { path: '/club',       priority: 0.6, freq: 'monthly' },
     { path: '/nouvelles',  priority: 0.7, freq: 'weekly'  },
     { path: '/articles',   priority: 0.7, freq: 'weekly'  },
   ]
