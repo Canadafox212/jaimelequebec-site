@@ -9,13 +9,38 @@ import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
 import EncartAssuranceVoyage from '@/components/EncartAssuranceVoyage'
 import EncartPartenairesHiver from '@/components/EncartPartenairesHiver'
+import EncadreVoyage from '@/components/EncadreVoyage'
+import { discovercarsUrl, expediaAutosUrl } from '@/lib/affiliates'
+import { getAuto } from '@/lib/preparerVoyage'
 
 // Repère placé dans le texte d'un article pour y insérer l'encart soNomad.
 const REPERE_ENCART_SONOMAD = '<!-- encart-sonomad -->'
 // Repère pour l'encart partenaires d'hiver (article « Le Québec en hiver »).
 const REPERE_PARTENAIRES_HIVER = '<!-- partenaires-hiver -->'
+// Repère pour l'encadré des deux loueurs d'auto (article « Conduire au Québec en hiver »).
+const REPERE_LOCATION_AUTO = '<!-- location-auto -->'
 // Découpe le texte à chaque repère ; chaque repère est gardé pour savoir quel encart insérer.
-const DECOUPE_REPERES = new RegExp('(' + [REPERE_ENCART_SONOMAD, REPERE_PARTENAIRES_HIVER].join('|') + ')')
+const DECOUPE_REPERES = new RegExp('(' + [REPERE_ENCART_SONOMAD, REPERE_PARTENAIRES_HIVER, REPERE_LOCATION_AUTO].join('|') + ')')
+
+// Mêmes cartes que la page Auto et conduite, avec des emplacements propres à l'article.
+function cartesLocationAuto(lang) {
+  const t = getAuto(lang)
+  return [
+    {
+      icone: 'auto', titre: t.carte.titre, texte: t.carte.texte,
+      boutons: [
+        { bouton: t.carte.boutonYul, href: discovercarsUrl('yul', lang), emplacement: 'article-conduite-hiver-discovercars-yul' },
+        { bouton: t.carte.boutonYqb, href: discovercarsUrl('yqb', lang), emplacement: 'article-conduite-hiver-discovercars-yqb' },
+      ],
+    },
+    {
+      icone: 'auto', titre: t.carteExpedia.titre, texte: t.carteExpedia.texte,
+      boutons: [
+        { bouton: t.carteExpedia.boutonTout, href: expediaAutosUrl('Montréal', 'article-conduite-hiver-expedia'), emplacement: 'article-conduite-hiver-expedia', expedia: true },
+      ],
+    },
+  ]
+}
 
 export async function generateStaticParams() {
   const articles = getAllArticles()
@@ -112,7 +137,7 @@ export default async function ArticlePage({ params }) {
         )}
 
         {content.corps.split(DECOUPE_REPERES).map((morceau, i, morceaux) => {
-          if (morceau === REPERE_ENCART_SONOMAD || morceau === REPERE_PARTENAIRES_HIVER) return null
+          if (morceau === REPERE_ENCART_SONOMAD || morceau === REPERE_PARTENAIRES_HIVER || morceau === REPERE_LOCATION_AUTO) return null
           const repereAvant = i > 0 ? morceaux[i - 1] : null
           return (
           <div key={i}>
@@ -124,6 +149,11 @@ export default async function ArticlePage({ params }) {
             {repereAvant === REPERE_PARTENAIRES_HIVER && (
               <div className="not-prose my-10 -mx-4 sm:mx-0 sm:rounded-2xl overflow-hidden">
                 <EncartPartenairesHiver />
+              </div>
+            )}
+            {repereAvant === REPERE_LOCATION_AUTO && (
+              <div className="not-prose my-10">
+                <EncadreVoyage titre={lang === 'fr' ? 'Louer une auto au Québec' : 'Rent a car in Québec'} cartes={cartesLocationAuto(lang)} lang={lang} />
               </div>
             )}
             <div className="prose prose-lg prose-headings:font-display prose-headings:text-gray-900 prose-a:text-quebec-blue prose-img:rounded-xl prose-img:shadow-md prose-table:text-sm max-w-none">
