@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
     description: isEn
       ? 'Hundreds of Quebec French words and expressions — with their meaning and French-France equivalent.'
       : 'Des centaines de mots et expressions du vocabulaire québécois — avec leur sens, leur équivalent en français de France.',
-    alternates: getAlternates('/expressions'),
+    alternates: getAlternates('/expressions', lang),
   }
 }
 

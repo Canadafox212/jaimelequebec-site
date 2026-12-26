@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${expr.mot} — ${isEn ? 'Quebec French expression' : 'Expression québécoise'} | J'aime le Québec`,
     description: expr.sens,
-    alternates: getAlternates(`/expressions/${slug}`),
+    alternates: getAlternates(`/expressions/${slug}`, lang),
   }
 }
 

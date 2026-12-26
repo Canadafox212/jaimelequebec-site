@@ -61,7 +61,7 @@ export async function generateMetadata({ params }) {
       images: [{ url: ogUrl, width: 1200, height: 630, alt: title }],
     },
     twitter: { card: 'summary_large_image' },
-    alternates: getAlternates(`/sites/${slug}`),
+    alternates: getAlternates(`/sites/${slug}`, lang),
   }
 }
 

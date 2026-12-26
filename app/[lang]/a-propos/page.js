@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
     description: isEn
       ? "J'aime le Québec is an independent Quebec tourism guide created by Philippe Goupil (Fox) since 2008."
       : "J'aime le Québec est un guide touristique indépendant sur le Québec, créé par Philippe Goupil (Fox) depuis 2008.",
-    alternates: getAlternates('/a-propos'),
+    alternates: getAlternates('/a-propos', lang),
   }
 }
 

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${t.activites.nav_title} — J'aime le Québec`,
     description: t.activites.pick_region_sub,
-    alternates: getAlternates('/activites'),
+    alternates: getAlternates('/activites', lang),
   }
 }
 

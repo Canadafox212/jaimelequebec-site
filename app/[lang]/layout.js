@@ -3,6 +3,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import Mascot from '@/components/Mascot'
 import InstallPrompt from '@/components/InstallPrompt'
+import RootDocument from '@/components/RootDocument'
 import { LANGS, getDictionary } from '@/lib/i18n'
 
 // Manifest par langue — FR par défaut pour les autres langues
@@ -27,12 +28,12 @@ export default async function LangLayout({ children, params }) {
   if (!t) notFound()
 
   return (
-    <>
+    <RootDocument lang={lang}>
       <Header lang={lang} t={t} />
       <main className="flex-1">{children}</main>
       <Footer t={t} lang={lang} />
       <Mascot lang={lang} />
       <InstallPrompt lang={lang} />
-    </>
+    </RootDocument>
   )
 }

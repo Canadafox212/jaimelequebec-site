@@ -9,7 +9,7 @@ export async function generateMetadata({ params }) {
   const isEn = lang === 'en'
   return {
     title: isEn ? 'Legal Notice — J\'aime le Québec' : 'Mentions légales — J\'aime le Québec',
-    alternates: getAlternates('/mentions-legales'),
+    alternates: getAlternates('/mentions-legales', lang),
   }
 }
 

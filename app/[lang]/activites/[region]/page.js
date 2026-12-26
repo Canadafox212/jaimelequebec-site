@@ -56,7 +56,7 @@ export async function generateMetadata({ params }) {
   const nom = r[`nom_${lang}`] ?? r.nom_en ?? r.nom_fr
   return {
     title: `${t.activites.in_region} ${nom} — J'aime le Québec`,
-    alternates: getAlternates(`/activites/${region}`),
+    alternates: getAlternates(`/activites/${region}`, lang),
   }
 }
 

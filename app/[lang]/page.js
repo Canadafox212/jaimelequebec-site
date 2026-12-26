@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `J'aime le Québec — ${t.home.hero_title}`,
     description: t.home.hero_subtitle,
-    alternates: getAlternates(''),
+    alternates: getAlternates('', lang),
   }
 }
 

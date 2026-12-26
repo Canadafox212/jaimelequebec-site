@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const { lang } = await params
   const t = dicts[lang]
   if (!t) notFound()
-  return { title: t.contact.meta_title, alternates: getAlternates('/contact') }
+  return { title: t.contact.meta_title, alternates: getAlternates('/contact', lang) }
 }
 
 export default async function ContactPage({ params }) {
