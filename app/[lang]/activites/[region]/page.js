@@ -7,7 +7,7 @@ import RegionImageBanner from '@/components/RegionImageBanner'
 import PreparerVisite from '@/components/PreparerVisite'
 import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
-import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
+import { REGIONS_AFFILIATION, AUTO_VILLE_REGION } from '@/lib/regionsAffiliation'
 import { compterHebergementsRegion } from '@/lib/hebergementsRegion'
 import { compterRestaurantsEtBarsRegion } from '@/lib/restaurantsRegion'
 import { libellesRestos } from '@/lib/restosLibelles'
@@ -15,10 +15,6 @@ import { locationAutoLien, viatorUrl } from '@/lib/affiliates'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { readFileSync } from 'fs'
 import { join } from 'path'
-
-// Ville du bouton « Location d'auto » des pages région (sinon : ville vérifiée la plus proche du centre de la région).
-// Charlevoix (DiscoverCars Québec) et Îles-de-la-Madeleine (DiscoverCars Gaspé) : exceptions dans lib/affiliates.js.
-const AUTO_VILLE_REGION = { 3: 'Baie-Saint-Paul', 6: 'Saguenay', 9: 'Gatineau', 10: 'Trois-Rivières', 12: 'Sainte-Adèle', 16: 'Les Îles-de-la-Madeleine' }
 
 const REGION_IMAGES = {
   1:  '/images/REGIONS/montréal_.png',

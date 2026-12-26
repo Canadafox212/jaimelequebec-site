@@ -1,31 +1,18 @@
 import { searchViatorProducts } from '@/lib/viator'
-import { withParam, viatorUrl } from '@/lib/affiliates'
-import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
+import { withParam } from '@/lib/affiliates'
+import { getRegion } from '@/lib/activites'
+import BoutonsRegionTheme from '@/components/BoutonsRegionTheme'
 
 // Affiche les meilleures activités Viator bookables pour la région/thème :
 // d'abord celles de la région, puis (s'il y en a moins de 4) celles des villes voisines.
 // Server Component — la clé API reste côté serveur.
-export default async function ViatorWidget({ regionNum, themeId, lang, regionNom }) {
+export default async function ViatorWidget({ regionNum, themeId, lang }) {
   if (themeId === 'hebergement') return null
   const { locales, voisines } = await searchViatorProducts({ regionNum, themeId, count: 6, lang })
   if (!locales.length && !voisines.length) {
-    // Aucune offre Viator locale ni proche : petit lien discret vers une recherche Viator sur la région.
-    const affil = REGIONS_AFFILIATION[regionNum]
-    if (!affil || !regionNom) return null
-    const texteLien = lang === 'fr' ? `Activités en ${regionNom} sur Viator` : `Activities in ${regionNom} on Viator`
-    return (
-      <p className="text-sm text-gray-500">
-        <a
-          href={viatorUrl(lang, `region-${affil.code}-theme`, affil.viatorDest)}
-          target="_blank"
-          rel="noopener noreferrer sponsored nofollow"
-          data-emplacement={`region-${affil.code}-viator-theme`}
-          className="underline underline-offset-2 hover:text-teal-700"
-        >
-          {texteLien} →
-        </a>
-      </p>
-    )
+    // Aucune offre Viator locale ni proche : boutons partenaires (Viator et location d'auto).
+    const region = getRegion(regionNum)
+    return region ? <BoutonsRegionTheme region={region} themeId={themeId} lang={lang} /> : null
   }
 
   const label = lang === 'fr' ? 'Réserver' : 'Book now'

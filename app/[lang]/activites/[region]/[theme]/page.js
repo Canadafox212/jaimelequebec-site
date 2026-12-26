@@ -83,7 +83,7 @@ export default async function ThemeResults({ params }) {
           baleines={(theme === 'sports-nautiques' || theme === 'parcs-jardins-faune') && REGIONS_BALEINES.includes(Number(region))}
           suivi={`r${region}`}
         />
-        <ViatorWidget regionNum={Number(region)} themeId={theme} lang={lang} regionNom={nom} />
+        <ViatorWidget regionNum={Number(region)} themeId={theme} lang={lang} />
         <AvisSection type="activite" cible={theme} lang={lang} />
       </div>
     </>

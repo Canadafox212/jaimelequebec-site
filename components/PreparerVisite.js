@@ -4,7 +4,7 @@ import LienAutoDates from '@/components/LienAutoDates'
 // Illustrations SVG (couleurs du site : bleu #003087, marine #001a4d, rouge #D42B2B)
 const SVG_PROPS = { viewBox: '0 0 64 64', width: 56, height: 56, 'aria-hidden': 'true', focusable: 'false', className: 'shrink-0' }
 
-function IllustrationPaysage() {
+export function IllustrationPaysage() {
   return (
     <svg {...SVG_PROPS}>
       <rect width="64" height="64" rx="12" fill="#E8EEF8" />
@@ -46,7 +46,7 @@ function IllustrationHotel() {
   )
 }
 
-function IllustrationAuto() {
+export function IllustrationAuto() {
   return (
     <svg {...SVG_PROPS}>
       <rect width="64" height="64" rx="12" fill="#E8EEF8" />
