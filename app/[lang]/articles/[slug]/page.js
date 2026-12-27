@@ -9,13 +9,16 @@ import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
 import EncartAssuranceVoyage from '@/components/EncartAssuranceVoyage'
 import EncartPartenairesHiver from '@/components/EncartPartenairesHiver'
+import EncartHebergementCarnaval from '@/components/EncartHebergementCarnaval'
 
 // Repère placé dans le texte d'un article pour y insérer l'encart soNomad.
 const REPERE_ENCART_SONOMAD = '<!-- encart-sonomad -->'
 // Repère pour l'encart partenaires d'hiver (article « Le Québec en hiver »).
 const REPERE_PARTENAIRES_HIVER = '<!-- partenaires-hiver -->'
+// Repère pour l'encart hébergement du Carnaval (article « Carnaval de Québec : où dormir »).
+const REPERE_HEBERGEMENT_CARNAVAL = '<!-- hebergement-carnaval -->'
 // Découpe le texte à chaque repère ; chaque repère est gardé pour savoir quel encart insérer.
-const DECOUPE_REPERES = new RegExp('(' + [REPERE_ENCART_SONOMAD, REPERE_PARTENAIRES_HIVER].join('|') + ')')
+const DECOUPE_REPERES = new RegExp('(' + [REPERE_ENCART_SONOMAD, REPERE_PARTENAIRES_HIVER, REPERE_HEBERGEMENT_CARNAVAL].join('|') + ')')
 
 export async function generateStaticParams() {
   const articles = getAllArticles()
@@ -112,13 +115,18 @@ export default async function ArticlePage({ params }) {
         )}
 
         {content.corps.split(DECOUPE_REPERES).map((morceau, i, morceaux) => {
-          if (morceau === REPERE_ENCART_SONOMAD || morceau === REPERE_PARTENAIRES_HIVER) return null
+          if (morceau === REPERE_ENCART_SONOMAD || morceau === REPERE_PARTENAIRES_HIVER || morceau === REPERE_HEBERGEMENT_CARNAVAL) return null
           const repereAvant = i > 0 ? morceaux[i - 1] : null
           return (
           <div key={i}>
             {repereAvant === REPERE_ENCART_SONOMAD && (
               <div className="not-prose my-10 -mx-4 sm:mx-0 sm:rounded-2xl overflow-hidden">
                 <EncartAssuranceVoyage lang={lang} emplacement={`encart-sonomad-article-${slug}`} />
+              </div>
+            )}
+            {repereAvant === REPERE_HEBERGEMENT_CARNAVAL && (
+              <div className="not-prose my-10 -mx-4 sm:mx-0 sm:rounded-2xl overflow-hidden">
+                <EncartHebergementCarnaval lang={lang} />
               </div>
             )}
             {repereAvant === REPERE_PARTENAIRES_HIVER && (
