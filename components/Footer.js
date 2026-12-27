@@ -125,7 +125,7 @@ export default function Footer({ t, lang }) {
                 </a>
               </li>
               <li>
-                <a href={discovercarsUrl(null, lang)} target="_blank" rel="noopener sponsored" className="text-slate-400 hover:text-white transition-colors">
+                <a href={discovercarsUrl('yul', lang)} target="_blank" rel="noopener sponsored" className="text-slate-400 hover:text-white transition-colors">
                   Discovercars
                 </a>
               </li>

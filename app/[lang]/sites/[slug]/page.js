@@ -13,7 +13,7 @@ import { pageSepaqParcOuReserve } from '@/lib/sepaq'
 import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
-import { bookingSearchUrl, withSid } from '@/lib/affiliates'
+import { bookingSearchUrl, locationAutoLien, withSid } from '@/lib/affiliates'
 import BoutonsHebergement from '@/components/BoutonsHebergement'
 import OuMangerBoire from '@/components/OuMangerBoire'
 import { barsDeLaFiche, compterRestaurantsEtBarsRegion } from '@/lib/restaurantsRegion'
@@ -516,7 +516,7 @@ export default async function AttractionPage({ params }) {
         )}
 
       </div>
-      <div className="mt-10 lg:mt-0"><div className="lg:sticky lg:top-24"><CadreDynamique page="fiches" lang={lang} elements={getElementsCadre(lang)} /></div></div>
+      <div className="mt-10 lg:mt-0"><div className="lg:sticky lg:top-24"><CadreDynamique page="fiches" lang={lang} elements={getElementsCadre(lang)} auto={locationAutoLien({ ville, lat: loc.latitude, lng: loc.longitude, lang, sid: `cadre-auto-${slug}`, region: loc.region_touristique })} /></div></div>
       </div>
     </>
   )
