@@ -22,6 +22,19 @@ const REPERE_LOCATION_AUTO = '<!-- location-auto -->'
 // Découpe le texte à chaque repère ; chaque repère est gardé pour savoir quel encart insérer.
 const DECOUPE_REPERES = new RegExp('(' + [REPERE_ENCART_SONOMAD, REPERE_PARTENAIRES_HIVER, REPERE_LOCATION_AUTO].join('|') + ')')
 
+// Titre de l'encadré location d'auto, par langue (les cartes elles-mêmes : FR pour fr, EN ailleurs, comme la page Auto et conduite).
+const TITRES_LOCATION_AUTO = {
+  fr: 'Louer une auto au Québec',
+  en: 'Rent a car in Québec',
+  es: 'Alquilar un coche en Quebec',
+  de: 'Mietwagen in Québec',
+  pt: 'Alugar um carro no Québec',
+  ru: 'Аренда автомобиля в Квебеке',
+  zh: '在魁北克租车',
+  hi: 'क्यूबेक में कार किराए पर लें',
+  it: "Noleggiare un'auto in Québec",
+}
+
 // Mêmes cartes que la page Auto et conduite, avec des emplacements propres à l'article.
 function cartesLocationAuto(lang) {
   const t = getAuto(lang)
@@ -153,7 +166,7 @@ export default async function ArticlePage({ params }) {
             )}
             {repereAvant === REPERE_LOCATION_AUTO && (
               <div className="not-prose my-10">
-                <EncadreVoyage titre={lang === 'fr' ? 'Louer une auto au Québec' : 'Rent a car in Québec'} cartes={cartesLocationAuto(lang)} lang={lang} />
+                <EncadreVoyage titre={TITRES_LOCATION_AUTO[lang] || TITRES_LOCATION_AUTO.en} cartes={cartesLocationAuto(lang)} lang={lang} />
               </div>
             )}
             <div className="prose prose-lg prose-headings:font-display prose-headings:text-gray-900 prose-a:text-quebec-blue prose-img:rounded-xl prose-img:shadow-md prose-table:text-sm max-w-none">
