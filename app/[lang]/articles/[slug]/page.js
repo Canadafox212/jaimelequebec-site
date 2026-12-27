@@ -91,7 +91,7 @@ export default async function ArticlePage({ params }) {
       {/* Hero */}
       <div className="relative h-72 md:h-96 overflow-hidden">
         {bannerSrc && (bannerSrc.startsWith('/') || bannerSrc.startsWith('http')) ? (
-          <Image src={bannerSrc} alt={content.titre} fill className="object-cover object-top" priority sizes="100vw" />
+          <Image src={bannerSrc} alt={content.titre} fill className="object-cover" style={{ objectPosition: article.photo_position || 'top' }} priority sizes="100vw" />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-quebec-blue to-quebec-navy" />
         )}
