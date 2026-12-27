@@ -11,14 +11,13 @@ import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
 import { compterHebergementsRegion } from '@/lib/hebergementsRegion'
 import { compterRestaurantsEtBarsRegion } from '@/lib/restaurantsRegion'
 import { libellesRestos } from '@/lib/restosLibelles'
-import { locationAutoLien, viatorUrl } from '@/lib/affiliates'
+import { locationAutoRegion, viatorUrl } from '@/lib/affiliates'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import { readFileSync } from 'fs'
 import { join } from 'path'
 
-// Ville du bouton « Location d'auto » des pages région (sinon : ville vérifiée la plus proche du centre de la région).
-// Charlevoix (DiscoverCars Québec) et Îles-de-la-Madeleine (DiscoverCars Gaspé) : exceptions dans lib/affiliates.js.
-const AUTO_VILLE_REGION = { 3: 'Baie-Saint-Paul', 6: 'Saguenay', 9: 'Gatineau', 10: 'Trois-Rivières', 12: 'Sainte-Adèle', 16: 'Les Îles-de-la-Madeleine' }
+// Bouton « Location d'auto » des pages région : ville de la région dans lib/affiliates.js (AUTO_VILLE_REGION),
+// sinon ville Expedia vérifiée la plus proche du centre de la région. Même lien pour la carte du cadre « À découvrir ».
 
 const REGION_IMAGES = {
   1:  '/images/REGIONS/montréal_.png',
@@ -118,7 +117,7 @@ export default async function RegionThemes({ params }) {
             hotelHref={affil.booking(lang)}
             hotelPageHref={compterHebergementsRegion(r.num) > 0 ? `/${lang}/activites/${r.num}/hebergements` : undefined}
             viatorTexte={affil.viatorDest}
-            autoHref={locationAutoLien({ ville: AUTO_VILLE_REGION[r.num], lat: r.lat, lng: r.lng, lang, sid: `region-${affil.code}-auto` })}
+            autoHref={locationAutoRegion({ num: r.num, lang, sid: `region-${affil.code}-auto` })}
           />
         )}
 
@@ -155,7 +154,7 @@ export default async function RegionThemes({ params }) {
           </p>
         )}
 
-        <div className="mt-10 max-w-xl"><CadreDynamique page="regions" lang={lang} elements={getElementsCadre(lang)} /></div>
+        <div className="mt-10 max-w-xl"><CadreDynamique page="regions" lang={lang} elements={getElementsCadre(lang)} auto={locationAutoRegion({ num: r.num, lang, sid: `cadre-auto-${affil?.code ?? r.num}` })} /></div>
 
         {/* ── JAMAIS SANS VOTRE CHIEN ? ─────────────────────────────── */}
         {sitesChien.length > 0 && (

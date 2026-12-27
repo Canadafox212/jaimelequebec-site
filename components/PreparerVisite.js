@@ -154,7 +154,7 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
       label: isFr ? "Location d'auto" : 'Car rental',
       // Fiches : DiscoverCars près de Montréal et Québec, Expedia ailleurs (lib/affiliates.js, locationAutoLien).
       // Pages région : autoHref est un objet { href, expedia } calculé par la page.
-      ...(estRegion ? autoHref : locationAutoLien({ ville, lat, lng, lang, sid: emp('auto') })),
+      ...(estRegion ? autoHref : locationAutoLien({ ville, lat, lng, lang, sid: emp('auto'), region })),
     },
   ]
 
