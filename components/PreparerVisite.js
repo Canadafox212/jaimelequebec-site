@@ -1,5 +1,6 @@
 import { bookingSearchUrl, bookingRegionUrl, discovercarsUrl, locationAutoLien, skipUrl, viatorUrl, withSid } from '@/lib/affiliates'
 import LienAutoDates from '@/components/LienAutoDates'
+import LienAutoParRegion from '@/components/LienAutoParRegion'
 
 // Illustrations SVG (couleurs du site : bleu #003087, marine #001a4d, rouge #D42B2B)
 const SVG_PROPS = { viewBox: '0 0 64 64', width: 56, height: 56, 'aria-hidden': 'true', focusable: 'false', className: 'shrink-0' }
@@ -82,7 +83,7 @@ function IllustrationRepas() {
 // toutQuebec (page /sites, sans région) : 4 boutons valables pour tout le Québec, emplacements « sites-boutons-… ».
 // repasLivre (fiches de lieux /sites seulement) : bouton Skip « Repas livré » si Skip livre dans la ville.
 // activitesHref (fiches de parcs et réserves Sépaq) : le bouton Activités mène à cette page (non affiliée) au lieu de Viator.
-export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, hotelPageHref, viatorTexte, autoHref, toutQuebec, activitesHref, repasLivre }) {
+export default function PreparerVisite({ slug, ville, lat, lng, region, lang, titre, sousTitre, code, hotelHref, hotelPageHref, viatorTexte, autoHref, autoParRegion, toutQuebec, activitesHref, repasLivre }) {
   const isFr = lang === 'fr'
   const norm = (s) => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
   const estRegion = code != null
@@ -115,7 +116,9 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
       emplacement: `${EMP}-auto`,
       Icon: IllustrationAuto,
       label: isFr ? "Location d'auto" : 'Car rental',
-      href: discovercarsUrl('yul', lang), // aéroport de Montréal (YUL)
+      href: discovercarsUrl('yul', lang), // aéroport de Montréal (YUL), sans filtre de région
+      // Annuaire /sites : avec ?region=, le lien de la région (voir components/LienAutoParRegion.js)
+      ...(autoParRegion ? { parRegion: autoParRegion } : {}),
     },
   ]
 
@@ -180,10 +183,10 @@ export default function PreparerVisite({ slug, ville, lat, lng, region, lang, ti
         {sousTitre ?? (toutQuebec ? (isFr ? 'Au Québec' : 'In Québec') : (isFr ? `à ${ville}` : `in ${ville}`))}
       </p>
       <div className={estRegion || toutQuebec ? 'grid grid-cols-2 sm:grid-cols-4 gap-3' : quatreSurFiche ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3' : 'grid grid-cols-1 sm:grid-cols-3 gap-3'}>
-        {boutons.map((b) => { const Lien = b.expedia ? LienAutoDates : 'a'; return (
+        {boutons.map((b) => { const Lien = b.parRegion ? LienAutoParRegion : b.expedia ? LienAutoDates : 'a'; return (
           <Lien
             key={b.emplacement}
-            href={b.href}
+            {...(b.parRegion ? { defaut: { href: b.href }, parRegion: b.parRegion } : { href: b.href })}
             {...(b.interne
               ? { 'data-ancre-interne': b.emplacement }
               : b.interneSimple
