@@ -43,10 +43,17 @@ function Browser({ sp, lang, t, regions, themes, themesDisponibles, attractions,
 
   const displayThemes = useMemo(() => {
     const base = regionNum ? attractions.filter((a) => a.rn === regionNum) : attractions
+    // Thèmes qui ont du contenu dans /activites (pour la région choisie, sinon dans au moins une région).
+    // Un bouton gris (0 lieu dans l'annuaire) n'est affiché que s'il mène à une page non vide.
+    const avecActivites = new Set(regionNum
+      ? (preciseByRegion[regionNum] ?? [])
+      : Object.values(preciseByRegion).flat())
     return themes
       .map((th) => ({ theme: th, count: base.filter((a) => a.th === th.id).length }))
+      .filter(({ theme, count }) =>
+        count > 0 || avecActivites.has(theme.id) || (theme.id === 'hebergement' && !!regionNum))
       .sort((a, b) => b.count - a.count)
-  }, [attractions, themes, regionNum])
+  }, [attractions, themes, regionNum, preciseByRegion])
 
   const regionGeo = regionNum ? regions.find((r) => r.num === regionNum) : null
   const regionDescText = regionNum ? (regionsDesc[String(regionNum)] ?? null) : null
@@ -115,8 +122,10 @@ function Browser({ sp, lang, t, regions, themes, themesDisponibles, attractions,
               {displayThemes.map(({ theme, count }) => {
                 const nom = theme[`nom_${lang}`] ?? theme.nom_en ?? theme.nom_fr
                 const inAnnuaire = count > 0
+                // Hébergement : pas de lieux dans le thème, on mène à la page des hébergements de la région
                 const href = inAnnuaire
                   ? regionNum ? `/${lang}/sites?region=${regionNum}&theme=${theme.id}` : `/${lang}/sites?theme=${theme.id}`
+                  : theme.id === 'hebergement' && regionNum ? `/${lang}/activites/${regionNum}/hebergements`
                   : regionNum ? `/${lang}/activites/${regionNum}/${theme.id}` : `/${lang}/activites/tout?theme=${theme.id}`
                 return (
                   <Link
