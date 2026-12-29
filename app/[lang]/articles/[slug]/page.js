@@ -10,6 +10,7 @@ import { getElementsCadre } from '@/lib/cadreDynamique'
 import EncartAssuranceVoyage from '@/components/EncartAssuranceVoyage'
 import EncartPartenairesHiver from '@/components/EncartPartenairesHiver'
 import EncadreVoyage from '@/components/EncadreVoyage'
+import EncartGroupeFacebook from '@/components/EncartGroupeFacebook'
 import { discovercarsUrl, expediaAutosUrl } from '@/lib/affiliates'
 import { getAuto } from '@/lib/preparerVoyage'
 
@@ -211,6 +212,11 @@ export default async function ArticlePage({ params }) {
           </div>
           )
         })}
+
+        {/* Groupe Facebook : inviter le lecteur à poser ses questions */}
+        <div className="mt-12">
+          <EncartGroupeFacebook lang={lang} variante="article" />
+        </div>
 
         <div className="mt-12 pt-8 border-t border-gray-100 flex items-center justify-between">
           <Link href={`/${lang}/articles`} className="text-sm font-bold text-quebec-blue hover:underline">

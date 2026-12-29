@@ -30,7 +30,7 @@ const fr = {
     see_all_annuaire: "Consulter tout l'annuaire →",
     welcome_title: "CHÈRES VOYAGEUSES, CHERS VOYAGEURS, BIENVENUE !",
     welcome_text_pre: "J'aime le Québec, c'est avant tout une ",
-    welcome_facebook_label: "communauté Facebook de 55 000 membres passionnés",
+    welcome_facebook_label: "communauté Facebook de plus de 55 000 membres passionnés",
     welcome_text_mid: " qui échangent à propos de leurs expériences québécoises depuis 2008. Par le biais de ",
     welcome_sites_label: "200 sites sélectionnés avec soin",
     welcome_text_post: ", notre guide touristique constitue la synthèse de toutes ces années d'exploration et de découvertes afin de vous proposer le meilleur du Québec en un seul endroit.",

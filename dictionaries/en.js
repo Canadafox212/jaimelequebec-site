@@ -30,7 +30,7 @@ const en = {
     see_all_annuaire: "Browse the full directory →",
     welcome_title: "DEAR TRAVELLERS, WELCOME!",
     welcome_text_pre: "J'aime le Québec is first and foremost a ",
-    welcome_facebook_label: "Facebook community of 55,000 passionate members",
+    welcome_facebook_label: "Facebook community of more than 55,000 passionate members",
     welcome_text_mid: " who have been sharing their Québec experiences since 2008. Through ",
     welcome_sites_label: "200 carefully selected sites",
     welcome_text_post: ", our travel guide brings together all these years of exploration and discovery to offer you the best of Québec in one place.",

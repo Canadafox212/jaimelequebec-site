@@ -30,7 +30,7 @@ const hi = {
     see_all_annuaire: "पूरी निर्देशिका देखें →",
     welcome_title: "प्रिय यात्रियों, स्वागत है!",
     welcome_text_pre: "J'aime le Québec सबसे पहले ",
-    welcome_facebook_label: "55,000 उत्साही सदस्यों का एक Facebook समुदाय",
+    welcome_facebook_label: "55,000 से अधिक उत्साही सदस्यों का एक Facebook समुदाय",
     welcome_text_mid: " है जो 2008 से क्यूबेक के अनुभव साझा करते हैं। ",
     welcome_sites_label: "200 सावधानीपूर्वक चुने गए स्थलों",
     welcome_text_post: " के माध्यम से, हमारा पर्यटन गाइड क्यूबेक का सर्वोत्तम एक ही स्थान पर प्रस्तुत करता है।",
