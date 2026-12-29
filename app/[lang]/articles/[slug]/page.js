@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { getAllArticles, getArticleBySlug, articleInLang } from '@/lib/articles'
+import { getAllArticles, getArticleBySlug, articleInLang, articleExists } from '@/lib/articles'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
 import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
@@ -92,6 +92,8 @@ export default async function ArticlePage({ params }) {
   const t = dicts[lang]
   if (!t) notFound()
   const article = getArticleBySlug(slug, lang)
+  // Article caché, pas encore publié ou absent dans cette langue : retour à la liste des articles plutôt qu'une page 404.
+  if (!article && articleExists(slug)) redirect(`/${lang}/articles`)
   if (!article) notFound()
 
   const content = article[lang] || article.en || article.fr
