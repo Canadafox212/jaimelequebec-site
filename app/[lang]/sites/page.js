@@ -4,7 +4,8 @@ import PreparerVisite from '@/components/PreparerVisite'
 import { getAllAttractions, getFiltres, getAttractionImageSrc } from '@/lib/attractions'
 import { getTaxonomie, getRegionThemes } from '@/lib/activites'
 import { dicts, LANGS, getAlternates } from '@/lib/i18n'
-import { viatorUrl } from '@/lib/affiliates'
+import { locationAutoRegion, viatorUrl } from '@/lib/affiliates'
+import { REGIONS_AFFILIATION } from '@/lib/regionsAffiliation'
 import regionsDesc from '@/data/regions-descriptions.json'
 import animauxData from '@/data/animaux.json'
 import pmrData from '@/data/pmr.json'
@@ -42,6 +43,12 @@ export default async function AttractionsPage({ params }) {
   const t = dicts[lang]
   if (!t) notFound()
   const filtres = getFiltres()
+  // Bouton « Location d'auto » quand l'annuaire est filtré par région (?region=) : même lien que la page de la région.
+  const autoParRegion = {}
+  for (const r of filtres.regions) {
+    const lien = locationAutoRegion({ num: r.num, lang, sid: `sites-boutons-auto-${REGIONS_AFFILIATION[r.num]?.code ?? r.num}` })
+    if (lien) autoParRegion[r.num] = { href: lien.href, expedia: !!lien.expedia }
+  }
   const all = getAllAttractions()
   const tax = getTaxonomie()
 
@@ -138,7 +145,7 @@ export default async function AttractionsPage({ params }) {
         petMap={petMap}
         pmrMap={pmrData}
         viatorHref={viatorUrl(lang, 'sites')}
-        boutonsPartenaires={<PreparerVisite lang={lang} toutQuebec />}
+        boutonsPartenaires={<PreparerVisite lang={lang} toutQuebec autoParRegion={autoParRegion} />}
       />
     </>
   )

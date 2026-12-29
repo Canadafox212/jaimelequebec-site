@@ -334,7 +334,7 @@ export default async function HomePage({ params }) {
                   {lang === 'fr' ? 'Hôtels & hébergements' : 'Hotels & accommodations'}
                 </span>
               </a>
-              <a href={discovercarsUrl(null, lang)} target="_blank" rel="noopener sponsored"
+              <a href={discovercarsUrl('yul', lang)} target="_blank" rel="noopener sponsored"
                 className="flex flex-col items-center gap-2 bg-slate-800 text-white rounded-xl p-4 hover:bg-slate-900 transition-colors text-center">
                 <span className="font-bold text-sm">DiscoverCars</span>
                 <span className="text-xs text-slate-300 leading-snug">

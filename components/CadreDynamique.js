@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import LienAutoDates from '@/components/LienAutoDates'
 
 // true = les cartes défilent (ancien comportement), false = une carte fixe tirée au hasard pondéré à chaque page vue
 const ROTATION = false
@@ -69,10 +70,12 @@ const ILLUSTRATIONS = {
 //   les animations ») : les cartes sont alors empilées dans la même cellule pour garder une hauteur stable.
 // page : 'fiches' | 'articles' | 'regions' (filtre la colonne « pages » de la feuille).
 // elements : éléments du code, utilisés si la route /api/cadre est inaccessible.
+// auto : { href, expedia } du bouton « Location d'auto » de la page (pages région et fiches). S'il est donné,
+//   il remplace le lien de la carte « discovercars » (code ou feuille) : Expedia hors Montréal et Québec, avec dates.
 const DUREE_DEFAUT = 8
 const DUREE_MIN = 3
 
-export default function CadreDynamique({ elements, lang, page }) {
+export default function CadreDynamique({ elements, lang, page, auto }) {
   const [liste, setListe] = useState([])
   const [courant, setCourant] = useState(0)
   const [pause, setPause] = useState(false)
@@ -157,17 +160,19 @@ export default function CadreDynamique({ elements, lang, page }) {
       </div>
       {actifs && (
         <div className="mt-4 grid">
-          {liste.map((el, i) => {
+          {liste.map((brut, i) => {
             if (!ROTATION && i !== courant) return null
+            const el = brut.id === 'discovercars' && auto?.href ? { ...brut, lien: auto.href, expedia: !!auto.expedia } : brut
+            const Lien = el.expedia ? LienAutoDates : 'a'
             const visible = i === courant
             const partenaire = el.type === 'partenaire'
             const Icon = ILLUSTRATIONS[el.illustration] ?? ILLUSTRATIONS.region
             return (
-              <a
+              <Lien
                 key={el.id}
                 href={el.lien}
                 {...(partenaire
-                  ? { target: '_blank', rel: 'sponsored noopener', 'data-emplacement': `cadre-${el.id}` }
+                  ? { target: '_blank', rel: 'sponsored noopener', 'data-emplacement': el.expedia ? 'cadre-auto-expedia' : `cadre-${el.id}` }
                   : { 'data-clic-interne': `cadre-${el.id}` })}
                 data-annonce={el.id}
                 aria-hidden={!visible}
@@ -184,7 +189,7 @@ export default function CadreDynamique({ elements, lang, page }) {
                   {el.bouton && <span className="mt-2 inline-block rounded-full bg-quebec-blue px-3 py-1 text-xs font-semibold text-white">{el.bouton}</span>}
                 </span>
                 <span aria-hidden="true" className="text-slate-300 transition-colors group-hover:text-quebec-blue">{partenaire ? '↗' : '→'}</span>
-              </a>
+              </Lien>
             )
           })}
         </div>

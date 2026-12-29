@@ -1,13 +1,12 @@
 // Service Worker — J'aime le Québec
 // Bump CACHE_VER to invalidate all caches on next deploy
-const CACHE_VER     = 'v1'
+const CACHE_VER     = 'v2'
 const SHELL_CACHE   = `jlq-shell-${CACHE_VER}`
 const PAGES_CACHE   = `jlq-pages-${CACHE_VER}`
 const IMAGES_CACHE  = `jlq-images-${CACHE_VER}`
 const ALL_CACHES    = [SHELL_CACHE, PAGES_CACHE, IMAGES_CACHE]
 
 const IMAGES_MAX    = 60   // max entries in image cache
-const PAGES_TTL_MS  = 7 * 24 * 60 * 60 * 1000  // 7 days
 
 // Pre-cache only lightweight stable assets; hashed _next/static handled on demand
 const PRECACHE_URLS = [
@@ -64,9 +63,11 @@ self.addEventListener('fetch', (e) => {
     return
   }
 
-  // HTML pages (accept: text/html) → stale-while-revalidate with TTL
+  // HTML pages (accept: text/html) → network-first : toujours la version en ligne,
+  // la copie en cache ne sert que hors connexion (sinon une page ancienne, avec des
+  // liens vers des articles retirés, pouvait s'afficher pendant des jours).
   if (request.headers.get('accept')?.includes('text/html')) {
-    e.respondWith(staleWhileRevalidateTTL(request, PAGES_CACHE, PAGES_TTL_MS))
+    e.respondWith(networkFirstPage(request, PAGES_CACHE))
     return
   }
 
@@ -103,39 +104,21 @@ async function cacheFirstWithLimit(request, cacheName, max) {
   return response
 }
 
-async function staleWhileRevalidateTTL(request, cacheName, ttlMs) {
-  const cache  = await caches.open(cacheName)
-  const cached = await cache.match(request)
-
-  if (cached) {
-    const cachedAt = cached.headers.get('sw-cached-at')
-    const fresh = !cachedAt || (Date.now() - Number(cachedAt)) < ttlMs
-
-    // Revalidate in background regardless of freshness
-    const revalidate = fetch(request).then((response) => {
-      if (response.ok) {
-        const headers = new Headers(response.headers)
-        headers.set('sw-cached-at', String(Date.now()))
-        const stamped = new Response(response.body, { status: response.status, headers })
-        cache.put(request, stamped)
-      }
-    }).catch(() => {})
-
-    if (fresh) return cached
-    // TTL expired: wait for fresh response
-    await revalidate
-    return (await cache.match(request)) || cached
+async function networkFirstPage(request, cacheName) {
+  const cache = await caches.open(cacheName)
+  try {
+    const response = await fetch(request)
+    if (response.ok) {
+      const headers = new Headers(response.headers)
+      headers.set('sw-cached-at', String(Date.now()))
+      cache.put(request, new Response(response.clone().body, { status: response.status, headers }))
+    }
+    return response
+  } catch {
+    const cached = await cache.match(request)
+    if (cached) return cached
+    return new Response('Hors connexion / Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
   }
-
-  // Not in cache: fetch, stamp, store
-  const response = await fetch(request)
-  if (response.ok) {
-    const headers = new Headers(response.headers)
-    headers.set('sw-cached-at', String(Date.now()))
-    const stamped = new Response(response.clone().body, { status: response.status, headers })
-    cache.put(request, stamped)
-  }
-  return response
 }
 
 async function networkFirst(request) {
