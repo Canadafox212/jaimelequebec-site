@@ -44,6 +44,11 @@ export default async function PreparerMonVoyagePage({ params }) {
   const classeLien = 'font-semibold text-quebec-blue underline-offset-2 hover:underline'
   const LigneAvecLien = ({ c }) => (
     <>
+      {c.morceaux && c.morceaux.map((m, i) => (
+        typeof m === 'string'
+          ? <span key={i}>{m}</span>
+          : <a key={i} href={m.href} target="_blank" rel="noopener" className={classeLien}>{m.libelle}</a>
+      ))}
       {c.debut}
       {c.lien && (
         <Link href={liensInternes[c.lien].href} data-clic-interne={liensInternes[c.lien].clic} className={classeLien}>{c.libelle}</Link>
