@@ -50,7 +50,6 @@ const NOM_TYPE = { site: 'fiche du lieu', region: 'région', activite: 'activit�
 
 async function prevenirPhilippe(avis, jeton, origine) {
   const cle = process.env.BREVO_API_KEY
-  if (!cle) { console.error('avis: config_manquante BREVO_API_KEY'); return false }
 
   const lien = `${origine}/api/avis/moderer?id=${avis.id}&jeton=${jeton}`
   const pageVue = avis.page ? `https://jaimelequebec.com${avis.page}` : null
@@ -72,6 +71,27 @@ async function prevenirPhilippe(avis, jeton, origine) {
       <p style="font-size:12px;color:#64748b">Le bouton ouvre une page où tu choisis « Publier » ou « Refuser ». Sans réponse de ta part, l'avis est effacé au bout de 60 jours.</p>
     </div>`
 
+  const sujet = `Nouvel avis à vérifier : ${avis.prenom} (${'★'.repeat(avis.note)})`
+
+  // Même service d'envoi que le formulaire de contact (Resend, clé RENVOYER_JMLQ).
+  const cleResend = process.env.RENVOYER_JMLQ
+  if (cleResend) {
+    try {
+      const reponse = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${cleResend}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: EXPEDITEUR, to: DESTINATAIRE, subject: sujet, html }),
+      })
+      if (reponse.ok) return true
+      const detail = await reponse.json().catch(() => ({}))
+      console.error('avis: resend', reponse.status, detail.name, String(detail.message ?? '').replace(/[^\s@"']+@[^\s@"']+/g, '[adresse]'))
+    } catch (e) {
+      console.error('avis: resend', 'appel impossible', e?.name)
+    }
+  }
+
+  // Repli : Brevo (demande que la clé ait le droit « courriels transactionnels »).
+  if (!cle) return false
   try {
     const reponse = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -79,7 +99,7 @@ async function prevenirPhilippe(avis, jeton, origine) {
       body: JSON.stringify({
         sender: { name: "J'aime le Québec", email: EXPEDITEUR },
         to: [{ email: DESTINATAIRE }],
-        subject: `Nouvel avis à vérifier : ${avis.prenom} (${'★'.repeat(avis.note)})`,
+        subject: sujet,
         htmlContent: html,
       }),
     })
