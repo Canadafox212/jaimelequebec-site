@@ -10,6 +10,7 @@ import { getElementsCadre } from '@/lib/cadreDynamique'
 import EncartAssuranceVoyage from '@/components/EncartAssuranceVoyage'
 import EncartPartenairesHiver from '@/components/EncartPartenairesHiver'
 import EncartHebergementCarnaval from '@/components/EncartHebergementCarnaval'
+import EncartSortiesMotoneige from '@/components/EncartSortiesMotoneige'
 import EncadreVoyage from '@/components/EncadreVoyage'
 import EncartGroupeFacebook from '@/components/EncartGroupeFacebook'
 import { discovercarsUrl, expediaAutosUrl } from '@/lib/affiliates'
@@ -23,8 +24,10 @@ const REPERE_PARTENAIRES_HIVER = '<!-- partenaires-hiver -->'
 const REPERE_LOCATION_AUTO = '<!-- location-auto -->'
 // Repère pour l'encart hébergement du Carnaval (article « Carnaval de Québec : où dormir »).
 const REPERE_HEBERGEMENT_CARNAVAL = '<!-- hebergement-carnaval -->'
+// Repère pour l'encart sorties en motoneige (article « Motoneige au Québec : préparer sa première randonnée »).
+const REPERE_SORTIES_MOTONEIGE = '<!-- sorties-motoneige -->'
 // Découpe le texte à chaque repère ; chaque repère est gardé pour savoir quel encart insérer.
-const DECOUPE_REPERES = new RegExp('(' + [REPERE_ENCART_SONOMAD, REPERE_PARTENAIRES_HIVER, REPERE_LOCATION_AUTO, REPERE_HEBERGEMENT_CARNAVAL].join('|') + ')')
+const DECOUPE_REPERES = new RegExp('(' + [REPERE_ENCART_SONOMAD, REPERE_PARTENAIRES_HIVER, REPERE_LOCATION_AUTO, REPERE_HEBERGEMENT_CARNAVAL, REPERE_SORTIES_MOTONEIGE].join('|') + ')')
 
 // Titre de l'encadré location d'auto, par langue (les cartes elles-mêmes : FR pour fr, EN ailleurs, comme la page Auto et conduite).
 const TITRES_LOCATION_AUTO = {
@@ -156,7 +159,7 @@ export default async function ArticlePage({ params }) {
         )}
 
         {content.corps.split(DECOUPE_REPERES).map((morceau, i, morceaux) => {
-          if (morceau === REPERE_ENCART_SONOMAD || morceau === REPERE_PARTENAIRES_HIVER || morceau === REPERE_LOCATION_AUTO || morceau === REPERE_HEBERGEMENT_CARNAVAL) return null
+          if (morceau === REPERE_ENCART_SONOMAD || morceau === REPERE_PARTENAIRES_HIVER || morceau === REPERE_LOCATION_AUTO || morceau === REPERE_HEBERGEMENT_CARNAVAL || morceau === REPERE_SORTIES_MOTONEIGE) return null
           const repereAvant = i > 0 ? morceaux[i - 1] : null
           return (
           <div key={i}>
@@ -168,6 +171,11 @@ export default async function ArticlePage({ params }) {
             {repereAvant === REPERE_HEBERGEMENT_CARNAVAL && (
               <div className="not-prose my-10 -mx-4 sm:mx-0 sm:rounded-2xl overflow-hidden">
                 <EncartHebergementCarnaval lang={lang} />
+              </div>
+            )}
+            {repereAvant === REPERE_SORTIES_MOTONEIGE && (
+              <div className="not-prose my-10 -mx-4 sm:mx-0 sm:rounded-2xl overflow-hidden">
+                <EncartSortiesMotoneige lang={lang} />
               </div>
             )}
             {repereAvant === REPERE_PARTENAIRES_HIVER && (
