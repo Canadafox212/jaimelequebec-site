@@ -1,44 +1,19 @@
 'use client'
 import { useState, useEffect } from 'react'
 import QuebecRegionMap from './QuebecRegionMap'
+import { textesAvis, dateAvis } from '@/lib/avisTextes'
 
-const T = {
-  fr: {
-    results_for: 'RÉSULTATS POUR',
-    results:     'résultats',
-    write:       'Laisser un avis',
-    first:       'Soyez le premier à laisser un avis !',
-    n_avis:      (n) => `${n} avis · voir`,
-    hide:        'Fermer',
-    prenom:      'Prénom',
-    ville:       'Ville (pays)',
-    note:        'Note',
-    texte_ph:    'Votre expérience dans cette région… (10–500 caractères)',
-    submit:         'Publier',
-    submitting:     'Publication…',
-    success:        'Merci ! Votre avis a été publié.',
-    error:          'Erreur, réessayez.',
-    note_required:  'Choisissez une note avant de publier',
-    le:             'le',
-  },
-  en: {
-    results_for:    'RESULTS FOR',
-    results:        'results',
-    write:          'Leave a review',
-    first:          'Be the first to leave a review!',
-    n_avis:         (n) => `${n} review${n > 1 ? 's' : ''} · view`,
-    hide:           'Close',
-    prenom:         'First name',
-    ville:          'City (country)',
-    note:           'Rating',
-    texte_ph:       'Your experience in this region… (10–500 characters)',
-    submit:         'Publish',
-    submitting:     'Publishing…',
-    success:        'Thank you! Your review has been published.',
-    error:          'Error, please try again.',
-    note_required:  'Please choose a rating before publishing',
-    le:             'on',
-  },
+// Les textes du formulaire viennent de lib/avisTextes.js ; seuls les en-têtes de la bannière restent ici.
+const BANNIERE = {
+  fr: { results_for: 'RÉSULTATS POUR', results: 'résultats' },
+  en: { results_for: 'RESULTS FOR', results: 'results' },
+  es: { results_for: 'RESULTADOS PARA', results: 'resultados' },
+  de: { results_for: 'ERGEBNISSE FÜR', results: 'Ergebnisse' },
+  pt: { results_for: 'RESULTADOS PARA', results: 'resultados' },
+  ru: { results_for: 'РЕЗУЛЬТАТЫ ДЛЯ', results: 'результатов' },
+  zh: { results_for: '搜索结果：', results: '个结果' },
+  hi: { results_for: 'परिणाम:', results: 'परिणाम' },
+  it: { results_for: 'RISULTATI PER', results: 'risultati' },
 }
 
 function Stars({ value, onChange, size = 'md' }) {
@@ -69,11 +44,8 @@ function Stars({ value, onChange, size = 'md' }) {
 }
 
 function AvisRow({ avis, lang }) {
-  const t = T[lang] ?? T.en
-  const date = new Date(avis.date).toLocaleDateString(
-    lang === 'fr' ? 'fr-FR' : 'en-US',
-    { day: 'numeric', month: 'short', year: 'numeric' }
-  )
+  const t = textesAvis(lang)
+  const date = dateAvis(avis.date, lang, 'short')
   return (
     <div className="flex items-start gap-3 py-3 border-t border-slate-100 first:border-0">
       <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-white font-bold text-xs shrink-0">
@@ -93,7 +65,7 @@ function AvisRow({ avis, lang }) {
 }
 
 export default function RegionAvisBanner({ regionNum, nom, resultCount, lang }) {
-  const t = T[lang] ?? T.en
+  const t = { ...textesAvis(lang), ...(BANNIERE[lang] ?? BANNIERE.en), hide: textesAvis(lang).close, first: textesAvis(lang).no_avis }
   const cible = String(regionNum)
 
   const [avis,     setAvis]     = useState([])
@@ -123,16 +95,16 @@ export default function RegionAvisBanner({ regionNum, nom, resultCount, lang }) 
       const res = await fetch('/api/avis', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ prenom, ville, note, texte, type: 'region', cible, _hp: '' }),
+        body:    JSON.stringify({ prenom, ville, note, texte, type: 'region', cible, lang, page: window.location.pathname + window.location.search, _hp: '' }),
       })
       const data = await res.json()
       if (data.ok) {
-        setAvis(prev => [data.avis, ...prev])
+        // L'avis attend l'accord de Philippe : il n'apparaît pas tout de suite dans la liste.
         setStatus('ok')
         setPrenom(''); setVille(''); setNote(0); setTexte('')
-        setTimeout(() => { setStatus(null); setPanel('list') }, 2500)
+        setTimeout(() => { setStatus(null); setPanel(null) }, 6000)
       } else {
-        setStatus('error')
+        setStatus(data.error === 'trop' ? 'trop' : 'error')
       }
     } catch {
       setStatus('error')
@@ -229,13 +201,13 @@ export default function RegionAvisBanner({ regionNum, nom, resultCount, lang }) 
             <textarea
               value={texte} onChange={e => setTexte(e.target.value)}
               rows={3} minLength={10} maxLength={500} required
-              placeholder={t.texte_ph}
+              placeholder={t.texte_ph_region}
               className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white resize-none"
             />
             <p className="text-xs text-gray-400 mt-0.5 text-right">{texte.length}/500</p>
           </div>
 
-          {status === 'error' && <p className="text-sm text-red-600 font-medium">{t.error}</p>}
+          {(status === 'error' || status === 'trop') && <p className="text-sm text-red-600 font-medium">{status === 'trop' ? t.trop : t.error}</p>}
 
           <div className="flex gap-3 items-center">
             <button

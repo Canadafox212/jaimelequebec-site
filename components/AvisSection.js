@@ -1,46 +1,8 @@
 'use client'
 import { useState, useEffect } from 'react'
+import { textesAvis, dateAvis } from '@/lib/avisTextes'
 
-const T = {
-  fr: {
-    title:       'Avis des voyageurs',
-    write:       'Laisser un avis',
-    prenom:      'Prénom',
-    ville:       'Ville (pays)',
-    note:        'Note',
-    texte:       'Votre avis',
-    texte_ph:    'Partagez votre expérience… (10 à 500 caractères)',
-    submit:         'Publier mon avis',
-    submitting:     'Publication…',
-    success:        'Merci ! Votre avis a été publié.',
-    error:          'Une erreur est survenue. Réessayez.',
-    no_avis:        'Soyez le premier à laisser un avis !',
-    note_required:  'Choisissez une note avant de publier',
-    le:             'le',
-  },
-  en: {
-    title:          'Traveller reviews',
-    write:          'Leave a review',
-    prenom:         'First name',
-    ville:          'City (country)',
-    note:           'Rating',
-    texte:          'Your review',
-    texte_ph:       'Share your experience… (10 to 500 characters)',
-    submit:         'Publish my review',
-    submitting:     'Publishing…',
-    success:        'Thank you! Your review has been published.',
-    error:          'An error occurred. Please try again.',
-    no_avis:        'Be the first to leave a review!',
-    note_required:  'Please choose a rating before publishing',
-    le:             'on',
-  },
-}
-
-function dict(lang) {
-  return T[lang] ?? T.en
-}
-
-function Stars({ value, onChange, size = 'md' }) {
+function Stars({ value, onChange, size = 'md', lang = 'fr' }) {
   const [hover, setHover] = useState(0)
   const sz = size === 'lg' ? 'text-3xl' : 'text-xl'
   return (
@@ -53,7 +15,7 @@ function Stars({ value, onChange, size = 'md' }) {
           onMouseEnter={() => onChange && setHover(n)}
           onMouseLeave={() => onChange && setHover(0)}
           className={`${sz} transition-transform ${onChange ? 'cursor-pointer hover:scale-110' : 'cursor-default'}`}
-          aria-label={`${n} étoile${n > 1 ? 's' : ''}`}
+          aria-label={textesAvis(lang).etoiles(n)}
         >
           {n <= (hover || value) ? '★' : '☆'}
         </button>
@@ -63,11 +25,8 @@ function Stars({ value, onChange, size = 'md' }) {
 }
 
 function AvisCard({ avis, lang }) {
-  const t = dict(lang)
-  const date = new Date(avis.date).toLocaleDateString(
-    lang === 'fr' ? 'fr-FR' : 'en-US',
-    { day: 'numeric', month: 'long', year: 'numeric' }
-  )
+  const t = textesAvis(lang)
+  const date = dateAvis(avis.date, lang)
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
       <div className="flex items-start justify-between gap-3 mb-3">
@@ -81,7 +40,7 @@ function AvisCard({ avis, lang }) {
           </div>
         </div>
         <div className="flex flex-col items-end gap-1 shrink-0">
-          <Stars value={avis.note} size="md" />
+          <Stars value={avis.note} size="md" lang={lang} />
           <p className="text-xs text-gray-400">{t.le} {date}</p>
         </div>
       </div>
@@ -96,7 +55,7 @@ function moyenne(avis) {
 }
 
 export default function AvisSection({ type, cible, lang = 'fr' }) {
-  const t = dict(lang)
+  const t = textesAvis(lang)
   const [avis,      setAvis]     = useState([])
   const [loaded,    setLoaded]   = useState(false)
   const [showForm,  setShowForm] = useState(false)
@@ -126,16 +85,16 @@ export default function AvisSection({ type, cible, lang = 'fr' }) {
       const res = await fetch('/api/avis', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ prenom, ville, note, texte, type, cible, _hp: '' }),
+        body:    JSON.stringify({ prenom, ville, note, texte, type, cible, lang, page: window.location.pathname, _hp: '' }),
       })
       const data = await res.json()
       if (data.ok) {
-        setAvis(prev => [data.avis, ...prev])
+        // L'avis attend l'accord de Philippe : il n'apparaît pas tout de suite dans la liste.
         setStatus('ok')
         setPrenom(''); setVille(''); setNote(0); setTexte('')
-        setTimeout(() => { setStatus(null); setShowForm(false) }, 3000)
+        setTimeout(() => { setStatus(null); setShowForm(false) }, 6000)
       } else {
-        setErrMsg(data.error ?? t.error)
+        setErrMsg(data.error === 'trop' ? t.trop : t.error)
         setStatus('error')
       }
     } catch {
@@ -147,14 +106,14 @@ export default function AvisSection({ type, cible, lang = 'fr' }) {
   const moy = moyenne(avis)
 
   return (
-    <section className="mt-14 pt-10 border-t border-gray-100">
+    <section id="avis" className="mt-14 pt-10 border-t border-gray-100 scroll-mt-24">
       {/* En-tête */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="font-display text-2xl font-bold text-gray-900">{t.title}</h2>
           {avis.length > 0 && (
             <div className="flex items-center gap-2 mt-1">
-              <Stars value={Math.round(moy)} size="md" />
+              <Stars value={Math.round(moy)} size="md" lang={lang} />
               <span className="font-bold text-gray-800">{moy}</span>
               <span className="text-sm text-gray-400">({avis.length})</span>
             </div>
@@ -181,7 +140,7 @@ export default function AvisSection({ type, cible, lang = 'fr' }) {
             <label className={`block text-sm font-bold mb-1.5 ${noteError ? 'text-red-600' : 'text-gray-700'}`}>
               {t.note} *
             </label>
-            <Stars value={note} onChange={(v) => { setNote(v); setNoteError(false) }} size="lg" />
+            <Stars value={note} onChange={(v) => { setNote(v); setNoteError(false) }} size="lg" lang={lang} />
             {noteError && (
               <div className="absolute left-0 top-full mt-2 z-20 pointer-events-none">
                 <div className="relative bg-red-500 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow-lg whitespace-nowrap">
@@ -241,7 +200,7 @@ export default function AvisSection({ type, cible, lang = 'fr' }) {
               onClick={() => { setShowForm(false); setStatus(null) }}
               className="text-sm text-gray-500 hover:text-gray-700 px-4 py-2.5"
             >
-              Annuler
+              {t.cancel}
             </button>
           </div>
         </form>

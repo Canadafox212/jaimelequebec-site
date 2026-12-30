@@ -9,6 +9,7 @@ import MapModal from '@/components/MapModal'
 import ShareLieuButton from '@/components/ShareLieuButton'
 import AddToRoadTripButton from '@/components/AddToRoadTripButton'
 import PreparerVisite from '@/components/PreparerVisite'
+import AvisSection from '@/components/AvisSection'
 import { pageSepaqParcOuReserve } from '@/lib/sepaq'
 import CadreDynamique from '@/components/CadreDynamique'
 import { getElementsCadre } from '@/lib/cadreDynamique'
@@ -514,6 +515,9 @@ export default async function AttractionPage({ params }) {
             </div>
           </section>
         )}
+
+        {/* Avis des voyageurs : chaque avis attend l'accord de Philippe avant d'être publié */}
+        <AvisSection type="site" cible={slug} lang={lang} />
 
       </div>
       <div className="mt-10 lg:mt-0"><div className="lg:sticky lg:top-24"><CadreDynamique page="fiches" lang={lang} elements={getElementsCadre(lang)} auto={locationAutoLien({ ville, lat: loc.latitude, lng: loc.longitude, lang, sid: `cadre-auto-${slug}`, region: loc.region_touristique })} /></div></div>
