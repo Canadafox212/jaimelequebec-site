@@ -3,6 +3,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState, useRef, useEffect } from 'react'
+import { FB_GROUP, LIBELLE_ICONE } from '@/lib/groupeFacebook'
+import { IconeFacebook } from '@/components/EncartGroupeFacebook'
 
 const LS_KEY = 'jmlq_roadtrip'
 function getTripCount() {
@@ -129,6 +131,19 @@ export default function Header({ lang, t }) {
               className="bg-transparent text-xs text-gray-700 placeholder-gray-400 outline-none w-24 focus:w-36 transition-all duration-200"
             />
           </form>
+
+          {/* Groupe Facebook — icône discrète, visible sur toutes les tailles d'écran */}
+          <a
+            href={FB_GROUP}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={LIBELLE_ICONE[lang] || LIBELLE_ICONE.en}
+            aria-label={LIBELLE_ICONE[lang] || LIBELLE_ICONE.en}
+            data-clic-interne="groupe-facebook-entete"
+            className="w-8 h-8 rounded-full bg-[#1877F2] text-white flex items-center justify-center shrink-0 transition-all duration-200 hover:bg-[#166FE5] hover:scale-105"
+          >
+            <IconeFacebook className="w-4 h-4" />
+          </a>
 
           {/* Sélecteur de langue */}
           <div className="relative">

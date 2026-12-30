@@ -30,7 +30,7 @@ const ru = {
     see_all_annuaire: "Смотреть весь справочник →",
     welcome_title: "ДОРОГИЕ ПУТЕШЕСТВЕННИКИ, ДОБРО ПОЖАЛОВАТЬ!",
     welcome_text_pre: "J'aime le Québec — это прежде всего ",
-    welcome_facebook_label: "сообщество Facebook из 55 000 увлечённых участников",
+    welcome_facebook_label: "сообщество Facebook из более чем 55 000 увлечённых участников",
     welcome_text_mid: ", которые делятся своим опытом о Квебеке с 2008 года. Благодаря ",
     welcome_sites_label: "200 тщательно отобранным местам",
     welcome_text_post: ", наш туристический гид собирает всё лучшее о Квебеке в одном месте.",

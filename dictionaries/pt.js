@@ -30,7 +30,7 @@ const pt = {
     see_all_annuaire: "Consultar todo o diretório →",
     welcome_title: "CAROS VIAJANTES, BEM-VINDOS!",
     welcome_text_pre: "J'aime le Québec é, acima de tudo, uma ",
-    welcome_facebook_label: "comunidade do Facebook com 55 000 membros apaixonados",
+    welcome_facebook_label: "comunidade do Facebook com mais de 55 000 membros apaixonados",
     welcome_text_mid: " que partilham as suas experiências no Québec desde 2008. Através de ",
     welcome_sites_label: "200 locais cuidadosamente selecionados",
     welcome_text_post: ", o nosso guia turístico reúne todos esses anos de exploração e descoberta para lhe oferecer o melhor do Québec num só lugar.",

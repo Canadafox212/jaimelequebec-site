@@ -1,8 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { bookingRegionUrl, discovercarsUrl, gygUrl, viatorUrl } from '@/lib/affiliates'
-
-const FB_GROUP = 'https://www.facebook.com/groups/jaimelequebec'
+import { FB_GROUP } from '@/lib/groupeFacebook'
 
 export default function Footer({ t, lang }) {
   return (

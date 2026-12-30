@@ -30,7 +30,7 @@ const zh = {
     see_all_annuaire: "查看完整目录 →",
     welcome_title: "亲爱的旅行者，欢迎！",
     welcome_text_pre: "J'aime le Québec 首先是一个",
-    welcome_facebook_label: "拥有55,000名热情成员的Facebook社区",
+    welcome_facebook_label: "拥有超过55,000名热情成员的Facebook社区",
     welcome_text_mid: "，自2008年以来一直分享魁北克体验。通过",
     welcome_sites_label: "200个精心挑选的景点",
     welcome_text_post: "，我们的旅游指南汇集了多年探索与发现，为您提供魁北克精华。",

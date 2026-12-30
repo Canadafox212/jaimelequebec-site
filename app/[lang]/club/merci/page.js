@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { LANGS } from '@/lib/i18n'
+import EncartGroupeFacebook from '@/components/EncartGroupeFacebook'
 
 const TEXTES = {
   fr: {
@@ -45,6 +46,9 @@ export default async function ClubMerciPage({ params }) {
       >
         {t.bouton}
       </a>
+      <div className="mt-10">
+        <EncartGroupeFacebook lang={lang} variante="club" />
+      </div>
       <p className="mt-12 mb-3 text-xs font-bold uppercase tracking-widest text-gray-500">{t.ensuite}</p>
       <div className="flex flex-wrap justify-center gap-3">
         <Link href={`/${lang}/preparer-mon-voyage`} className={classeLien}>{t.preparer} →</Link>
